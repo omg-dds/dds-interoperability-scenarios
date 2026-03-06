@@ -1,0 +1,11 @@
+<Reply>
+  <requestingDeviceId>myRequestingDeviceId</requestingDeviceId>
+  <targetDeviceId>myTargetDeviceId</targetDeviceId>
+  <config>CONFIG_DEFAULTS</config>
+  <portNumber>7</portNumber>
+  <requestSequenceId>7</requestSequenceId>
+  <status>
+    <code>REPLY_OK</code>
+    <reason>myReason</reason>
+  </status>
+</Reply>
