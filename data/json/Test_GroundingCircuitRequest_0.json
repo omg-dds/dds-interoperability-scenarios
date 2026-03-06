@@ -1,0 +1,11 @@
+{
+  "requestId": {
+    "requestingDeviceId": "myRequestingDeviceId",
+    "targetDeviceId": "myTargetDeviceId",
+    "config": "CONFIG_DEFAULTS"
+  },
+  "sequenceId": 7,
+  "groundNumber": 7,
+  "control": "DCC_OPEN",
+  "pulse": "DCC_OPEN"
+}

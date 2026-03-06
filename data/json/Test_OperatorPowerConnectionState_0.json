@@ -1,0 +1,50 @@
+{
+  "deviceId": "myDeviceId",
+  "connections": [
+    {
+      "connectionId": {
+        "portA": {
+          "deviceId": "myDeviceId",
+          "portNumber": 7
+        },
+        "portB": {
+          "deviceId": "myDeviceId",
+          "portNumber": 7
+        }
+      },
+      "detectionType": "PCDT_OPERATOR",
+      "detectionSource": "myDetectionSource",
+      "detectionConfidence": 1.0
+    },
+    {
+      "connectionId": {
+        "portA": {
+          "deviceId": "myDeviceId",
+          "portNumber": 7
+        },
+        "portB": {
+          "deviceId": "myDeviceId",
+          "portNumber": 7
+        }
+      },
+      "detectionType": "PCDT_OPERATOR",
+      "detectionSource": "myDetectionSource",
+      "detectionConfidence": 1.0
+    },
+    {
+      "connectionId": {
+        "portA": {
+          "deviceId": "myDeviceId",
+          "portNumber": 7
+        },
+        "portB": {
+          "deviceId": "myDeviceId",
+          "portNumber": 7
+        }
+      },
+      "detectionType": "PCDT_OPERATOR",
+      "detectionSource": "myDetectionSource",
+      "detectionConfidence": 1.0
+    }
+  ]
+}

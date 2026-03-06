@@ -1,0 +1,18 @@
+{
+  "deviceId": "myDeviceId",
+  "config": "CONFIG_DEFAULTS",
+  "parameters": [
+    {
+      "name": "myName",
+      "value": 1.5
+    },
+    {
+      "name": "myName",
+      "value": 1.5
+    },
+    {
+      "name": "myName",
+      "value": 1.5
+    }
+  ]
+}

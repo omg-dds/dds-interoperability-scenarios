@@ -1,0 +1,2680 @@
+{
+  "deviceId": "myDeviceId",
+  "role": "ROLE_MICROGRID_CONTROLLER",
+  "product": {
+    "nsn": [
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z"
+    ],
+    "gtin": [
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z",
+      "Z"
+    ],
+    "manufacturerName": "myManufacturerName",
+    "modelName": "myModelName",
+    "modelNumber": "myModelNumber",
+    "serialNumber": "mySerialNumber",
+    "softwareVersion": "mySoftwareVersion",
+    "platformId": "myPlatformId",
+    "platformRepresentative": true
+  },
+  "topics": {
+    "dataModelVersion": "myDataModelVersion",
+    "publishedConditionalTopics": [
+      "myPublishedConditionalTopics_0",
+      "myPublishedConditionalTopics_1",
+      "myPublishedConditionalTopics_2"
+    ],
+    "publishedOptionalTopics": [
+      "myPublishedOptionalTopics_0",
+      "myPublishedOptionalTopics_1",
+      "myPublishedOptionalTopics_2"
+    ],
+    "supportedRequestTopics": [
+      "mySupportedRequestTopics_0",
+      "mySupportedRequestTopics_1",
+      "mySupportedRequestTopics_2"
+    ],
+    "extensionTopics": [
+      "myExtensionTopics_0",
+      "myExtensionTopics_1",
+      "myExtensionTopics_2"
+    ]
+  },
+  "controlHardware": {
+    "hasRealtimeClock": true,
+    "minTemperature": 1.5,
+    "maxTemperature": 1.5,
+    "numNetworkPorts": 3
+  },
+  "powerHardware": {
+    "engine": {
+      "minOilPressure": 1.5,
+      "maxOilPressure": 1.5,
+      "minCoolantTemperature": 1.5,
+      "maxCoolantTemperature": 1.5,
+      "minEngineSpeed": 1.5,
+      "maxEngineSpeed": 1.5,
+      "minWetStackPreventionLoad": 1.5,
+      "minWetStackMitigationLoad": 1.5
+    },
+    "fuel": {
+      "maxFuelLevel": 1.5,
+      "lowFuelLevelCutoff": 0.5
+    },
+    "generator": {
+      "minFieldCurrent": 1.5,
+      "maxFieldCurrent": 1.5,
+      "maxStatorTemperature": 1.5
+    },
+    "energyStorage": {
+      "highStateOfCharge": 0.5,
+      "lowStateOfCharge": 0.5,
+      "minTemperature": 1.5,
+      "nomTemperature": 1.5,
+      "maxTemperature": 1.5
+    },
+    "powerElectronics": {
+      "minTemperature": 1.5,
+      "maxTemperature": 1.5
+    },
+    "thermal": {
+      "thermalZone": [
+        "myThermalZone_0",
+        "myThermalZone_1",
+        "myThermalZone_2"
+      ]
+    },
+    "synchronousMachineModel": {
+      "statorResistancePerPhase": 1.5,
+      "statorLeakageReactance": 1.5,
+      "zeroSequenceReactance": 1.5,
+      "negativeSequenceReactance": 1.5,
+      "zeroSequenceResistance": 1.5,
+      "negativeSequenceResistance": 1.5,
+      "directAxisSynchronousReactance": 1.5,
+      "directAxisTransientReactance": 1.5,
+      "directAxisSubtransientReactance": 1.5,
+      "quadratureAxisSynchronousReactance": 1.5,
+      "quadratureAxisTransientReactance": 1.5,
+      "quadratureAxisSubtransientReactance": 1.5,
+      "directAxisTransientShortCircuitTimeConstant": 1.5,
+      "directAxisSubtransientShortCircuitTimeConstant": 1.5,
+      "directAxisTransientOpenCircuitTimeConstant": 1.5,
+      "directAxisSubtransientOpenCircuitTimeConstant": 1.5,
+      "quadratureAxisTransientShortCircuitTimeConstant": 1.5,
+      "quadratureAxisSubtransientShortCircuitTimeConstant": 1.5,
+      "quadratureAxisTransientOpenCircuitTimeConstant": 1.5,
+      "quadratureAxisSubtransientOpenCircuitTimeConstant": 1.5
+    }
+  },
+  "controlParameters": [
+    {
+      "name": "myName",
+      "units": "myUnits",
+      "nominalMinValue": 1.5,
+      "nominalMaxValue": 1.5,
+      "hardMinValue": 1.5,
+      "hardMaxValue": 1.5,
+      "resolution": 0.75,
+      "enumLabels": [
+        "myEnumLabels_0",
+        "myEnumLabels_1",
+        "myEnumLabels_2"
+      ]
+    },
+    {
+      "name": "myName",
+      "units": "myUnits",
+      "nominalMinValue": 1.5,
+      "nominalMaxValue": 1.5,
+      "hardMinValue": 1.5,
+      "hardMaxValue": 1.5,
+      "resolution": 0.75,
+      "enumLabels": [
+        "myEnumLabels_0",
+        "myEnumLabels_1",
+        "myEnumLabels_2"
+      ]
+    },
+    {
+      "name": "myName",
+      "units": "myUnits",
+      "nominalMinValue": 1.5,
+      "nominalMaxValue": 1.5,
+      "hardMinValue": 1.5,
+      "hardMaxValue": 1.5,
+      "resolution": 0.75,
+      "enumLabels": [
+        "myEnumLabels_0",
+        "myEnumLabels_1",
+        "myEnumLabels_2"
+      ]
+    }
+  ],
+  "metricParameters": [
+    {
+      "name": "myName",
+      "units": "myUnits",
+      "nominalMinValue": 1.5,
+      "nominalMaxValue": 1.5,
+      "hardMinValue": 1.5,
+      "hardMaxValue": 1.5,
+      "resolution": 0.75,
+      "enumLabels": [
+        "myEnumLabels_0",
+        "myEnumLabels_1",
+        "myEnumLabels_2"
+      ]
+    },
+    {
+      "name": "myName",
+      "units": "myUnits",
+      "nominalMinValue": 1.5,
+      "nominalMaxValue": 1.5,
+      "hardMinValue": 1.5,
+      "hardMaxValue": 1.5,
+      "resolution": 0.75,
+      "enumLabels": [
+        "myEnumLabels_0",
+        "myEnumLabels_1",
+        "myEnumLabels_2"
+      ]
+    },
+    {
+      "name": "myName",
+      "units": "myUnits",
+      "nominalMinValue": 1.5,
+      "nominalMaxValue": 1.5,
+      "hardMinValue": 1.5,
+      "hardMaxValue": 1.5,
+      "resolution": 0.75,
+      "enumLabels": [
+        "myEnumLabels_0",
+        "myEnumLabels_1",
+        "myEnumLabels_2"
+      ]
+    }
+  ],
+  "controlService": {
+    "mc": {
+      "features": [
+        "MCF_FIXED",
+        "MCF_FIXED",
+        "MCF_FIXED"
+      ],
+      "priorityRanking": 7
+    },
+    "md": {
+      "features": [
+        "MDF_DISPLAY",
+        "MDF_DISPLAY",
+        "MDF_DISPLAY"
+      ]
+    }
+  },
+  "powerDevice": {
+    "powerPorts": [
+      {
+        "portNumber": 7,
+        "wiring": "WIRING_AC_SINGLE",
+        "directionality": "PPD_NONE",
+        "hasSwitch": true,
+        "hasExternalMeter": true,
+        "hasInternalMeter": true,
+        "hasSummaryMeasurementUpdate": true,
+        "minAmperage": 1.5,
+        "maxAmperage": 1.5,
+        "shortCircuitAmperage": 1.5,
+        "minVoltage": 1.5,
+        "maxVoltage": 1.5,
+        "minFrequency": 1.5,
+        "maxFrequency": 1.5,
+        "connectorInfo": {
+          "features": [
+            "PCF_CABLE_SENSE",
+            "PCF_CABLE_SENSE",
+            "PCF_CABLE_SENSE"
+          ],
+          "physicalType": "CONNECTOR_TERMINAL_BLOCK",
+          "polarity": "POLARITY_PIN"
+        },
+        "switchInfo": {
+          "features": [
+            "PSF_MANUAL_OPEN",
+            "PSF_MANUAL_OPEN",
+            "PSF_MANUAL_OPEN"
+          ],
+          "interruptAmperage": 1.5
+        }
+      },
+      {
+        "portNumber": 7,
+        "wiring": "WIRING_AC_SINGLE",
+        "directionality": "PPD_NONE",
+        "hasSwitch": true,
+        "hasExternalMeter": true,
+        "hasInternalMeter": true,
+        "hasSummaryMeasurementUpdate": true,
+        "minAmperage": 1.5,
+        "maxAmperage": 1.5,
+        "shortCircuitAmperage": 1.5,
+        "minVoltage": 1.5,
+        "maxVoltage": 1.5,
+        "minFrequency": 1.5,
+        "maxFrequency": 1.5,
+        "connectorInfo": {
+          "features": [
+            "PCF_CABLE_SENSE",
+            "PCF_CABLE_SENSE",
+            "PCF_CABLE_SENSE"
+          ],
+          "physicalType": "CONNECTOR_TERMINAL_BLOCK",
+          "polarity": "POLARITY_PIN"
+        },
+        "switchInfo": {
+          "features": [
+            "PSF_MANUAL_OPEN",
+            "PSF_MANUAL_OPEN",
+            "PSF_MANUAL_OPEN"
+          ],
+          "interruptAmperage": 1.5
+        }
+      },
+      {
+        "portNumber": 7,
+        "wiring": "WIRING_AC_SINGLE",
+        "directionality": "PPD_NONE",
+        "hasSwitch": true,
+        "hasExternalMeter": true,
+        "hasInternalMeter": true,
+        "hasSummaryMeasurementUpdate": true,
+        "minAmperage": 1.5,
+        "maxAmperage": 1.5,
+        "shortCircuitAmperage": 1.5,
+        "minVoltage": 1.5,
+        "maxVoltage": 1.5,
+        "minFrequency": 1.5,
+        "maxFrequency": 1.5,
+        "connectorInfo": {
+          "features": [
+            "PCF_CABLE_SENSE",
+            "PCF_CABLE_SENSE",
+            "PCF_CABLE_SENSE"
+          ],
+          "physicalType": "CONNECTOR_TERMINAL_BLOCK",
+          "polarity": "POLARITY_PIN"
+        },
+        "switchInfo": {
+          "features": [
+            "PSF_MANUAL_OPEN",
+            "PSF_MANUAL_OPEN",
+            "PSF_MANUAL_OPEN"
+          ],
+          "interruptAmperage": 1.5
+        }
+      }
+    ],
+    "grounds": [
+      {
+        "groundNumber": 7,
+        "groundType": "GROUNDING_UNGROUNDED",
+        "protectedPorts": [
+          7,
+          7,
+          7
+        ],
+        "controlSwitchFeatures": [
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN"
+        ],
+        "pulseSwitchFeatures": [
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN"
+        ]
+      },
+      {
+        "groundNumber": 7,
+        "groundType": "GROUNDING_UNGROUNDED",
+        "protectedPorts": [
+          7,
+          7,
+          7
+        ],
+        "controlSwitchFeatures": [
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN"
+        ],
+        "pulseSwitchFeatures": [
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN"
+        ]
+      },
+      {
+        "groundNumber": 7,
+        "groundType": "GROUNDING_UNGROUNDED",
+        "protectedPorts": [
+          7,
+          7,
+          7
+        ],
+        "controlSwitchFeatures": [
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN"
+        ],
+        "pulseSwitchFeatures": [
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN",
+          "PSF_MANUAL_OPEN"
+        ]
+      }
+    ],
+    "conversion": {
+      "features": [
+        "CONVF_ACTIVE",
+        "CONVF_ACTIVE",
+        "CONVF_ACTIVE"
+      ],
+      "activeConversion": {
+        "loadSharing": [
+          {
+            "portNumber": 7,
+            "supportsDroop": true,
+            "supportsMultiSegmentDroop": true,
+            "supportsConstantPower": true,
+            "minRealPower": 1.5,
+            "maxRealPower": 1.5,
+            "maxOverloadRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "minReactivePower": 1.5,
+            "maxReactivePower": 1.5,
+            "maxApparentPower": 1.5,
+            "powerFactor": 1.5,
+            "loadResponse": [
+              {
+                "loadStepLowRealPower": 1.5,
+                "loadStepHighRealPower": 1.5,
+                "loadStepLowReactivePower": 1.5,
+                "loadStepHighReactivePower": 1.5,
+                "loadAcceptanceFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                }
+              },
+              {
+                "loadStepLowRealPower": 1.5,
+                "loadStepHighRealPower": 1.5,
+                "loadStepLowReactivePower": 1.5,
+                "loadStepHighReactivePower": 1.5,
+                "loadAcceptanceFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                }
+              },
+              {
+                "loadStepLowRealPower": 1.5,
+                "loadStepHighRealPower": 1.5,
+                "loadStepLowReactivePower": 1.5,
+                "loadStepHighReactivePower": 1.5,
+                "loadAcceptanceFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "portNumber": 7,
+            "supportsDroop": true,
+            "supportsMultiSegmentDroop": true,
+            "supportsConstantPower": true,
+            "minRealPower": 1.5,
+            "maxRealPower": 1.5,
+            "maxOverloadRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "minReactivePower": 1.5,
+            "maxReactivePower": 1.5,
+            "maxApparentPower": 1.5,
+            "powerFactor": 1.5,
+            "loadResponse": [
+              {
+                "loadStepLowRealPower": 1.5,
+                "loadStepHighRealPower": 1.5,
+                "loadStepLowReactivePower": 1.5,
+                "loadStepHighReactivePower": 1.5,
+                "loadAcceptanceFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                }
+              },
+              {
+                "loadStepLowRealPower": 1.5,
+                "loadStepHighRealPower": 1.5,
+                "loadStepLowReactivePower": 1.5,
+                "loadStepHighReactivePower": 1.5,
+                "loadAcceptanceFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                }
+              },
+              {
+                "loadStepLowRealPower": 1.5,
+                "loadStepHighRealPower": 1.5,
+                "loadStepLowReactivePower": 1.5,
+                "loadStepHighReactivePower": 1.5,
+                "loadAcceptanceFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "portNumber": 7,
+            "supportsDroop": true,
+            "supportsMultiSegmentDroop": true,
+            "supportsConstantPower": true,
+            "minRealPower": 1.5,
+            "maxRealPower": 1.5,
+            "maxOverloadRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "minReactivePower": 1.5,
+            "maxReactivePower": 1.5,
+            "maxApparentPower": 1.5,
+            "powerFactor": 1.5,
+            "loadResponse": [
+              {
+                "loadStepLowRealPower": 1.5,
+                "loadStepHighRealPower": 1.5,
+                "loadStepLowReactivePower": 1.5,
+                "loadStepHighReactivePower": 1.5,
+                "loadAcceptanceFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                }
+              },
+              {
+                "loadStepLowRealPower": 1.5,
+                "loadStepHighRealPower": 1.5,
+                "loadStepLowReactivePower": 1.5,
+                "loadStepHighReactivePower": 1.5,
+                "loadAcceptanceFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                }
+              },
+              {
+                "loadStepLowRealPower": 1.5,
+                "loadStepHighRealPower": 1.5,
+                "loadStepLowReactivePower": 1.5,
+                "loadStepHighReactivePower": 1.5,
+                "loadAcceptanceFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadAcceptanceReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionFrequency": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionVoltage": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionRealPower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                },
+                "loadRejectionReactivePower": {
+                  "points": [
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 1.5
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "passiveConversion": {
+        "portConversion": [
+          {
+            "portNumber": 7,
+            "conversionTaps": [
+              {
+                "tapId": 7,
+                "phaseShift": 1.5,
+                "voltageRatio": 1.5
+              },
+              {
+                "tapId": 7,
+                "phaseShift": 1.5,
+                "voltageRatio": 1.5
+              },
+              {
+                "tapId": 7,
+                "phaseShift": 1.5,
+                "voltageRatio": 1.5
+              }
+            ],
+            "changeUnderLoad": true
+          },
+          {
+            "portNumber": 7,
+            "conversionTaps": [
+              {
+                "tapId": 7,
+                "phaseShift": 1.5,
+                "voltageRatio": 1.5
+              },
+              {
+                "tapId": 7,
+                "phaseShift": 1.5,
+                "voltageRatio": 1.5
+              },
+              {
+                "tapId": 7,
+                "phaseShift": 1.5,
+                "voltageRatio": 1.5
+              }
+            ],
+            "changeUnderLoad": true
+          },
+          {
+            "portNumber": 7,
+            "conversionTaps": [
+              {
+                "tapId": 7,
+                "phaseShift": 1.5,
+                "voltageRatio": 1.5
+              },
+              {
+                "tapId": 7,
+                "phaseShift": 1.5,
+                "voltageRatio": 1.5
+              },
+              {
+                "tapId": 7,
+                "phaseShift": 1.5,
+                "voltageRatio": 1.5
+              }
+            ],
+            "changeUnderLoad": true
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "features": [
+        "DISTF_CLAMP_METER",
+        "DISTF_CLAMP_METER",
+        "DISTF_CLAMP_METER"
+      ]
+    },
+    "source": {
+      "features": [
+        "SRCF_GENSET",
+        "SRCF_GENSET",
+        "SRCF_GENSET"
+      ],
+      "loadSharing": {
+        "portNumber": 7,
+        "supportsDroop": true,
+        "supportsMultiSegmentDroop": true,
+        "supportsConstantPower": true,
+        "minRealPower": 1.5,
+        "maxRealPower": 1.5,
+        "maxOverloadRealPower": {
+          "points": [
+            {
+              "x": 1.5,
+              "y": 1.5
+            },
+            {
+              "x": 1.5,
+              "y": 1.5
+            },
+            {
+              "x": 1.5,
+              "y": 1.5
+            }
+          ]
+        },
+        "minReactivePower": 1.5,
+        "maxReactivePower": 1.5,
+        "maxApparentPower": 1.5,
+        "powerFactor": 1.5,
+        "loadResponse": [
+          {
+            "loadStepLowRealPower": 1.5,
+            "loadStepHighRealPower": 1.5,
+            "loadStepLowReactivePower": 1.5,
+            "loadStepHighReactivePower": 1.5,
+            "loadAcceptanceFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            }
+          },
+          {
+            "loadStepLowRealPower": 1.5,
+            "loadStepHighRealPower": 1.5,
+            "loadStepLowReactivePower": 1.5,
+            "loadStepHighReactivePower": 1.5,
+            "loadAcceptanceFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            }
+          },
+          {
+            "loadStepLowRealPower": 1.5,
+            "loadStepHighRealPower": 1.5,
+            "loadStepLowReactivePower": 1.5,
+            "loadStepHighReactivePower": 1.5,
+            "loadAcceptanceFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "supportedEnergyStartStopLevels": [
+        "ESSL_ANY",
+        "ESSL_ANY",
+        "ESSL_ANY"
+      ]
+    },
+    "storage": {
+      "features": [
+        "STORF_GRID",
+        "STORF_GRID",
+        "STORF_GRID"
+      ],
+      "maxChargeEnergy": 1.5,
+      "loadSharing": {
+        "portNumber": 7,
+        "supportsDroop": true,
+        "supportsMultiSegmentDroop": true,
+        "supportsConstantPower": true,
+        "minRealPower": 1.5,
+        "maxRealPower": 1.5,
+        "maxOverloadRealPower": {
+          "points": [
+            {
+              "x": 1.5,
+              "y": 1.5
+            },
+            {
+              "x": 1.5,
+              "y": 1.5
+            },
+            {
+              "x": 1.5,
+              "y": 1.5
+            }
+          ]
+        },
+        "minReactivePower": 1.5,
+        "maxReactivePower": 1.5,
+        "maxApparentPower": 1.5,
+        "powerFactor": 1.5,
+        "loadResponse": [
+          {
+            "loadStepLowRealPower": 1.5,
+            "loadStepHighRealPower": 1.5,
+            "loadStepLowReactivePower": 1.5,
+            "loadStepHighReactivePower": 1.5,
+            "loadAcceptanceFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            }
+          },
+          {
+            "loadStepLowRealPower": 1.5,
+            "loadStepHighRealPower": 1.5,
+            "loadStepLowReactivePower": 1.5,
+            "loadStepHighReactivePower": 1.5,
+            "loadAcceptanceFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            }
+          },
+          {
+            "loadStepLowRealPower": 1.5,
+            "loadStepHighRealPower": 1.5,
+            "loadStepLowReactivePower": 1.5,
+            "loadStepHighReactivePower": 1.5,
+            "loadAcceptanceFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadAcceptanceReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionFrequency": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionVoltage": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionRealPower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            },
+            "loadRejectionReactivePower": {
+              "points": [
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                },
+                {
+                  "x": 1.5,
+                  "y": 1.5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "supportedEnergyStartStopLevels": [
+        "ESSL_ANY",
+        "ESSL_ANY",
+        "ESSL_ANY"
+      ]
+    },
+    "load": {
+      "features": [
+        "LOADF_DEMAND_RESPONSE",
+        "LOADF_DEMAND_RESPONSE",
+        "LOADF_DEMAND_RESPONSE"
+      ],
+      "maxRealPower": 1.5,
+      "maxReactivePower": 1.5
+    }
+  }
+}

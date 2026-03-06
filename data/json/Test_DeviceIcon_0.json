@@ -1,0 +1,9 @@
+{
+  "deviceId": "myDeviceId",
+  "mimeType": "myMimeType",
+  "data": [
+    255,
+    255,
+    255
+  ]
+}

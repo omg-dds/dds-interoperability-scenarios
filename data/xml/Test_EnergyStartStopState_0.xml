@@ -1,0 +1,11 @@
+<EnergyStartStopState>
+  <deviceId>myDeviceId</deviceId>
+  <presentLevel>ESSL_ANY</presentLevel>
+  <futureLevel>ESSL_ANY</futureLevel>
+  <requestLock>true</requestLock>
+  <elapsedTime>1.500000</elapsedTime>
+  <remainingTime>1.500000</remainingTime>
+  <presentLevelReason>PSR_STARTUP</presentLevelReason>
+  <presentLevelActor>myPresentLevelActor</presentLevelActor>
+  <futureLevelReason>PSTC_NONE</futureLevelReason>
+</EnergyStartStopState>

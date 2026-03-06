@@ -1,0 +1,11 @@
+{
+  "requestingDeviceId": "myRequestingDeviceId",
+  "targetDeviceId": "myTargetDeviceId",
+  "config": "CONFIG_DEFAULTS",
+  "portNumber": 7,
+  "requestSequenceId": 7,
+  "status": {
+    "code": "REPLY_OK",
+    "reason": "myReason"
+  }
+}

@@ -1,0 +1,11 @@
+<GroundingCircuitRequest>
+  <requestId>
+    <requestingDeviceId>myRequestingDeviceId</requestingDeviceId>
+    <targetDeviceId>myTargetDeviceId</targetDeviceId>
+    <config>CONFIG_DEFAULTS</config>
+  </requestId>
+  <sequenceId>7</sequenceId>
+  <groundNumber>7</groundNumber>
+  <control>DCC_OPEN</control>
+  <pulse>DCC_OPEN</pulse>
+</GroundingCircuitRequest>

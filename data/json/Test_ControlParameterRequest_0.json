@@ -1,0 +1,22 @@
+{
+  "requestId": {
+    "requestingDeviceId": "myRequestingDeviceId",
+    "targetDeviceId": "myTargetDeviceId",
+    "config": "CONFIG_DEFAULTS"
+  },
+  "sequenceId": 7,
+  "parameters": [
+    {
+      "name": "myName",
+      "value": 1.5
+    },
+    {
+      "name": "myName",
+      "value": 1.5
+    },
+    {
+      "name": "myName",
+      "value": 1.5
+    }
+  ]
+}

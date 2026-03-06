@@ -1,0 +1,17 @@
+{
+  "deviceId": "myDeviceId",
+  "metricParameters": [
+    {
+      "name": "myName",
+      "value": 1.5
+    },
+    {
+      "name": "myName",
+      "value": 1.5
+    },
+    {
+      "name": "myName",
+      "value": 1.5
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<ControlParameterRequest>
+  <requestId>
+    <requestingDeviceId>myRequestingDeviceId</requestingDeviceId>
+    <targetDeviceId>myTargetDeviceId</targetDeviceId>
+    <config>CONFIG_DEFAULTS</config>
+  </requestId>
+  <sequenceId>7</sequenceId>
+  <parameters>
+    <item>
+      <name>myName</name>
+      <value>1.500000</value>
+    </item>
+    <item>
+      <name>myName</name>
+      <value>1.500000</value>
+    </item>
+    <item>
+      <name>myName</name>
+      <value>1.500000</value>
+    </item>
+  </parameters>
+</ControlParameterRequest>
