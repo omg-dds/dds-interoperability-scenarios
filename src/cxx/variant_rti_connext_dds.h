@@ -88,6 +88,71 @@ bool LOAD_QOS_FILE(DDS::DomainParticipantFactory *dpf, const char *qos_file)
     return true;
 }
 
+bool GET_PARTICIPANT_QOS( DDS::DomainParticipantQos & qos,
+                          DDS::DomainParticipantFactory * dpf,
+                          const char * qos_file, const char * qos_library, const char * qos_profile )
+{
+  if ( qos_file ) {
+    dpf->get_participant_qos_from_profile(qos, qos_library, qos_profile);
+    //? check for error/notfound here, or does it automatically load with 'defaults' if not found ?
+  } else {
+    dpf->get_default_participant_qos( qos );
+  }
+  return true; 
+}
+bool GET_PUBLISHER_QOS( DDS::PublisherQos & qos,
+                        DDS::DomainParticipantFactory * dpf,
+                        DDS::DomainParticipant * dp,
+                        const char * qos_file, const char * qos_library, const char * qos_profile )
+{
+  if ( qos_file ) {
+    dpf->get_publisher_qos_from_profile(qos, qos_library, qos_profile);
+    //? check for error/notfound here, or does it automatically load with 'defaults' if not found ?
+  } else {
+    dp->get_default_publisher_qos( qos );
+  }
+  return true;
+}
+bool GET_SUBSCRIBER_QOS( DDS::SubscriberQos & qos,
+                         DDS::DomainParticipantFactory * dpf,
+                         DDS::DomainParticipant * dp,
+                         const char * qos_file, const char * qos_library, const char * qos_profile )
+{
+  if ( qos_file ) {
+    dpf->get_subscriber_qos_from_profile(qos, qos_library, qos_profile);
+    //? check for error/notfound here, or does it automatically load with 'defaults' if not found ?
+  } else {
+    dp->get_default_subscriber_qos( qos );
+  }
+  return true;
+}
+bool GET_DATAWRITER_QOS( DDS::DataWriterQos & qos,
+                         DDS::DomainParticipantFactory * dpf,
+                         DDS::Publisher * pub,
+                         const char * qos_file, const char * qos_library, const char * qos_profile )
+{
+  if ( qos_file ) {
+    dpf->get_datawriter_qos_from_profile(qos, qos_library, qos_profile);
+    //? check for error/notfound here, or does it automatically load with 'defaults' if not found ?
+  } else {
+    pub->get_default_datawriter_qos( qos );
+  }
+  return true;
+}
+bool GET_DATAREADER_QOS( DDS::DataReaderQos & qos,
+                         DDS::DomainParticipantFactory * dpf,
+                         DDS::Subscriber * sub,
+                         const char * qos_file, const char * qos_library, const char * qos_profile )
+{
+  if ( qos_file ) {
+    dpf->get_datareader_qos_from_profile(qos, qos_library, qos_profile);
+    //? check for error/notfound here, or does it automatically load with 'defaults' if not found ?
+  } else {
+    sub->get_default_datareader_qos( qos );
+  }
+  return true;
+}
+
 DDS::DynamicDataTypeSupport * get_type_support(DDS::DynamicType* dt) {
     if (g_type_support == NULL) {
         g_type_support = new DDS::DynamicDataTypeSupport(
