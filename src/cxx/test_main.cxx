@@ -306,8 +306,6 @@ public:
             TypeConsistency_get_default().ignore_enum_literal_names;
 #endif
 
-    disable_type_info = false;
-
     topic_name         = NULL;
     type_name          = NULL;
     partition          = NULL;
@@ -1251,10 +1249,6 @@ public:
         logger.log_message("    HistoryDepth = " + std::to_string(dw_qos.history.depth), Verbosity::DEBUG);
         }
 
-#if defined(TWINOAKS_COREDX)
-        if ( options->disable_type_info )
-        dw_qos.rtps_writer.send_typeobj_v2 = 0;
-#endif
     }
 
     if (echo) {
@@ -1356,11 +1350,6 @@ public:
     logger.log_message("                    * prevent_type_widening  = "  + std::to_string(dr_qos.type_consistency.prevent_type_widening), Verbosity::DEBUG );
     logger.log_message("                    * force_type_validation  = "  + std::to_string(dr_qos.type_consistency.force_type_validation), Verbosity::DEBUG );
 
-#if defined(TWINOAKS_COREDX)
-    if ( options->disable_type_info )
-      dr_qos.rtps_reader.send_typeobj_v2 = 0;
-#endif
-
     if (echo) {
         dr = sub->create_datareader(topic_echo, dr_qos, NULL, LISTENER_STATUS_MASK_NONE);
         printf("Create reader for topic: %s\n", topic_echo->get_name() );
@@ -1420,51 +1409,38 @@ public:
             return false;
         }
         // DATA_AVAILABLE_STATUS is triggered, we can take the data
-#if   defined(RTI_CONNEXT_DDS) || defined(OPENDDS) || defined(EPROSIMA_FAST_DDS) || defined(INTERCOM_DDS)
         retval = ddr->take ( samples,
-                sample_infos,
-                LENGTH_UNLIMITED,
-                ANY_SAMPLE_STATE,
-                ANY_VIEW_STATE,
-                ANY_INSTANCE_STATE );
-#elif defined(TWINOAKS_COREDX)
-        retval = ddr->take ( &samples,
-                &sample_infos,
-                LENGTH_UNLIMITED,
-                ANY_SAMPLE_STATE,
-                ANY_VIEW_STATE,
-                ANY_INSTANCE_STATE );
-#endif
+                             sample_infos,
+                             LENGTH_UNLIMITED,
+                             ANY_SAMPLE_STATE,
+                             ANY_VIEW_STATE,
+                             ANY_INSTANCE_STATE );
         if (retval == RETCODE_OK) {
-            unsigned int i;
-            for (i = 0; i < (unsigned int) samples.length(); i++)  {
+          unsigned int i;
+          for (i = 0; i < (unsigned int) samples.length(); i++)  {
 #if   defined(RTI_CONNEXT_DDS)
-                DynamicData        *sample      = &samples[i];
-                SampleInfo         *sample_info = &sample_infos[i];
+            DynamicData        *sample      = &samples[i];
+            SampleInfo         *sample_info = &sample_infos[i];
 #elif defined(TWINOAKS_COREDX)
-                DynamicData        *sample      = samples[i];
-                SampleInfo         *sample_info = sample_infos[i];
+            DynamicData        *sample      = samples[i];
+            SampleInfo         *sample_info = sample_infos[i];
 #endif
 
             if (sample_info->valid_data)  {
-                printf( "echo sample_received()\n" );
-                PRINT_DATA(sample);
-                data_read = true;
-                // to avoid extra copies, we compare the samples here instead of
-                // returning the sample and comparing in the caller
-                if (*sample == *published_sample) {
-                    printf("Echoed sample is the same as published\n");
-                } else {
-                    printf("Echoed sample is not the same as published\n");
-                }
+              printf( "echo sample_received()\n" );
+              PRINT_DATA(sample);
+              data_read = true;
+              // to avoid extra copies, we compare the samples here instead of
+              // returning the sample and comparing in the caller
+              if (*sample == *published_sample) {
+                printf("Echoed sample is the same as published\n");
+              } else {
+                printf("Echoed sample is not the same as published\n");
+              }
             }
-
-#if   defined(RTI_CONNEXT_DDS)
-            ddr->return_loan(samples, sample_infos);
-#elif defined(TWINOAKS_COREDX)
-            ddr->return_loan( &samples, &sample_infos );
-#endif
-            }
+          }
+          
+          ddr->return_loan(samples, sample_infos);
         }
     } while (retval == RETCODE_OK);
 
@@ -1482,15 +1458,11 @@ public:
 
     while (samples_written < num_samples) {
       DynamicDataWriter *ddw = dynamic_cast<DynamicDataWriter *>(dw);
-#if defined(RTI_CONNEXT_DDS)
       ddw->write(*sample, HANDLE_NIL);
-#elif defined(TWINOAKS_COREDX)
-      ddw->write(sample, HANDLE_NIL);
-#endif
-        samples_written++;
-        if (samples_written < num_samples) {
-          usleep(1000000);
-        }
+      samples_written++;
+      if (samples_written < num_samples) {
+        usleep(1000000);
+      }
     }
     return true;
   }
@@ -1505,30 +1477,21 @@ public:
 
       do {
         DynamicDataReader * ddr = dynamic_cast<DDS::DynamicDataReader*>(dr);
-#if   defined(RTI_CONNEXT_DDS) || defined(OPENDDS) || defined(EPROSIMA_FAST_DDS) || defined(INTERCOM_DDS)
-                    retval = ddr->take ( samples,
-                            sample_infos,
-                            LENGTH_UNLIMITED,
-                            ANY_SAMPLE_STATE,
-                            ANY_VIEW_STATE,
-                            ANY_INSTANCE_STATE );
-#elif defined(TWINOAKS_COREDX)
-                    retval = ddr->take ( &samples,
-                            &sample_infos,
-                            LENGTH_UNLIMITED,
-                            ANY_SAMPLE_STATE,
-                            ANY_VIEW_STATE,
-                            ANY_INSTANCE_STATE );
-#endif
+        retval = ddr->take ( samples,
+                             sample_infos,
+                             LENGTH_UNLIMITED,
+                             ANY_SAMPLE_STATE,
+                             ANY_VIEW_STATE,
+                             ANY_INSTANCE_STATE );
         if (retval == RETCODE_OK) {
           unsigned int i;
           for (i = 0; i < (unsigned int) samples.length(); i++)  {
 #if   defined(RTI_CONNEXT_DDS)
-                DynamicData        *sample      = &samples[i];
-                SampleInfo         *sample_info = &sample_infos[i];
+            DynamicData        *sample      = &samples[i];
+            SampleInfo         *sample_info = &sample_infos[i];
 #elif defined(TWINOAKS_COREDX)
-                DynamicData        *sample      = samples[i];
-                SampleInfo         *sample_info = sample_infos[i];
+            DynamicData        *sample      = samples[i];
+            SampleInfo         *sample_info = sample_infos[i];
 #endif
 
             if (sample_info->valid_data)  {
@@ -1544,12 +1507,8 @@ public:
             }
           }
 
-#if   defined(RTI_CONNEXT_DDS)
-            ddr->return_loan(samples, sample_infos);
-#elif defined(TWINOAKS_COREDX)
-            ddr->return_loan( &samples, &sample_infos );
-#endif
         }
+        ddr->return_loan( &samples, &sample_infos );
       } while (retval == RETCODE_OK);
 
       usleep(100000);
@@ -1575,11 +1534,7 @@ public:
 
     while (!all_done) {
       DynamicDataWriter *ddw = dynamic_cast<DynamicDataWriter *>(dw);
-#if defined(RTI_CONNEXT_DDS)
       ddw->write(*dd, HANDLE_NIL);
-#elif defined(TWINOAKS_COREDX)
-      ddw->write(dd, HANDLE_NIL);
-#endif
       if (options->print_samples)
         {
           printf(" Wrote:\n" );
