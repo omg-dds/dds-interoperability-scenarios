@@ -32,37 +32,7 @@ void config_dpf() {
     NDDS_Config_set_xtypes_compliance_mask(
             NDDS_CONFIG_XTYPES_COMPLIANCE_MASK_VENDOR);
 }
-static void print_loaded_qos_libraries_and_profiles()
-{
-    DDS_ReturnCode_t rc;
 
-    DDS_StringSeq libs;
-    auto dpf = DDSTheParticipantFactory;
-    rc = DDSTheParticipantFactory->get_qos_profile_libraries(libs);
-    if (rc != DDS_RETCODE_OK) {
-        std::cerr << "get_qos_profile_libraries failed: " << rc << std::endl;
-        return;
-    }
-
-    std::cout << "Loaded QoS libraries: " << libs.length() << std::endl;
-
-    for (int i = 0; i < (int) libs.length(); ++i) {
-        const char *lib_name = libs[i];
-        std::cout << lib_name << std::endl;
-
-        DDS_StringSeq profiles;
-        rc = DDSTheParticipantFactory->get_qos_profiles(profiles, lib_name);
-        if (rc != DDS_RETCODE_OK) {
-            std::cerr << "  get_qos_profiles(\"" << lib_name
-                      << "\") failed: " << rc << std::endl;
-            continue;
-        }
-
-        for (int j = 0; j < (int) profiles.length(); ++j) {
-            std::cout << "  - " << profiles[j] << std::endl;
-        }
-    }
-}
 bool LOAD_QOS_FILE(DDS::DomainParticipantFactory *dpf, const char *qos_file)
 {
     DDS::DomainParticipantFactoryQos factory_qos;
@@ -85,6 +55,86 @@ bool LOAD_QOS_FILE(DDS::DomainParticipantFactory *dpf, const char *qos_file)
         return false;
     }
 
+    return true;
+}
+
+bool GET_PARTICIPANT_QOS( DDS::DomainParticipantQos & qos,
+                          DDS::DomainParticipantFactory * dpf,
+                          const char * qos_file, const char * qos_library, const char * qos_profile )
+{
+    DDS_ReturnCode_t retcode = DDS_RETCODE_OK;
+    if (qos_file != NULL) {
+        retcode = dpf->get_participant_qos_from_profile(qos, qos_library, qos_profile);
+    } else {
+        retcode = dpf->get_default_participant_qos( qos );
+    }
+    if (retcode != DDS_RETCODE_OK) {
+        return false;
+    }
+    return true;
+}
+bool GET_PUBLISHER_QOS( DDS::PublisherQos & qos,
+                        DDS::DomainParticipantFactory * dpf,
+                        DDS::DomainParticipant * dp,
+                        const char * qos_file, const char * qos_library, const char * qos_profile )
+{
+    DDS_ReturnCode_t retcode = DDS_RETCODE_OK;
+    if (qos_file != NULL) {
+        retcode = dpf->get_publisher_qos_from_profile(qos, qos_library, qos_profile);
+    } else {
+        retcode = dp->get_default_publisher_qos( qos );
+    }
+    if (retcode != DDS_RETCODE_OK) {
+        return false;
+    }
+    return true;
+}
+bool GET_SUBSCRIBER_QOS( DDS::SubscriberQos & qos,
+                         DDS::DomainParticipantFactory * dpf,
+                         DDS::DomainParticipant * dp,
+                         const char * qos_file, const char * qos_library, const char * qos_profile )
+{
+    DDS_ReturnCode_t retcode = DDS_RETCODE_OK;
+    if (qos_file != NULL) {
+        retcode = dpf->get_subscriber_qos_from_profile(qos, qos_library, qos_profile);
+    } else {
+        retcode = dp->get_default_subscriber_qos( qos );
+    }
+    if (retcode != DDS_RETCODE_OK) {
+        return false;
+    }
+    return true;
+}
+bool GET_DATAWRITER_QOS( DDS::DataWriterQos & qos,
+                         DDS::DomainParticipantFactory * dpf,
+                         DDS::Publisher * pub,
+                         const char * qos_file, const char * qos_library, const char * qos_profile )
+{
+    DDS_ReturnCode_t retcode = DDS_RETCODE_OK;
+    if (qos_file != NULL) {
+        retcode = dpf->get_datawriter_qos_from_profile(qos, qos_library, qos_profile);
+    } else {
+        retcode = pub->get_default_datawriter_qos( qos );
+    }
+    if (retcode != DDS_RETCODE_OK) {
+        return false;
+    }
+    return true;
+}
+bool GET_DATAREADER_QOS( DDS::DataReaderQos & qos,
+                         DDS::DomainParticipantFactory * dpf,
+                         DDS::Subscriber * sub,
+                         const char * qos_file, const char * qos_library, const char * qos_profile )
+{
+    DDS_ReturnCode_t retcode = DDS_RETCODE_OK;
+    if (qos_file != NULL) {
+        retcode = dpf->get_datareader_qos_from_profile(qos, qos_library, qos_profile);
+    } else {
+        retcode = sub->get_default_datareader_qos( qos );
+    }
+    if (retcode != DDS_RETCODE_OK) {
+        return false;
+    }
     return true;
 }
 
@@ -203,7 +253,7 @@ DDS::DynamicType * CREATE_TYPE(
     const DDS::DynamicType *dt = NULL;
     DDS::DomainParticipantFactoryQos factory_qos;
 
-    if (dp && types_uri && type_name) {
+    if (dp != NULL && types_uri != NULL && type_name != NULL) {
         if (TheParticipantFactory->get_qos(factory_qos) != DDS_RETCODE_OK) {
             return NULL;
         }

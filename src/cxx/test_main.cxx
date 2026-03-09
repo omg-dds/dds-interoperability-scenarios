@@ -18,8 +18,6 @@
 #include <getopt.h>
 #include <iostream>
 
-#define RTI_CONNEXT_DDS
-
 #if defined(RTI_CONNEXT_DDS)
 #include "variant_rti_connext_dds.h"
 #elif defined(TWINOAKS_COREDX)
@@ -307,8 +305,6 @@ public:
     type_consistency.ignore_enum_literal_names =
             TypeConsistency_get_default().ignore_enum_literal_names;
 #endif
-
-    disable_type_info = false;
 
     topic_name         = NULL;
     type_name          = NULL;
@@ -1109,10 +1105,9 @@ public:
     }
 
     DomainParticipantQos dp_qos;
-    if (options->qos_profile != NULL){
-        dpf->get_participant_qos_from_profile(dp_qos, options->qos_library, options->qos_profile);
-    } else {
-        dpf->get_default_participant_qos(dp_qos);
+    if (!GET_PARTICIPANT_QOS(dp_qos, dpf, options->qos_file, options->qos_library, options->qos_profile)) {
+        logger.log_message("Error loading participant QoS", Verbosity::ERROR);
+        return false;
     }
 
     if (options->disable_type_info) {
@@ -1187,10 +1182,9 @@ public:
     PublisherQos  pub_qos;
     DataWriterQos dw_qos;
 
-    if ( options->qos_profile != NULL) {
-        dpf->get_publisher_qos_from_profile(pub_qos, options->qos_library, options->qos_profile);
-    } else {
-        dp->get_default_publisher_qos( pub_qos );
+    if (!GET_PUBLISHER_QOS(pub_qos, dpf, dp, options->qos_file, options->qos_library, options->qos_profile)) {
+        logger.log_message("Error loading publisher QoS", Verbosity::ERROR);
+        return false;
     }
 
     // only if qos profile not provided
@@ -1208,10 +1202,9 @@ public:
     logger.log_message("Publisher created", Verbosity::DEBUG);
     logger.log_message("Data Writer QoS:", Verbosity::DEBUG);
 
-    if (options->qos_profile != NULL) {
-        dpf->get_datawriter_qos_from_profile(dw_qos, options->qos_library, options->qos_profile);
-    } else {
-        pub->get_default_datawriter_qos( dw_qos );
+    if (!GET_DATAWRITER_QOS(dw_qos, dpf, pub, options->qos_file, options->qos_library, options->qos_profile)) {
+        logger.log_message("Error loading data writer QoS", Verbosity::ERROR);
+        return false;
     }
 
     // only modify the qos if the profile is not set, except for the DataRepresentation
@@ -1265,10 +1258,6 @@ public:
         logger.log_message("    HistoryDepth = " + std::to_string(dw_qos.history.depth), Verbosity::DEBUG);
         }
 
-#if defined(TWINOAKS_COREDX)
-        if ( options->disable_type_info )
-        dw_qos.rtps_writer.send_typeobj_v2 = 0;
-#endif
     }
 
     if (echo) {
@@ -1295,10 +1284,9 @@ public:
     SubscriberQos sub_qos;
     DataReaderQos dr_qos;
 
-    if (options->qos_profile != NULL) {
-        dpf->get_subscriber_qos_from_profile(sub_qos, options->qos_library, options->qos_profile);
-    } else {
-        dp->get_default_subscriber_qos( sub_qos );
+    if (!GET_SUBSCRIBER_QOS(sub_qos, dpf, dp, options->qos_file, options->qos_library, options->qos_profile)) {
+        logger.log_message("Error loading subscriber QoS", Verbosity::ERROR);
+        return false;
     }
 
     if (options->qos_profile == NULL) {
@@ -1315,10 +1303,9 @@ public:
     logger.log_message("Subscriber created", Verbosity::DEBUG);
     logger.log_message("Data Reader QoS:", Verbosity::DEBUG);
 
-    if (options->qos_profile != NULL) {
-        dpf->get_datareader_qos_from_profile(dr_qos, options->qos_library, options->qos_profile);
-    } else {
-        sub->get_default_datareader_qos( dr_qos );
+    if (!GET_DATAREADER_QOS(dr_qos, dpf, sub, options->qos_file, options->qos_library, options->qos_profile)) {
+        logger.log_message("Error loading data reader QoS", Verbosity::ERROR);
+        return false;
     }
 
     // only modify the qos if the profile is not set, except for the DataRepresentation
@@ -1377,11 +1364,6 @@ public:
     logger.log_message("                    * ignore_member_names    = "  + std::to_string(dr_qos.type_consistency.ignore_member_names), Verbosity::DEBUG );
     logger.log_message("                    * prevent_type_widening  = "  + std::to_string(dr_qos.type_consistency.prevent_type_widening), Verbosity::DEBUG );
     logger.log_message("                    * force_type_validation  = "  + std::to_string(dr_qos.type_consistency.force_type_validation), Verbosity::DEBUG );
-
-#if defined(TWINOAKS_COREDX)
-    if ( options->disable_type_info )
-      dr_qos.rtps_reader.send_typeobj_v2 = 0;
-#endif
 
     if (echo) {
         dr = sub->create_datareader(topic_echo, dr_qos, NULL, LISTENER_STATUS_MASK_NONE);
@@ -1442,51 +1424,38 @@ public:
             return false;
         }
         // DATA_AVAILABLE_STATUS is triggered, we can take the data
-#if   defined(RTI_CONNEXT_DDS) || defined(OPENDDS) || defined(EPROSIMA_FAST_DDS) || defined(INTERCOM_DDS)
         retval = ddr->take ( samples,
-                sample_infos,
-                LENGTH_UNLIMITED,
-                ANY_SAMPLE_STATE,
-                ANY_VIEW_STATE,
-                ANY_INSTANCE_STATE );
-#elif defined(TWINOAKS_COREDX)
-        retval = ddr->take ( &samples,
-                &sample_infos,
-                LENGTH_UNLIMITED,
-                ANY_SAMPLE_STATE,
-                ANY_VIEW_STATE,
-                ANY_INSTANCE_STATE );
-#endif
+                             sample_infos,
+                             LENGTH_UNLIMITED,
+                             ANY_SAMPLE_STATE,
+                             ANY_VIEW_STATE,
+                             ANY_INSTANCE_STATE );
         if (retval == RETCODE_OK) {
-            unsigned int i;
-            for (i = 0; i < (unsigned int) samples.length(); i++)  {
+          unsigned int i;
+          for (i = 0; i < (unsigned int) samples.length(); i++)  {
 #if   defined(RTI_CONNEXT_DDS)
-                DynamicData        *sample      = &samples[i];
-                SampleInfo         *sample_info = &sample_infos[i];
+            DynamicData        *sample      = &samples[i];
+            SampleInfo         *sample_info = &sample_infos[i];
 #elif defined(TWINOAKS_COREDX)
-                DynamicData        *sample      = samples[i];
-                SampleInfo         *sample_info = sample_infos[i];
+            DynamicData        *sample      = samples[i];
+            SampleInfo         *sample_info = sample_infos[i];
 #endif
 
             if (sample_info->valid_data)  {
-                printf( "echo sample_received()\n" );
-                PRINT_DATA(sample);
-                data_read = true;
-                // to avoid extra copies, we compare the samples here instead of
-                // returning the sample and comparing in the caller
-                if (*sample == *published_sample) {
-                    printf("Echoed sample is the same as published\n");
-                } else {
-                    printf("Echoed sample is not the same as published\n");
-                }
+              printf( "echo sample_received()\n" );
+              PRINT_DATA(sample);
+              data_read = true;
+              // to avoid extra copies, we compare the samples here instead of
+              // returning the sample and comparing in the caller
+              if (*sample == *published_sample) {
+                printf("Echoed sample is the same as published\n");
+              } else {
+                printf("Echoed sample is not the same as published\n");
+              }
             }
+          }
 
-#if   defined(RTI_CONNEXT_DDS)
-            ddr->return_loan(samples, sample_infos);
-#elif defined(TWINOAKS_COREDX)
-            ddr->return_loan( &samples, &sample_infos );
-#endif
-            }
+          ddr->return_loan(samples, sample_infos);
         }
     } while (retval == RETCODE_OK);
 
@@ -1504,15 +1473,11 @@ public:
 
     while (samples_written < num_samples) {
       DynamicDataWriter *ddw = dynamic_cast<DynamicDataWriter *>(dw);
-#if defined(RTI_CONNEXT_DDS)
       ddw->write(*sample, HANDLE_NIL);
-#elif defined(TWINOAKS_COREDX)
-      ddw->write(sample, HANDLE_NIL);
-#endif
-        samples_written++;
-        if (samples_written < num_samples) {
-          usleep(1000000);
-        }
+      samples_written++;
+      if (samples_written < num_samples) {
+        usleep(1000000);
+      }
     }
     return true;
   }
@@ -1527,30 +1492,21 @@ public:
 
       do {
         DynamicDataReader * ddr = dynamic_cast<DDS::DynamicDataReader*>(dr);
-#if   defined(RTI_CONNEXT_DDS) || defined(OPENDDS) || defined(EPROSIMA_FAST_DDS) || defined(INTERCOM_DDS)
-                    retval = ddr->take ( samples,
-                            sample_infos,
-                            LENGTH_UNLIMITED,
-                            ANY_SAMPLE_STATE,
-                            ANY_VIEW_STATE,
-                            ANY_INSTANCE_STATE );
-#elif defined(TWINOAKS_COREDX)
-                    retval = ddr->take ( &samples,
-                            &sample_infos,
-                            LENGTH_UNLIMITED,
-                            ANY_SAMPLE_STATE,
-                            ANY_VIEW_STATE,
-                            ANY_INSTANCE_STATE );
-#endif
+        retval = ddr->take ( samples,
+                             sample_infos,
+                             LENGTH_UNLIMITED,
+                             ANY_SAMPLE_STATE,
+                             ANY_VIEW_STATE,
+                             ANY_INSTANCE_STATE );
         if (retval == RETCODE_OK) {
           unsigned int i;
           for (i = 0; i < (unsigned int) samples.length(); i++)  {
 #if   defined(RTI_CONNEXT_DDS)
-                DynamicData        *sample      = &samples[i];
-                SampleInfo         *sample_info = &sample_infos[i];
+            DynamicData        *sample      = &samples[i];
+            SampleInfo         *sample_info = &sample_infos[i];
 #elif defined(TWINOAKS_COREDX)
-                DynamicData        *sample      = samples[i];
-                SampleInfo         *sample_info = sample_infos[i];
+            DynamicData        *sample      = samples[i];
+            SampleInfo         *sample_info = sample_infos[i];
 #endif
 
             if (sample_info->valid_data)  {
@@ -1566,12 +1522,10 @@ public:
             }
           }
 
-#if   defined(RTI_CONNEXT_DDS)
-            ddr->return_loan(samples, sample_infos);
-#elif defined(TWINOAKS_COREDX)
-            ddr->return_loan( &samples, &sample_infos );
-#endif
         }
+
+        ddr->return_loan(samples, sample_infos);
+
       } while (retval == RETCODE_OK);
 
       usleep(100000);
@@ -1588,7 +1542,6 @@ public:
         logger.log_message("Error creating DynamicData", Verbosity::ERROR);
         return false;
     }
-    PRINT_DATA( dd );
     if (INIT_DATA(dd, options->xml_data_uri, options->json_data_uri)
             != DDS_RETCODE_OK) {
         logger.log_message("Error initializing data", Verbosity::ERROR);
@@ -1597,11 +1550,7 @@ public:
 
     while (!all_done) {
       DynamicDataWriter *ddw = dynamic_cast<DynamicDataWriter *>(dw);
-#if defined(RTI_CONNEXT_DDS)
       ddw->write(*dd, HANDLE_NIL);
-#elif defined(TWINOAKS_COREDX)
-      ddw->write(dd, HANDLE_NIL);
-#endif
       if (options->print_samples)
         {
           printf(" Wrote:\n" );
