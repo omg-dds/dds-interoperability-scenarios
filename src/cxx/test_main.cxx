@@ -1105,7 +1105,10 @@ public:
     }
 
     DomainParticipantQos dp_qos;
-    GET_PARTICIPANT_QOS( dp_qos, dpf, options->qos_file, options->qos_library, options->qos_profile );
+    if (!GET_PARTICIPANT_QOS(dp_qos, dpf, options->qos_file, options->qos_library, options->qos_profile)) {
+        logger.log_message("Error loading participant QoS", Verbosity::ERROR);
+        return false;
+    }
 
     if (options->disable_type_info) {
         disable_type_information(dp_qos);
@@ -1179,7 +1182,10 @@ public:
     PublisherQos  pub_qos;
     DataWriterQos dw_qos;
 
-    GET_PUBLISHER_QOS( pub_qos, dpf, dp, options->qos_file, options->qos_library, options->qos_profile );
+    if (!GET_PUBLISHER_QOS(pub_qos, dpf, dp, options->qos_file, options->qos_library, options->qos_profile)) {
+        logger.log_message("Error loading publisher QoS", Verbosity::ERROR);
+        return false;
+    }
 
     // only if qos profile not provided
     if (options->qos_profile == NULL) {
@@ -1196,7 +1202,10 @@ public:
     logger.log_message("Publisher created", Verbosity::DEBUG);
     logger.log_message("Data Writer QoS:", Verbosity::DEBUG);
 
-    GET_DATAWRITER_QOS( dw_qos, dpf, pub, options->qos_file, options->qos_library, options->qos_profile );
+    if (!GET_DATAWRITER_QOS(dw_qos, dpf, pub, options->qos_file, options->qos_library, options->qos_profile)) {
+        logger.log_message("Error loading data writer QoS", Verbosity::ERROR);
+        return false;
+    }
 
     // only modify the qos if the profile is not set, except for the DataRepresentation
 #if   defined(RTI_CONNEXT_DDS)
@@ -1275,8 +1284,11 @@ public:
     SubscriberQos sub_qos;
     DataReaderQos dr_qos;
 
-    GET_SUBSCRIBER_QOS( sub_qos, dpf, dp, options->qos_file, options->qos_library, options->qos_profile );
-    
+    if (!GET_SUBSCRIBER_QOS(sub_qos, dpf, dp, options->qos_file, options->qos_library, options->qos_profile)) {
+        logger.log_message("Error loading subscriber QoS", Verbosity::ERROR);
+        return false;
+    }
+
     if (options->qos_profile == NULL) {
         if ( options->partition != NULL ) {
         StringSeq_push(sub_qos.partition.name, options->partition);
@@ -1291,7 +1303,10 @@ public:
     logger.log_message("Subscriber created", Verbosity::DEBUG);
     logger.log_message("Data Reader QoS:", Verbosity::DEBUG);
 
-    GET_DATAREADER_QOS( dr_qos, dpf, sub, options->qos_file, options->qos_library, options->qos_profile );
+    if (!GET_DATAREADER_QOS(dr_qos, dpf, sub, options->qos_file, options->qos_library, options->qos_profile)) {
+        logger.log_message("Error loading data reader QoS", Verbosity::ERROR);
+        return false;
+    }
 
     // only modify the qos if the profile is not set, except for the DataRepresentation
 
@@ -1439,7 +1454,7 @@ public:
               }
             }
           }
-          
+
           ddr->return_loan(samples, sample_infos);
         }
     } while (retval == RETCODE_OK);
@@ -1508,7 +1523,9 @@ public:
           }
 
         }
-        ddr->return_loan( &samples, &sample_infos );
+
+        ddr->return_loan(samples, sample_infos);
+
       } while (retval == RETCODE_OK);
 
       usleep(100000);
@@ -1530,7 +1547,6 @@ public:
         logger.log_message("Error initializing data", Verbosity::ERROR);
         return false;
     }
-    PRINT_DATA( dd );
 
     while (!all_done) {
       DynamicDataWriter *ddw = dynamic_cast<DynamicDataWriter *>(dw);
