@@ -61,7 +61,7 @@ def remove_ansi_colors(text):
     cleaned_str = ansi_escape.sub('', text)
     return cleaned_str
 
-def no_check(child_sub, samples_sent, last_sample_saved, timeout):
+def no_check(child_sub, publisher_typeid_queue, timeout):
     return ReturnCode.OK
 
 def check_pub_sub_app_params (parameters: list[str]):

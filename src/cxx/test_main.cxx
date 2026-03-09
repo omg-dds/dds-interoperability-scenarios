@@ -1130,6 +1130,7 @@ public:
     }
 
     if (options->print_typeid) {
+        std::cout << "Printing type id:" << std::endl;
         PRINT_TYPEID(dt, options->type_object_version);
     }
 
@@ -1232,30 +1233,30 @@ public:
         logger.log_message("    Durability = " + QosUtils::to_string(dw_qos.durability.kind), Verbosity::DEBUG);
 
         if ( options->ownership_strength == -1 ) {
-        dw_qos.ownership.kind = SHARED_OWNERSHIP_QOS;
+            dw_qos.ownership.kind = SHARED_OWNERSHIP_QOS;
         }
         logger.log_message("    Ownership = " + QosUtils::to_string(dw_qos.ownership.kind), Verbosity::DEBUG);
         if (dw_qos.ownership.kind == EXCLUSIVE_OWNERSHIP_QOS){
-        logger.log_message("    OwnershipStrength = " + std::to_string(dw_qos.ownership_strength.value), Verbosity::DEBUG);
+            logger.log_message("    OwnershipStrength = " + std::to_string(dw_qos.ownership_strength.value), Verbosity::DEBUG);
         }
 
         if ( options->deadline_interval > 0 ) {
-        dw_qos.deadline.period.sec      = options->deadline_interval;
-        dw_qos.deadline.period.nanosec  = 0;
+            dw_qos.deadline.period.sec      = options->deadline_interval;
+            dw_qos.deadline.period.nanosec  = 0;
         }
         logger.log_message("    DeadlinePeriod = " + std::to_string(dw_qos.deadline.period.sec), Verbosity::DEBUG);
 
         // options->history_depth < 0 means leave default value
         if ( options->history_depth > 0 )  {
-        dw_qos.history.kind  = KEEP_LAST_HISTORY_QOS;
-        dw_qos.history.depth = options->history_depth;
+            dw_qos.history.kind  = KEEP_LAST_HISTORY_QOS;
+            dw_qos.history.depth = options->history_depth;
         }
         else if ( options->history_depth == 0 ) {
-        dw_qos.history.kind  = KEEP_ALL_HISTORY_QOS;
+            dw_qos.history.kind  = KEEP_ALL_HISTORY_QOS;
         }
         logger.log_message("    History = " + QosUtils::to_string(dw_qos.history.kind), Verbosity::DEBUG);
         if (dw_qos.history.kind == KEEP_LAST_HISTORY_QOS){
-        logger.log_message("    HistoryDepth = " + std::to_string(dw_qos.history.depth), Verbosity::DEBUG);
+            logger.log_message("    HistoryDepth = " + std::to_string(dw_qos.history.depth), Verbosity::DEBUG);
         }
 
     }
@@ -1291,7 +1292,7 @@ public:
 
     if (options->qos_profile == NULL) {
         if ( options->partition != NULL ) {
-        StringSeq_push(sub_qos.partition.name, options->partition);
+            StringSeq_push(sub_qos.partition.name, options->partition);
         }
     }
 
@@ -1332,28 +1333,28 @@ public:
 
         logger.log_message("    Ownership = " + QosUtils::to_string(dr_qos.ownership.kind), Verbosity::DEBUG);
         if ( options->timebasedfilter_interval > 0) {
-        dr_qos.time_based_filter.minimum_separation.sec      = options->timebasedfilter_interval;
-        dr_qos.time_based_filter.minimum_separation.nanosec  = 0;
+            dr_qos.time_based_filter.minimum_separation.sec      = options->timebasedfilter_interval;
+            dr_qos.time_based_filter.minimum_separation.nanosec  = 0;
         }
         logger.log_message("    TimeBasedFilter = " + std::to_string(dr_qos.time_based_filter.minimum_separation.sec), Verbosity::DEBUG);
 
         if ( options->deadline_interval > 0 ) {
-        dr_qos.deadline.period.sec      = options->deadline_interval;
-        dr_qos.deadline.period.nanosec  = 0;
+            dr_qos.deadline.period.sec      = options->deadline_interval;
+            dr_qos.deadline.period.nanosec  = 0;
         }
         logger.log_message("    DeadlinePeriod = " + std::to_string(dr_qos.deadline.period.sec), Verbosity::DEBUG);
 
         // options->history_depth < 0 means leave default value
         if ( options->history_depth > 0 )  {
-        dr_qos.history.kind  = KEEP_LAST_HISTORY_QOS;
-        dr_qos.history.depth = options->history_depth;
+            dr_qos.history.kind  = KEEP_LAST_HISTORY_QOS;
+            dr_qos.history.depth = options->history_depth;
         }
         else if ( options->history_depth == 0 ) {
-        dr_qos.history.kind  = KEEP_ALL_HISTORY_QOS;
+            dr_qos.history.kind  = KEEP_ALL_HISTORY_QOS;
         }
         logger.log_message("    History = " + QosUtils::to_string(dr_qos.history.kind), Verbosity::DEBUG);
         if (dr_qos.history.kind == KEEP_LAST_HISTORY_QOS){
-        logger.log_message("    HistoryDepth = " + std::to_string(dr_qos.history.depth), Verbosity::DEBUG);
+            logger.log_message("    HistoryDepth = " + std::to_string(dr_qos.history.depth), Verbosity::DEBUG);
         }
     }
 
@@ -1551,11 +1552,10 @@ public:
     while (!all_done) {
       DynamicDataWriter *ddw = dynamic_cast<DynamicDataWriter *>(dw);
       ddw->write(*dd, HANDLE_NIL);
-      if (options->print_samples)
-        {
+      if (options->print_samples) {
           printf(" Wrote:\n" );
           PRINT_DATA( dd );
-        }
+      }
       run_subscriber_echo(dd);
     }
     CLEANUP_DATA( dd );

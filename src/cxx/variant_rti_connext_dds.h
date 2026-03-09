@@ -176,7 +176,7 @@ void set_type_object_version(DDS::DomainParticipantQos &dp_qos, int version)
     }
 }
 
-void print_type_objectV1(DDS::DynamicType *dt) {
+void print_typeid_v1(DDS::DynamicType *dt) {
     DDS_TypeObject *type_object = DDS_TypeObject_create_from_typecode(dt);
     if (type_object == NULL) {
         std::cerr << "Failed to create Type Object from TypeCode" << std::endl;
@@ -188,7 +188,7 @@ void print_type_objectV1(DDS::DynamicType *dt) {
     DDS_TypeObject_delete(type_object);
 }
 
-void print_type_objectV2(DDS::DynamicType *dt) {
+void print_typeid_v2(DDS::DynamicType *dt) {
     DDS_TypeObjectV2EquivalenceHash completeHash;
     DDS_TypeObjectV2 *type_object_v2 =
             DDS_TypeObjectV2_create_from_typecode(dt, &completeHash);
@@ -211,9 +211,9 @@ void
 PRINT_TYPEID(DDS::DynamicType *dt, int version)
 {
     if (version == 1) {
-        print_type_objectV1(dt);
+        print_typeid_v1(dt);
     } else if (version == 2) {
-        print_type_objectV2(dt);
+        print_typeid_v2(dt);
     } else {
         std::cerr << "Unsupported Type Object version: " << version
                 << ". Cannot print type information." << std::endl;

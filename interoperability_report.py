@@ -39,8 +39,7 @@ def run_subscriber_test(
         produced_code: "list[int]",
         produced_code_index: int,
         subscriber_index: int,
-        samples_sent: "list[multiprocessing.Queue]",
-        last_sample_saved: "list[multiprocessing.Queue]",
+        publisher_typeid_queue: "list[multiprocessing.Queue]",
         verbosity: bool,
         timeout: int,
         file: tempfile.TemporaryFile,
@@ -61,12 +60,9 @@ def run_subscriber_test(
                 where the ReturnCode is saved.
         subscriber_index <<in>>: index of the subscriber. For the first
                 subscriber it is 1, for the second 2, etc.
-        samples_sent <<in>>: list of multiprocessing Queues with the samples
-                the Publishers send. Element 1 of the list is for
+        publisher_typeid_queue <<in>>: list of multiprocessing Queues with the
+                type IDs the Publishers types use. Element 1 of the list is for
                 Publisher 1, etc.
-        last_sample_saved <<in>>: list of multiprocessing Queues with the last
-                sample saved on samples_sent for each Publisher. Element 1 of
-                the list is for Publisher 1, etc.
         verbosity <<in>>: print debug information.
         timeout <<in>>: time pexpect waits until it matches a pattern.
         file <<inout>>: temporal file to save test application output.
@@ -103,78 +99,96 @@ def run_subscriber_test(
         child_sub = pexpect.spawnu(f'{name_executable} {parameters}')
         child_sub.logfile = file
 
-        # Step 2: Check if the topic is created
-        log_message(f'Subscriber {subscriber_index}: Waiting for topic creation',
-                verbosity)
-        index = child_sub.expect(
-            [
-                'Create topic:', # index = 0
-                pexpect.TIMEOUT, # index = 1
-                pexpect.EOF # index = 2
-            ],
-            timeout
-        )
-
-        if index == 1 or index == 2:
-            produced_code[produced_code_index] = ReturnCode.TOPIC_NOT_CREATED
-        elif index == 0:
-            # Step 3: Check if the reader is created
-            log_message(f'Subscriber {subscriber_index}: Waiting for DataReader '
-                    'creation', verbosity)
+        if '--print-typeid' in parameters:
+            # Check type id is printed
+            log_message(f'Subscriber {subscriber_index}: Waiting for type id to be printed',
+                    verbosity)
             index = child_sub.expect(
                 [
-                    'Create reader for topic:', # index = 0
-                    'failed to create content filtered topic', # index = 1
-                    pexpect.TIMEOUT, # index = 2
+                    'Printing type id:', # index = 0
+                    pexpect.TIMEOUT, # index = 1
+                    pexpect.EOF # index = 2
+                ],
+                timeout
+            )
+            if index == 0:
+                produced_code[produced_code_index] = check_function(
+                        child_sub, publisher_typeid_queue, timeout)
+            if index == 1 or index == 2:
+                produced_code[produced_code_index] = ReturnCode.DATA_NOT_CORRECT
+        else:
+            # Step 2: Check if the topic is created
+            log_message(f'Subscriber {subscriber_index}: Waiting for topic creation',
+                    verbosity)
+            index = child_sub.expect(
+                [
+                    'Create topic:', # index = 0
+                    pexpect.TIMEOUT, # index = 1
                     pexpect.EOF # index = 2
                 ],
                 timeout
             )
 
-            if index == 2 or index == 3:
-                produced_code[produced_code_index] = ReturnCode.READER_NOT_CREATED
-            elif index == 1:
-                produced_code[produced_code_index] = ReturnCode.FILTER_NOT_CREATED
+            if index == 1 or index == 2:
+                produced_code[produced_code_index] = ReturnCode.TOPIC_NOT_CREATED
             elif index == 0:
-                # Step 4: Check if the reader matches the writer
-                log_message(f'Subscriber {subscriber_index}: Waiting for matching '
-                        'DataWriter', verbosity)
-                # the normal flow of the application is to find on_subscription_matched()
-                # and then on_liveliness_changed(). However, in some cases the
-                # situation is the opposite. This will handle those cases.
-                # pexpect searches the results in order, so a matching on
-                # on_subscription_matched() takes precedence over on_liveliness_changed()
+                # Step 3: Check if the reader is created
+                log_message(f'Subscriber {subscriber_index}: Waiting for DataReader '
+                        'creation', verbosity)
                 index = child_sub.expect(
                     [
-                        r'\[[0-9]+\]', # index = 0
-                        'on_requested_incompatible_qos()', # index = 1
-                        'on_requested_deadline_missed()', # index = 2
-                        'sample_received()', # index = 3
-                        'on_inconsistent_topic', # index = 4
-                        pexpect.TIMEOUT, # index = 5
-                        pexpect.EOF, # index = 6
+                        'Create reader for topic:', # index = 0
+                        'failed to create content filtered topic', # index = 1
+                        pexpect.TIMEOUT, # index = 2
+                        pexpect.EOF # index = 2
                     ],
                     timeout
                 )
 
-                if index == 1:
-                    produced_code[produced_code_index] = ReturnCode.INCOMPATIBLE_QOS
-                elif index == 2:
-                    produced_code[produced_code_index] = ReturnCode.DEADLINE_MISSED
-                elif index == 4:
-                    produced_code[produced_code_index] = ReturnCode.INCONSISTENT_TOPIC
-                elif index == 5 or index == 6:
-                    produced_code[produced_code_index] = ReturnCode.DATA_NOT_RECEIVED
-                elif index == 0 or index == 3:
-                    # Step 5: Receiving samples
-                    log_message(f'Subscriber {subscriber_index}: Receiving samples',
-                        verbosity)
+                if index == 2 or index == 3:
+                    produced_code[produced_code_index] = ReturnCode.READER_NOT_CREATED
+                elif index == 1:
+                    produced_code[produced_code_index] = ReturnCode.FILTER_NOT_CREATED
+                elif index == 0:
+                    # Step 4: Check if the reader matches the writer
+                    log_message(f'Subscriber {subscriber_index}: Waiting for matching '
+                            'DataWriter', verbosity)
+                    # the normal flow of the application is to find on_subscription_matched()
+                    # and then on_liveliness_changed(). However, in some cases the
+                    # situation is the opposite. This will handle those cases.
+                    # pexpect searches the results in order, so a matching on
+                    # on_subscription_matched() takes precedence over on_liveliness_changed()
+                    index = child_sub.expect(
+                        [
+                            r'\[[0-9]+\]', # index = 0
+                            'on_requested_incompatible_qos()', # index = 1
+                            'on_requested_deadline_missed()', # index = 2
+                            'sample_received()', # index = 3
+                            'on_inconsistent_topic', # index = 4
+                            pexpect.TIMEOUT, # index = 5
+                            pexpect.EOF, # index = 6
+                        ],
+                        timeout
+                    )
 
-                    # this is used to check how the samples are arriving
-                    # to the Subscriber. By default it does not check
-                    # anything and returns ReturnCode.OK.
-                    produced_code[produced_code_index] = check_function(
-                        child_sub, samples_sent, last_sample_saved, timeout)
+                    if index == 1:
+                        produced_code[produced_code_index] = ReturnCode.INCOMPATIBLE_QOS
+                    elif index == 2:
+                        produced_code[produced_code_index] = ReturnCode.DEADLINE_MISSED
+                    elif index == 4:
+                        produced_code[produced_code_index] = ReturnCode.INCONSISTENT_TOPIC
+                    elif index == 5 or index == 6:
+                        produced_code[produced_code_index] = ReturnCode.DATA_NOT_RECEIVED
+                    elif index == 0 or index == 3:
+                        # Step 5: Receiving samples
+                        log_message(f'Subscriber {subscriber_index}: Receiving samples',
+                            verbosity)
+
+                        # this is used to check how the samples are arriving
+                        # to the Subscriber. By default it does not check
+                        # anything and returns ReturnCode.OK.
+                        produced_code[produced_code_index] = check_function(
+                            child_sub, publisher_typeid_queue, timeout)
 
         subscriber_finished.set()   # set subscriber as finished
         log_message(f'Subscriber {subscriber_index}: Waiting for Publishers to '
@@ -194,13 +208,13 @@ def run_publisher_test(
         produced_code: "list[int]",
         produced_code_index: int,
         publisher_index: int,
-        samples_sent: multiprocessing.Queue,
-        last_sample_saved: multiprocessing.Queue,
+        publisher_typeid_queue: multiprocessing.Queue,
         verbosity: bool,
         timeout: int,
         file: tempfile.TemporaryFile,
         subscribers_finished: "list[multiprocessing.Event]",
-        publisher_finished: multiprocessing.Event):
+        publisher_finished: multiprocessing.Event,
+        check_function: "function"):
 
     """ This function runs the publisher test application with
         the specified parameters. Then it saves the
@@ -215,10 +229,8 @@ def run_publisher_test(
                 where the ReturnCode is saved.
         publisher_index <<in>>: index of the publisher. For the first
                 publisher it is 1, for the second 2, etc.
-        samples_sent <<out>>: this variable contains the samples
-                the Publisher sends.
-        last_sample_saved <<out>>: this variable contains the last sample
-                saved on samples_sent.
+        publisher_typeid_queue <<out>>: this variable contains the type IDs
+                the Publisher type uses.
         verbosity <<in>>: print debug information.
         timeout <<in>>: time pexpect waits until it matches a pattern.
         file <<inout>>: temporal file to save test application output.
@@ -227,6 +239,8 @@ def run_publisher_test(
                 Element 1 of the list is for Subscriber 1, etc.
         publisher_finished <<inout>>: object event from multiprocessing
                 that is set when the publisher is finished.
+        check_function <<in>>: function to check if the test passed on the
+                Publisher side.
 
         The function runs the test application as a Publisher
         with the parameters defined.
@@ -253,102 +267,135 @@ def run_publisher_test(
         child_pub = pexpect.spawnu(f'{name_executable} {parameters}')
         child_pub.logfile = file
 
-        # Step 2: Check if the topic is created
-        log_message(f'Publisher {publisher_index}: Waiting for topic creation',
-                verbosity)
-        index = child_pub.expect(
-            [
-                'Create topic:', # index == 0
-                pexpect.TIMEOUT, # index == 1
-                pexpect.EOF # index == 2
-            ],
-            timeout
-        )
-
-        if index == 1 or index == 2:
-            produced_code[produced_code_index] = ReturnCode.TOPIC_NOT_CREATED
-        elif index == 0:
-            # Step 3: Check if the writer is created
-            log_message(f'Publisher {publisher_index}: Waiting for DataWriter '
-                    'creation', verbosity)
+        if '--print-typeid' in parameters:
+            # Check type id is printed
+            log_message(f'Publisher {publisher_index}: Waiting for type id to be printed',
+                    verbosity)
             index = child_pub.expect(
                 [
-                    'Create writer for topic', # index = 0
+                    'Printing type id:', # index = 0
                     pexpect.TIMEOUT, # index = 1
+                    pexpect.EOF # index = 2
+                ],
+                timeout
+            )
+            if index == 0:
+                index = child_pub.expect([
+                        r'Type Object V[1|2]([^\n]*)\n', # index = 0
+                        pexpect.TIMEOUT, # index = 1
+                        pexpect.EOF # index = 2
+                    ],
+                    timeout)
+                if index == 1 or index == 2:
+                    produced_code[produced_code_index] = ReturnCode.DATA_NOT_CORRECT
+                if index == 0:
+                    sub_string = re.search(r'Type Object V([1|2])',
+                            child_pub.before + child_pub.after)
+                    if sub_string is not None and sub_string.group(1) == '1':
+                        typeid_sub_string = re.search(r'Type Object V1 - Type ID: (\w+)',
+                            child_pub.before + child_pub.after)
+                        typeid = typeid_sub_string.group(1) if typeid_sub_string is not None else None
+                    elif sub_string is not None and sub_string.group(1) == '2':
+                        typeid_sub_string = re.search(r'Type Object V2 - Equivalence Hash: (\w+)',
+                            child_pub.before + child_pub.after)
+                        typeid = typeid_sub_string.group(1) if typeid_sub_string is not None else None
+
+                    if typeid is not None:
+                        publisher_typeid_queue.put(typeid)
+                        produced_code[produced_code_index] = ReturnCode.OK
+                    else:
+                        produced_code[produced_code_index] = ReturnCode.DATA_NOT_CORRECT
+        else:
+            # Step 2: Check if the topic is created
+            log_message(f'Publisher {publisher_index}: Waiting for topic creation',
+                    verbosity)
+            index = child_pub.expect(
+                [
+                    'Create topic:', # index == 0
+                    pexpect.TIMEOUT, # index == 1
                     pexpect.EOF # index == 2
                 ],
                 timeout
             )
+
             if index == 1 or index == 2:
-                produced_code[produced_code_index] = ReturnCode.WRITER_NOT_CREATED
+                produced_code[produced_code_index] = ReturnCode.TOPIC_NOT_CREATED
             elif index == 0:
-                # Step 4: Check if the writer matches the reader
-                log_message(f'Publisher {publisher_index}: Waiting for matching '
-                        'DataReader', verbosity)
+                # Step 3: Check if the writer is created
+                log_message(f'Publisher {publisher_index}: Waiting for DataWriter '
+                        'creation', verbosity)
                 index = child_pub.expect(
                     [
-                        'on_publication_matched()', # index = 0
-                        'on_offered_incompatible_qos', # index = 1
-                        'on_inconsistent_topic', # index = 2
-                        pexpect.TIMEOUT, # index = 3
-                        pexpect.EOF # index == 4
+                        'Create writer for topic', # index = 0
+                        pexpect.TIMEOUT, # index = 1
+                        pexpect.EOF # index == 2
                     ],
                     timeout
                 )
-                if index == 3 or index == 4:
-                    produced_code[produced_code_index] = ReturnCode.READER_NOT_MATCHED
-                elif index == 1:
-                    produced_code[produced_code_index] = ReturnCode.INCOMPATIBLE_QOS
-                elif index == 2:
-                    produced_code[produced_code_index] = ReturnCode.INCONSISTENT_TOPIC
+                if index == 1 or index == 2:
+                    produced_code[produced_code_index] = ReturnCode.WRITER_NOT_CREATED
                 elif index == 0:
-                    # In the case that the option -w is selected, the Publisher
-                    # saves the samples sent in order, so the Subscriber can check
-                    # them. In this way, the script can check some functionality
-                    # such as reliability.
-                    # In the case that the option -w is not selected, the Publisher
-                    # will only save the ReturnCode OK.
-                    if '-w' in parameters:
-                        # Step 5: Check whether the writer sends the samples
-                        index = child_pub.expect([
-                                r'\[[0-9]+\]', # index = 0
-                                'on_offered_deadline_missed()', # index = 1
-                                pexpect.TIMEOUT, # index = 2
-                                pexpect.EOF, # index = 3
-                            ],
-                            timeout)
-                        if index == 1 or index == 3:
-                            produced_code[produced_code_index] = ReturnCode.DEADLINE_MISSED
-                        elif index == 2:
-                            produced_code[produced_code_index] = ReturnCode.DATA_NOT_SENT
-                        elif index == 0:
-                            produced_code[produced_code_index] = ReturnCode.OK
-                            log_message(f'Publisher {publisher_index}: Sending '
-                                    'samples', verbosity)
-                            last_sample = ''
-                            for x in range(0, MAX_SAMPLES_SAVED, 1):
-                                # At this point, at least one sample has been printed
-                                # Therefore, that sample is added to samples_sent.
-                                pub_string = re.search(r'[0-9]+ [0-9]+ \[[0-9]+\]',
-                                        child_pub.before + child_pub.after)
-                                last_sample = pub_string.group(0)
-                                samples_sent.put(last_sample)
-                                index = child_pub.expect([
-                                        r'\[[0-9]+\]', # index = 0
-                                        'on_offered_deadline_missed()', # index = 1
-                                        pexpect.TIMEOUT, # index = 2
-                                        pexpect.EOF, # index = 3
-                                    ],
-                                    timeout)
-                                if index == 1:
-                                    produced_code[produced_code_index] = ReturnCode.DEADLINE_MISSED
-                                    break
-                                elif index == 2 or index == 3:
-                                    produced_code[produced_code_index] = ReturnCode.DATA_NOT_SENT
-                                    break
-                            last_sample_saved.put(last_sample)
-                    else:
-                        produced_code[produced_code_index] = ReturnCode.OK
+                    # Step 4: Check if the writer matches the reader
+                    log_message(f'Publisher {publisher_index}: Waiting for matching '
+                            'DataReader', verbosity)
+                    index = child_pub.expect(
+                        [
+                            'on_publication_matched()', # index = 0
+                            'on_offered_incompatible_qos', # index = 1
+                            'on_inconsistent_topic', # index = 2
+                            pexpect.TIMEOUT, # index = 3
+                            pexpect.EOF # index == 4
+                        ],
+                        timeout
+                    )
+                    if index == 3 or index == 4:
+                        produced_code[produced_code_index] = ReturnCode.READER_NOT_MATCHED
+                    elif index == 1:
+                        produced_code[produced_code_index] = ReturnCode.INCOMPATIBLE_QOS
+                    elif index == 2:
+                        produced_code[produced_code_index] = ReturnCode.INCONSISTENT_TOPIC
+                    elif index == 0:
+                        # In the case that the option -w is selected, the Publisher
+                        # saves the samples sent in order, so the Subscriber can check
+                        # them. In this way, the script can check some functionality
+                        # such as reliability.
+                        # In the case that the option -w is not selected, the Publisher
+                        # will only save the ReturnCode OK.
+                        if '-w' in parameters:
+                            # Step 5: Check whether the writer sends the samples
+                            index = child_pub.expect([
+                                    r'\[[0-9]+\]', # index = 0
+                                    'on_offered_deadline_missed()', # index = 1
+                                    pexpect.TIMEOUT, # index = 2
+                                    pexpect.EOF, # index = 3
+                                ],
+                                timeout)
+                            if index == 1 or index == 3:
+                                produced_code[produced_code_index] = ReturnCode.DEADLINE_MISSED
+                            elif index == 2:
+                                produced_code[produced_code_index] = ReturnCode.DATA_NOT_SENT
+                            elif index == 0:
+                                produced_code[produced_code_index] = ReturnCode.OK
+                                log_message(f'Publisher {publisher_index}: Sending '
+                                        'samples', verbosity)
+                                for x in range(0, MAX_SAMPLES_SAVED, 1):
+                                    # At this point, at least one sample has been printed
+                                    index = child_pub.expect([
+                                            r'\[[0-9]+\]', # index = 0
+                                            'on_offered_deadline_missed()', # index = 1
+                                            pexpect.TIMEOUT, # index = 2
+                                            pexpect.EOF, # index = 3
+                                        ],
+                                        timeout)
+                                    if index == 1:
+                                        produced_code[produced_code_index] = ReturnCode.DEADLINE_MISSED
+                                        break
+                                    elif index == 2 or index == 3:
+                                        produced_code[produced_code_index] = ReturnCode.DATA_NOT_SENT
+                                        break
+                        else:
+                            produced_code[produced_code_index] = check_function(
+                                    child_pub, publisher_typeid_queue, timeout)
 
         log_message(f'Publisher {publisher_index}: Waiting for Subscribers to finish',
                 verbosity)
@@ -370,7 +417,8 @@ def run_test(
     expected_codes: "list[str]",
     verbosity: bool,
     timeout: int,
-    check_function: "function"):
+    sub_check_function: "function",
+    pub_check_function: "function"):
 
     """ Run the Publisher and the Subscriber applications and check
         the actual and the expected ReturnCode.
@@ -403,7 +451,8 @@ def run_test(
             f'    expected_codes: {expected_codes}\n'
             f'    verbosity: {verbosity}\n'
             f'    timeout: {timeout}\n'
-            f'    check_function: {check_function.__name__}',
+            f'    sub_check_function: {sub_check_function.__name__}\n'
+            f'    pub_check_function: {pub_check_function.__name__}',
             verbosity)
 
     # numbers of publishers/subscriber we will have. It depends on how
@@ -428,9 +477,7 @@ def run_test(
     #     - return_codes[1] contains Subscriber test application ReturnCode
     manager = multiprocessing.Manager()
     return_codes = manager.list(range(num_entities))
-    samples_sent = [] # used for storing the samples the Publishers send.
-                      # It is a list with one Queue for each Publisher.
-    last_sample_saved = [] # used for storing the last value sent by each Publisher.
+    publisher_typeid_queue = [] # used for storing the last value sent by each Publisher.
 
     # list of multiprocessing Events used as semaphores to control the end of
     # the processes, one for each entity.
@@ -454,8 +501,7 @@ def run_test(
         temporary_file.append(tempfile.TemporaryFile(mode='w+t'))
         if ('-P ' in element or element.endswith('-P')):
             publishers_finished.append(multiprocessing.Event())
-            samples_sent.append(multiprocessing.Queue())
-            last_sample_saved.append(multiprocessing.Queue())
+            publisher_typeid_queue.append(multiprocessing.Queue())
         elif ('-S ' in element or element.endswith('-S')):
             subscribers_finished.append(multiprocessing.Event())
         else:
@@ -474,13 +520,13 @@ def run_test(
                         'produced_code':return_codes,
                         'produced_code_index':i,
                         'publisher_index':publisher_number+1,
-                        'samples_sent':samples_sent[publisher_number],
-                        'last_sample_saved':last_sample_saved[publisher_number],
+                        'publisher_typeid_queue':publisher_typeid_queue[publisher_number],
                         'verbosity':verbosity,
                         'timeout':timeout,
                         'file':temporary_file[i],
                         'subscribers_finished':subscribers_finished,
-                        'publisher_finished':publishers_finished[publisher_number]}))
+                        'publisher_finished':publishers_finished[publisher_number],
+                        'check_function':pub_check_function}))
             publisher_number += 1
             entity_type.append(f'Publisher_{publisher_number}')
             time.sleep(1)
@@ -498,14 +544,13 @@ def run_test(
                         'produced_code':return_codes,
                         'produced_code_index':i,
                         'subscriber_index':subscriber_number+1,
-                        'samples_sent':samples_sent,
-                        'last_sample_saved':last_sample_saved,
+                        'publisher_typeid_queue':publisher_typeid_queue,
                         'verbosity':verbosity,
                         'timeout':timeout,
                         'file':temporary_file[i],
                         'subscriber_finished':subscribers_finished[subscriber_number],
                         'publishers_finished':publishers_finished,
-                        'check_function':check_function}))
+                        'check_function':sub_check_function}))
             subscriber_number += 1
             entity_type.append(f'Subscriber_{subscriber_number}')
         else:
@@ -878,14 +923,23 @@ def main():
                 parameters = check_pub_sub_app_params(parameters)
 
                 expected_codes = test_case_parameters['expected_codes']
-                if ('check_function' in test_case_parameters):
-                    if callable(test_case_parameters['check_function']):
-                        check_function = test_case_parameters['check_function']
+                if ('sub_check_function' in test_case_parameters):
+                    if callable(test_case_parameters['sub_check_function']):
+                        sub_check_function = test_case_parameters['sub_check_function']
                     else:
                         raise RuntimeError('Cannot process function of '
                             f'test case: {test_case_name}')
                 else:
-                    check_function = no_check
+                    sub_check_function = no_check
+
+                if ('pub_check_function' in test_case_parameters):
+                    if callable(test_case_parameters['pub_check_function']):
+                        pub_check_function = test_case_parameters['pub_check_function']
+                    else:
+                        raise RuntimeError('Cannot process function of '
+                            f'test case: {test_case_name}')
+                else:
+                    pub_check_function = no_check
 
                 assert(len(parameters) == len(expected_codes))
 
@@ -905,7 +959,8 @@ def main():
                         expected_codes=expected_codes,
                         verbosity=options['verbosity'],
                         timeout=timeout,
-                        check_function=check_function)
+                        sub_check_function=sub_check_function,
+                        pub_check_function=pub_check_function)
                 case.time = (datetime.now() - now_test_case).total_seconds()
                 suite.add_testcase(case)
 
