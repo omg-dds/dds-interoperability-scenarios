@@ -188,32 +188,42 @@ void print_typeid_v1(DDS::DynamicType *dt) {
     DDS_TypeObject_delete(type_object);
 }
 
-void print_typeid_v2(DDS::DynamicType *dt) {
+void print_typeid_v2(DDS::DynamicType *dt, bool minimal_type_id) {
     DDS_TypeObjectV2EquivalenceHash completeHash;
+    DDS_TypeObjectV2EquivalenceHash minimalHash;
     DDS_TypeObjectV2 *type_object_v2 =
-            DDS_TypeObjectV2_create_from_typecode(dt, &completeHash);
+            DDS_TypeObjectV2_create_from_typecode(dt, &completeHash, &minimalHash);
     if (type_object_v2 == NULL) {
         std::cerr << "Failed to create Type Object V2 from TypeCode" << std::endl;
         return;
     }
 
-    std::cout << "Type Object V2 - Equivalence Hash: ";
-    for (size_t i = 0; i < DDS_TYPEOBJECTV2_EQUIVALENCE_HASH_SIZE; ++i) {
-        // print the hash (array of octets) in hexadecimal readable format
-        std::cout << std::hex << static_cast<int>(completeHash[i]);
+    if (minimal_type_id) {
+        std::cout << "Type Object V2 - Minimal Equivalence Hash: ";
+        for (size_t i = 0; i < DDS_TYPEOBJECTV2_EQUIVALENCE_HASH_SIZE; ++i) {
+            // print the hash (array of octets) in hexadecimal readable format
+            std::cout << std::hex << static_cast<int>(minimalHash[i]);
+        }
+        std::cout << std::endl;
+    } else {
+        std::cout << "Type Object V2 - Complete Equivalence Hash: ";
+        for (size_t i = 0; i < DDS_TYPEOBJECTV2_EQUIVALENCE_HASH_SIZE; ++i) {
+            // print the hash (array of octets) in hexadecimal readable format
+            std::cout << std::hex << static_cast<int>(completeHash[i]);
+        }
+        std::cout << std::endl;
     }
-    std::cout << std::endl;
 
     DDS_TypeObjectV2_delete(type_object_v2);
 }
 
 void
-PRINT_TYPEID(DDS::DynamicType *dt, int version)
+PRINT_TYPEID(DDS::DynamicType *dt, int version, bool minimal_type_id)
 {
     if (version == 1) {
         print_typeid_v1(dt);
     } else if (version == 2) {
-        print_typeid_v2(dt);
+        print_typeid_v2(dt, minimal_type_id);
     } else {
         std::cerr << "Unsupported Type Object version: " << version
                 << ". Cannot print type information." << std::endl;

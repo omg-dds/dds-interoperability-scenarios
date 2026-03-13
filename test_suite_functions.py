@@ -65,9 +65,11 @@ def sub_typeid_is_correct(child_sub, publisher_typeid_queue, timeout):
                 child_sub.before + child_sub.after)
             typeid = typeid_sub_string.group(1) if typeid_sub_string is not None else None
         elif sub_string is not None and sub_string.group(1) == '2':
-            typeid_sub_string = re.search(r'Type Object V2 - Equivalence Hash: (\w+)',
+            typeid_sub_string = re.search(r'Type Object V2 - (Complete|Minimal) Equivalence Hash: (\w+)',
                 child_sub.before + child_sub.after)
-            typeid = typeid_sub_string.group(1) if typeid_sub_string is not None else None
+            typeid = typeid_sub_string.group(2) if typeid_sub_string is not None else None
+            typeid_kind = typeid_sub_string.group(1) if typeid_sub_string is not None else None
+            # typeid_kind is None only if typeid is None
 
         if typeid is not None:
             try:
@@ -76,6 +78,10 @@ def sub_typeid_is_correct(child_sub, publisher_typeid_queue, timeout):
                 return ReturnCode.DATA_NOT_CORRECT
             # check that publisher_typeid_queue contains the same typeid
             if publisher_typeid == typeid:
+                if sub_string.group(1) == '1':
+                    print(f'Subscriber received correct typeid v1: {typeid}')
+                else:
+                    print(f'Subscriber received correct typeid v2 ({typeid_kind}): {typeid}')
                 return ReturnCode.OK
             else:
                 return ReturnCode.DATA_NOT_CORRECT

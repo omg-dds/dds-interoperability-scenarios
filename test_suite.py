@@ -57,5 +57,14 @@ def tms_create_test_suite_from_csv(csv_path, datamodel_path, data_xml_dir, data_
                 'title': f'{row["PDF Heading"]} - {topic} - check type id',
                 'description': f'Check type id for the topic {topic} and type {row["Data Type"]}.'
             }
+            test_suite_dict[f'test_{topic}_typeid_1'] = {
+                'common_args': [f'--print-typeid -X {datamodel_path} -V {data_xml_dir}/Test_{topic}_0.xml -J {data_json_dir}/Test_{topic}_0.json --type-id-kind m'],
+                'apps': [f'pub-exe -P -t {topic} -y {row["Data Type"]}',
+                         f'sub-exe -S -t {topic} -y {row["Data Type"]}'],
+                'expected_codes': [ReturnCode.OK, ReturnCode.OK],
+                'sub_check_function': tsf.sub_typeid_is_correct,
+                'title': f'{row["PDF Heading"]} - {topic} - check type id',
+                'description': f'Check type id for the topic {topic} and type {row["Data Type"]}.'
+            }
 
     return test_suite_dict

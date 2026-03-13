@@ -225,6 +225,7 @@ Logger logger(ERROR);
 #define OPT_QOS_LIBRARY              0x1009
 #define OPT_QOS_PROFILE              0x100A
 #define OPT_QOS_FILE                 0x100B
+#define OPT_TYPE_ID_KIND             0x100C
 
 static struct option long_opts[] =
   {
@@ -238,6 +239,7 @@ static struct option long_opts[] =
     { "disable-type-info",     no_argument,       NULL, OPT_DISABLE_TYPE_INFO      },
     { "type-object-version",   required_argument, NULL, OPT_TYPE_OBJECT_VERSION    },
     { "print-typeid",          no_argument,       NULL, OPT_PRINT_TYPEID           },
+    { "type-id-kind",          required_argument, NULL, OPT_TYPE_ID_KIND           },
     { "qos-library",           required_argument, NULL, OPT_QOS_LIBRARY            },
     { "qos-profile",           required_argument, NULL, OPT_QOS_PROFILE            },
     { "qos-file",              required_argument, NULL, OPT_QOS_FILE               },
@@ -277,6 +279,7 @@ public:
   bool                disable_type_info;
 
   int                 type_object_version;
+  bool                type_id_minimal;
   bool                print_typeid;
 
   char                *qos_library;
@@ -323,6 +326,7 @@ public:
 
     disable_type_info = false;
     type_object_version = 2;
+    type_id_minimal = false;
     print_typeid = false;
 
     qos_library = NULL;
@@ -387,6 +391,9 @@ public:
     printf("                                Default: 2.\n");
     printf("   --print-typeid: print typeid (TypeObjectV1) or equivalence hash ");
     printf("                   (TypeObjectV2)\n");
+    printf("   --type-id-kind [m|c]: minimal or complete set the type id to print\n");
+    printf("                         Only applicable with TypeObjectV2.\n");
+    printf("                         Default: complete.\n");
     printf("   --qos-file: path to a QoS XML file to load.\n");
     printf("   --qos-library: name of the QoS library (required with --qos-profile).\n");
     printf("   --qos-profile: name of the QoS profile (required with --qos-library).\n");
@@ -437,6 +444,11 @@ public:
         logger.log_message("error: qos_library or qos_profile not provided. They "
             "both should be either present or not.", Verbosity::ERROR);
         return false;
+    }
+
+    if (type_id_minimal && type_object_version != 2) {
+        logger.log_message("warning: --type-id-kind is only applicable with "
+            "--type-object-version 2. It will be ignored.", Verbosity::ERROR);
     }
 
     return true;
@@ -854,6 +866,26 @@ public:
             print_typeid = true;
             break;
 
+          case OPT_TYPE_ID_KIND:
+            if (optarg[0] != '\0') {
+                switch (optarg[0]) {
+                case 'm':
+                    type_id_minimal = true;
+                    break;
+                case 'c':
+                    type_id_minimal = false;
+                    break;
+                default:
+                    logger.log_message("unrecognized value for type-id-kind: "
+                            + std::string(1, optarg[0]) + ". Use 'm' (minimal) "
+                            "or 'c' (complete).",
+                            Verbosity::ERROR);
+                    parse_ok = false;
+                    break;
+                }
+            }
+            break;
+
           case OPT_QOS_LIBRARY:
             qos_library = strdup(optarg);
             break;
@@ -898,7 +930,8 @@ public:
                 "\n    Type consistency kind = " + QosUtils::to_string(type_consistency.kind) +
                 "\n    Disable type info = " + std::to_string(disable_type_info) +
                 "\n    TypeObject version = " + std::to_string(type_object_version) +
-                "\n    Print Type ID = " + std::to_string(print_typeid) +
+                "\n    TypeId representation = " + (type_id_minimal ? "minimal" : "complete") +
+                "\n    Print TypeId = " + std::to_string(print_typeid) +
                 "\n    Verbosity = " + QosUtils::to_string(logger.verbosity()) +
                 "\n    Qos File = " + (qos_file ? std::string(qos_file) : "(none)"),
 
@@ -1131,7 +1164,7 @@ public:
 
     if (options->print_typeid) {
         std::cout << "Printing type id:" << std::endl;
-        PRINT_TYPEID(dt, options->type_object_version);
+        PRINT_TYPEID(dt, options->type_object_version, options->type_id_minimal);
     }
 
     if (REGISTER_TYPE(dp, dt, options->type_name) != DDS_RETCODE_OK) {
@@ -1465,7 +1498,7 @@ public:
 
   bool run_publisher_echo(DDS::DynamicData *sample, unsigned int num_samples)
   {
-    printf("Echoing sample...\n");
+    printf("Echoing sample...\n\n");
     unsigned int samples_written = 0;
 
     if (num_samples == 0) {
@@ -1551,6 +1584,7 @@ public:
 
     while (!all_done) {
       DynamicDataWriter *ddw = dynamic_cast<DynamicDataWriter *>(dw);
+      std::cout << std::endl << "Publishing sample..." << std::endl;
       ddw->write(*dd, HANDLE_NIL);
       if (options->print_samples) {
           printf(" Wrote:\n" );

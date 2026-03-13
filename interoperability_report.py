@@ -296,9 +296,9 @@ def run_publisher_test(
                             child_pub.before + child_pub.after)
                         typeid = typeid_sub_string.group(1) if typeid_sub_string is not None else None
                     elif sub_string is not None and sub_string.group(1) == '2':
-                        typeid_sub_string = re.search(r'Type Object V2 - Equivalence Hash: (\w+)',
+                        typeid_sub_string = re.search(r'Type Object V2 - (Complete|Minimal) Equivalence Hash: (\w+)',
                             child_pub.before + child_pub.after)
-                        typeid = typeid_sub_string.group(1) if typeid_sub_string is not None else None
+                        typeid = typeid_sub_string.group(2) if typeid_sub_string is not None else None
 
                     if typeid is not None:
                         publisher_typeid_queue.put(typeid)
