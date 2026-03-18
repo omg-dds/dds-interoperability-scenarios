@@ -263,11 +263,11 @@ print_typeid_v2(DDS::DynamicType *dt, bool minimal_type_id) {
   char buf[128];
 
   if (minimal_type_id) {
-    DDS::DynamicTypeHelper::DynamicType_to_TypeIdentifier( dt, &tid, DDS_XTypes_EK_MINIMAL );
+    CDX::DynamicTypeHelper::DynamicType_to_TypeIdentifier( dt, &tid, DDS_XTypes_EK_MINIMAL );
     DDS_XTypes_TypeIdentifier_to_str( &tid, buf, 128 );
     std::cout << "Type Object V2 - Minimal Equivalence Hash: " << buf << std::endl;
   } else {
-    DDS::DynamicTypeHelper::DynamicType_to_TypeIdentifier( dt, &tid, DDS_XTypes_EK_COMPLETE );
+    CDX::DynamicTypeHelper::DynamicType_to_TypeIdentifier( dt, &tid, DDS_XTypes_EK_COMPLETE );
     DDS_XTypes_TypeIdentifier_to_str( &tid, buf, 128 );
     std::cout << "Type Object V2 - Complete Equivalence Hash: " << buf << std::endl;
   }
@@ -281,7 +281,7 @@ PRINT_TYPEID(DDS::DynamicType *dt, int version, bool minimal_type_id)
     if (version == 1) {
         print_typeid_v1(dt);
     } else if (version == 2) {
-        print_typeid_v2(dt);
+      print_typeid_v2(dt, minimal_type_id );
     } else {
         std::cerr << "Unsupported Type Object version: " << version
                 << ". Cannot print type information." << std::endl;
