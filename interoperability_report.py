@@ -21,7 +21,7 @@ from os.path import exists
 import inspect
 import platform
 import types
-import test_suite as ts
+import tms.test_suite as tms_ts
 
 if __name__ == "__main__" and platform.system() == "Darwin":
     multiprocessing.set_start_method('fork')
@@ -839,7 +839,7 @@ def main():
     # this case, the test cases are created from a csv file that contains the
     # information of the topic, type and Qos profile that are supported. This
     # function will create the data dictionary from that csv file
-    t_suite_module = ts.tms_create_test_suite_from_csv(
+    t_suite_module = tms_ts.tms_create_test_suite_from_csv(
             csv_path=options['tms_topic_description_file'],
             data_json_dir=options['json_data_dir'],
             data_xml_dir=options['xml_data_dir'],

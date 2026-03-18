@@ -67,13 +67,13 @@ build/
 !doc/_templates/*.html
 
 # Do not ignore xml/json from types, data or spec folders
-data/*
-!data/json/
-!data/json/**
-!data/xml/
-!data/xml/**
+tms/data/*
+!tms/data/json/
+!tms/data/json/**
+!tms/data/xml/
+!tms/data/xml/**
 
-!spec/**/*.xml
+!tms/spec/**/*.xml
 
 .DS_Store
 

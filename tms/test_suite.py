@@ -10,8 +10,8 @@ import csv
 import os
 import re
 from rtps_test_utilities import ReturnCode
-import rtps_test_utilities as rtu
-import test_suite_functions as tsf
+from . import test_suite_functions as tsf
+from . import test_suite_utilities as tsu
 
 
 def validate_topics_have_data(csv_path, data_json_dir):
@@ -29,7 +29,7 @@ def validate_topics_have_data(csv_path, data_json_dir):
 
 
 def tms_create_test_suite_from_csv(csv_path, datamodel_path, data_xml_dir, data_json_dir, qos_file):
-    rtu.validate_data_files(data_xml_dir, data_json_dir)
+    tsu.validate_data_files(data_xml_dir, data_json_dir)
     validate_topics_have_data(csv_path, data_json_dir)
 
     test_suite_dict = {}

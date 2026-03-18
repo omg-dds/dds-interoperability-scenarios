@@ -18,7 +18,7 @@ import os
 import re
 import datetime
 from rtps_test_utilities import log_message
-import test_suite
+import tms.test_suite as test_suite
 
 class XlxsReportArgumentParser:
     """Class that parse the arguments of the application."""
