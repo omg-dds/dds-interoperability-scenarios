@@ -21,7 +21,7 @@ from os.path import exists
 import inspect
 import platform
 import types
-import tms.test_suite as tms_ts
+import tactical_microgrid.test_suite as tms_ts
 
 if __name__ == "__main__" and platform.system() == "Darwin":
     multiprocessing.set_start_method('fork')

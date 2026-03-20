@@ -3,7 +3,7 @@
  * subject to the OMG-DDS INTEROPERABILITY TESTING LICENSE found
  * at the following URL:
  *
- * https://github.com/omg-dds/dds-xtypes/blob/master/LICENSE.md
+ * https://github.com/omg-dds/dds-interoperability-scenarios/blob/main/LICENSE.md
  */
 /****************************************************************/
 

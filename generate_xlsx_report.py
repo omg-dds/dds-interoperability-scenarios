@@ -18,7 +18,7 @@ import os
 import re
 import datetime
 from rtps_test_utilities import log_message
-import tms.test_suite as test_suite
+import tactical_microgrid.test_suite as test_suite
 
 class XlxsReportArgumentParser:
     """Class that parse the arguments of the application."""
@@ -900,7 +900,7 @@ def main():
 
     if output.exists() or get_file_extension(output) != 'xlsx':
         raise RuntimeError('output file already exist or is not pointing to an '
-                           + 'xlsl file')
+                           + 'xlsx file')
 
     try:
         # generate a JunitData from the file in the input

@@ -31,15 +31,15 @@ Run from the repository root. The following example tests RTI Connext DDS 7.7.0 
 python interoperability_report.py \
     --pub-exe <executable_publisher> \
     --sub-exe <executable_subscriber> \
-    --tms-topic-desc tms/spec/mil-std-3071_data_flows/mil-std-3071_topics.csv \
-    --xml-datamodel tms/spec/mil-std-3071_data_flows/mil-std-3071_data_model.xml \
-    --json-data-dir tms/data/json \
-    --xml-data-dir tms/data/xml \
-    --qos-file tms/spec/mil-std-3071_data_flows/mil-std-3071_qos_library.xml \
-    -o tms/initial_report.xml
+    --tms-topic-desc tactical_microgrid/spec/mil-std-3071_data_flows/mil-std-3071_topics.csv \
+    --xml-datamodel tactical_microgrid/spec/mil-std-3071_data_flows/mil-std-3071_data_model.xml \
+    --json-data-dir tactical_microgrid/data/json \
+    --xml-data-dir tactical_microgrid/data/xml \
+    --qos-file tactical_microgrid/spec/mil-std-3071_data_flows/mil-std-3071_qos_library.xml \
+    -o tactical_microgrid/initial_report.xml
 ```
 
-This produces a JUnit XML report at `tms/initial_report.xml`.
+This produces a JUnit XML report at `tactical_microgrid/initial_report.xml`.
 
 ## Generating the XLSX report
 
@@ -47,11 +47,11 @@ Once `initial_report.xml` exists, generate a human-readable Excel report:
 
 ```bash
 python generate_xlsx_report.py \
-    -i tms/initial_report.xml \
-    -o tms/initial_report.xlsx
+    -i tactical_microgrid/initial_report.xml \
+    -o tactical_microgrid/initial_report.xlsx
 ```
 
-Open `tms/initial_report.xlsx` in any spreadsheet application to view:
+Open `tactical_microgrid/initial_report.xlsx` in any spreadsheet application to view:
 
 - A **Summary** sheet with passed/total counts per product and per product pair
 - A **Test Descriptions** sheet listing all test names and titles (not working yet)
