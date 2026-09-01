@@ -1,0 +1,38 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "connections": [
+    {
+      "connectionId": {
+        "portA": {
+          "deviceId": "myD",
+          "portNumber": -7
+        }
+      },
+      "detectionType": "PCDT_HISTORY",
+      "detectionSource": "myD",
+      "detectionConfidence": -1.0
+    },
+    {
+      "connectionId": {
+        "portA": {
+          "deviceId": "myD",
+          "portNumber": -7
+        }
+      },
+      "detectionType": "PCDT_HISTORY",
+      "detectionSource": "myD",
+      "detectionConfidence": -1.0
+    },
+    {
+      "connectionId": {
+        "portA": {
+          "deviceId": "myD",
+          "portNumber": -7
+        }
+      },
+      "detectionType": "PCDT_HISTORY",
+      "detectionSource": "myD",
+      "detectionConfidence": -1.0
+    }
+  ]
+}

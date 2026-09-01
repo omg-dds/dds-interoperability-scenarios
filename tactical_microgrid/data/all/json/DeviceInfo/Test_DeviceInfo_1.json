@@ -1,0 +1,60 @@
+{
+  "deviceId": "myD",
+  "role": "ROLE_MONITOR",
+  "product": {
+    "nsn": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "gtin": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "manufacturerName": "myM",
+    "modelName": "myM",
+    "modelNumber": "myM",
+    "serialNumber": "myS",
+    "softwareVersion": "myS"
+  },
+  "topics": {
+    "dataModelVersion": "myD",
+    "publishedConditionalTopics": [
+      "",
+      "",
+      ""
+    ],
+    "publishedOptionalTopics": [
+      "",
+      "",
+      ""
+    ],
+    "supportedRequestTopics": [
+      "",
+      "",
+      ""
+    ]
+  }
+}

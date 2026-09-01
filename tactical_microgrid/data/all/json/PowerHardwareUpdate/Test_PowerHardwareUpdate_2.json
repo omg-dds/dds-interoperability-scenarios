@@ -1,0 +1,61 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "timestamp": {
+    "seconds": 7,
+    "nanoseconds": 7
+  },
+  "engine": {
+    "operatingState": "EOS_DISABLED",
+    "oilPressure": -1.5,
+    "coolantTemperature": -1.5,
+    "speed": -1.5,
+    "runTime": -1.5
+  },
+  "fuel": {
+    "fuelLevel": -1.5,
+    "fuelPumpRunning": true
+  },
+  "generator": {
+    "fieldCurrent": -1.5,
+    "statorTemperature": -1.5
+  },
+  "energyStorage": {
+    "minTemperature": -1.5,
+    "averageTemperature": -1.5,
+    "maxTemperature": -1.5,
+    "runTime": -1.5,
+    "storageCells": [
+      {
+        "cellNumber": 0,
+        "cycleCounter": 0.0,
+        "stateOfCharge": 0.0,
+        "temperature": 0.0,
+        "voltage": 0.0
+      },
+      {
+        "cellNumber": 0,
+        "cycleCounter": 0.0,
+        "stateOfCharge": 0.0,
+        "temperature": 0.0,
+        "voltage": 0.0
+      },
+      {
+        "cellNumber": 0,
+        "cycleCounter": 0.0,
+        "stateOfCharge": 0.0,
+        "temperature": 0.0,
+        "voltage": 0.0
+      }
+    ]
+  },
+  "powerElectronics": {
+    "temperature": -1.5
+  },
+  "thermal": {
+    "thermalLoad": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

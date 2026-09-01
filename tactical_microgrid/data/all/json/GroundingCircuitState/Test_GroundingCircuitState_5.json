@@ -1,0 +1,65 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "grounds": [
+    {
+      "groundNumber": 7,
+      "control": {
+        "presentContinuity": "CC_INCONSISTENT",
+        "futureContinuity": "CC_INCONSISTENT",
+        "requestLock": true,
+        "presentContinuityReason": "PSR_MALFUNCTION",
+        "presentContinuityActor": "myPresentContinuityActor________",
+        "futureContinuityReason": "PSTC_MALFUNCTION"
+      },
+      "pulse": {
+        "presentContinuity": "CC_INCONSISTENT",
+        "futureContinuity": "CC_INCONSISTENT",
+        "requestLock": true,
+        "presentContinuityReason": "PSR_MALFUNCTION",
+        "presentContinuityActor": "myPresentContinuityActor________",
+        "futureContinuityReason": "PSTC_MALFUNCTION"
+      },
+      "faultDetection": "GFD_DCNEG"
+    },
+    {
+      "groundNumber": 7,
+      "control": {
+        "presentContinuity": "CC_INCONSISTENT",
+        "futureContinuity": "CC_INCONSISTENT",
+        "requestLock": true,
+        "presentContinuityReason": "PSR_MALFUNCTION",
+        "presentContinuityActor": "myPresentContinuityActor________",
+        "futureContinuityReason": "PSTC_MALFUNCTION"
+      },
+      "pulse": {
+        "presentContinuity": "CC_INCONSISTENT",
+        "futureContinuity": "CC_INCONSISTENT",
+        "requestLock": true,
+        "presentContinuityReason": "PSR_MALFUNCTION",
+        "presentContinuityActor": "myPresentContinuityActor________",
+        "futureContinuityReason": "PSTC_MALFUNCTION"
+      },
+      "faultDetection": "GFD_DCNEG"
+    },
+    {
+      "groundNumber": 7,
+      "control": {
+        "presentContinuity": "CC_INCONSISTENT",
+        "futureContinuity": "CC_INCONSISTENT",
+        "requestLock": true,
+        "presentContinuityReason": "PSR_MALFUNCTION",
+        "presentContinuityActor": "myPresentContinuityActor________",
+        "futureContinuityReason": "PSTC_MALFUNCTION"
+      },
+      "pulse": {
+        "presentContinuity": "CC_INCONSISTENT",
+        "futureContinuity": "CC_INCONSISTENT",
+        "requestLock": true,
+        "presentContinuityReason": "PSR_MALFUNCTION",
+        "presentContinuityActor": "myPresentContinuityActor________",
+        "futureContinuityReason": "PSTC_MALFUNCTION"
+      },
+      "faultDetection": "GFD_DCNEG"
+    }
+  ]
+}

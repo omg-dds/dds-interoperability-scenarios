@@ -1,0 +1,41 @@
+{
+  "deviceId": "myD",
+  "timeMeasured": {
+    "seconds": 7,
+    "nanoseconds": 7
+  },
+  "externalMeasurement": [
+    {
+      "portNumber": 0,
+      "line": [],
+      "powerRateOfChange": 0.0
+    },
+    {
+      "portNumber": 0,
+      "line": [],
+      "powerRateOfChange": 0.0
+    },
+    {
+      "portNumber": 0,
+      "line": [],
+      "powerRateOfChange": 0.0
+    }
+  ],
+  "internalMeasurement": [
+    {
+      "portNumber": 0,
+      "line": [],
+      "powerRateOfChange": 0.0
+    },
+    {
+      "portNumber": 0,
+      "line": [],
+      "powerRateOfChange": 0.0
+    },
+    {
+      "portNumber": 0,
+      "line": [],
+      "powerRateOfChange": 0.0
+    }
+  ]
+}

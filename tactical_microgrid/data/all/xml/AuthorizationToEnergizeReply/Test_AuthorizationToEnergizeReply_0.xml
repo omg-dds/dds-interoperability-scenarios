@@ -1,0 +1,18 @@
+<AuthorizationToEnergizeReply>
+  <deviceId/>
+  <relatedRequestId>
+    <requestingDeviceId/>
+  </relatedRequestId>
+  <relatedSequenceId>0</relatedSequenceId>
+  <energizeRequestingDeviceId/>
+  <energizeSequenceId>0</energizeSequenceId>
+  <powerPorts/>
+  <userId/>
+  <accept>false</accept>
+  <deny>false</deny>
+  <timeOfReview>
+    <epoch>0</epoch>
+    <seconds>0</seconds>
+    <nanoseconds>0</nanoseconds>
+  </timeOfReview>
+</AuthorizationToEnergizeReply>

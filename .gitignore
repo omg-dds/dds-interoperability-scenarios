@@ -66,12 +66,14 @@ build/
 # Do not ignore templates
 !doc/_templates/*.html
 
-# Do not ignore xml/json from types, data or spec folders
-tactical_microgrid/data/*
-!tactical_microgrid/data/json/
-!tactical_microgrid/data/json/**
-!tactical_microgrid/data/xml/
-!tactical_microgrid/data/xml/**
+# Generated data reports
+tactical_microgrid/data/all/generation_report.md
+tactical_microgrid/data/all/member_value_coverage.md
+tactical_microgrid/data/all/member_value_coverage.csv
+
+# Test data under data/all is tracked; override the repository-wide *.xml rule.
+!tactical_microgrid/data/all/xml/
+!tactical_microgrid/data/all/xml/**
 
 !tactical_microgrid/spec/**/*.xml
 

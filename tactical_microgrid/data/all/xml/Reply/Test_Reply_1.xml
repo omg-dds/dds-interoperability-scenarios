@@ -1,0 +1,11 @@
+<Reply>
+  <requestingDeviceId>myR</requestingDeviceId>
+  <targetDeviceId>myT</targetDeviceId>
+  <config>CONFIG_ON_COMMS_LOSS</config>
+  <portNumber>-7</portNumber>
+  <requestSequenceId>7</requestSequenceId>
+  <status>
+    <code>REPLY_PERMISSION_DENIED</code>
+    <reason>myR</reason>
+  </status>
+</Reply>

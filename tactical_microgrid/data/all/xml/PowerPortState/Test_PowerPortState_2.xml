@@ -1,0 +1,17 @@
+<PowerPortState>
+  <deviceId>myDeviceId______________________</deviceId>
+  <powerPorts>
+    <item>
+      <portNumber>-7</portNumber>
+      <cableStatus>CS_CONNECTED</cableStatus>
+    </item>
+    <item>
+      <portNumber>-7</portNumber>
+      <cableStatus>CS_CONNECTED</cableStatus>
+    </item>
+    <item>
+      <portNumber>-7</portNumber>
+      <cableStatus>CS_CONNECTED</cableStatus>
+    </item>
+  </powerPorts>
+</PowerPortState>

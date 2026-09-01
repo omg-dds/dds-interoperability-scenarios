@@ -1,0 +1,18 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "config": "CONFIG_ON_COMMS_LOSS",
+  "parameters": [
+    {
+      "name": "myN",
+      "value": -1.5
+    },
+    {
+      "name": "myN",
+      "value": -1.5
+    },
+    {
+      "name": "myN",
+      "value": -1.5
+    }
+  ]
+}

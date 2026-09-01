@@ -1,0 +1,21 @@
+{
+  "deviceId": "",
+  "internalVoltage": 0.0,
+  "stateOfCharge": 1.5,
+  "availableEnergy": 0.0,
+  "holdTime": 0.0,
+  "chargeTime": {
+    "points": []
+  },
+  "dischargeTime": {
+    "points": []
+  },
+  "maxChargeTime": {
+    "points": []
+  },
+  "maxDischargeTime": {
+    "points": []
+  },
+  "maxChargeRate": 0.0,
+  "maxDischargeRate": 0.0
+}

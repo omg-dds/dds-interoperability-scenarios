@@ -1,0 +1,65 @@
+{
+  "deviceId": "myD",
+  "grounds": [
+    {
+      "groundNumber": 0,
+      "control": {
+        "presentContinuity": "CC_UNKNOWN",
+        "futureContinuity": "CC_UNKNOWN",
+        "requestLock": false,
+        "presentContinuityReason": "PSR_UNKNOWN",
+        "presentContinuityActor": "",
+        "futureContinuityReason": "PSTC_UNKNOWN"
+      },
+      "pulse": {
+        "presentContinuity": "CC_UNKNOWN",
+        "futureContinuity": "CC_UNKNOWN",
+        "requestLock": false,
+        "presentContinuityReason": "PSR_UNKNOWN",
+        "presentContinuityActor": "",
+        "futureContinuityReason": "PSTC_UNKNOWN"
+      },
+      "faultDetection": "GFD_UNKNOWN"
+    },
+    {
+      "groundNumber": 0,
+      "control": {
+        "presentContinuity": "CC_UNKNOWN",
+        "futureContinuity": "CC_UNKNOWN",
+        "requestLock": false,
+        "presentContinuityReason": "PSR_UNKNOWN",
+        "presentContinuityActor": "",
+        "futureContinuityReason": "PSTC_UNKNOWN"
+      },
+      "pulse": {
+        "presentContinuity": "CC_UNKNOWN",
+        "futureContinuity": "CC_UNKNOWN",
+        "requestLock": false,
+        "presentContinuityReason": "PSR_UNKNOWN",
+        "presentContinuityActor": "",
+        "futureContinuityReason": "PSTC_UNKNOWN"
+      },
+      "faultDetection": "GFD_UNKNOWN"
+    },
+    {
+      "groundNumber": 0,
+      "control": {
+        "presentContinuity": "CC_UNKNOWN",
+        "futureContinuity": "CC_UNKNOWN",
+        "requestLock": false,
+        "presentContinuityReason": "PSR_UNKNOWN",
+        "presentContinuityActor": "",
+        "futureContinuityReason": "PSTC_UNKNOWN"
+      },
+      "pulse": {
+        "presentContinuity": "CC_UNKNOWN",
+        "futureContinuity": "CC_UNKNOWN",
+        "requestLock": false,
+        "presentContinuityReason": "PSR_UNKNOWN",
+        "presentContinuityActor": "",
+        "futureContinuityReason": "PSTC_UNKNOWN"
+      },
+      "faultDetection": "GFD_UNKNOWN"
+    }
+  ]
+}

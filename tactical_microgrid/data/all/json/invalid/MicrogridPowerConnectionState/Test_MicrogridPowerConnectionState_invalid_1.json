@@ -1,0 +1,50 @@
+{
+  "deviceId": "",
+  "connections": [
+    {
+      "connectionId": {
+        "portA": {
+          "deviceId": "",
+          "portNumber": 0
+        },
+        "portB": {
+          "deviceId": "",
+          "portNumber": 0
+        }
+      },
+      "detectionType": "PCDT_UNKNOWN",
+      "detectionSource": "",
+      "detectionConfidence": 1.5
+    },
+    {
+      "connectionId": {
+        "portA": {
+          "deviceId": "",
+          "portNumber": 0
+        },
+        "portB": {
+          "deviceId": "",
+          "portNumber": 0
+        }
+      },
+      "detectionType": "PCDT_UNKNOWN",
+      "detectionSource": "",
+      "detectionConfidence": 0.0
+    },
+    {
+      "connectionId": {
+        "portA": {
+          "deviceId": "",
+          "portNumber": 0
+        },
+        "portB": {
+          "deviceId": "",
+          "portNumber": 0
+        }
+      },
+      "detectionType": "PCDT_UNKNOWN",
+      "detectionSource": "",
+      "detectionConfidence": 0.0
+    }
+  ]
+}

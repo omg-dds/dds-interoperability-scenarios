@@ -1,0 +1,227 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "timeMeasured": {
+    "seconds": 7,
+    "nanoseconds": 7
+  },
+  "externalMeasurement": [
+    {
+      "portNumber": 7,
+      "line": [
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        }
+      ],
+      "phaseAngle": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "realPowerRateOfChange": 1.5,
+      "reactivePowerRateOfChange": 1.5
+    },
+    {
+      "portNumber": 7,
+      "line": [
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        }
+      ],
+      "phaseAngle": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "realPowerRateOfChange": 1.5,
+      "reactivePowerRateOfChange": 1.5
+    },
+    {
+      "portNumber": 7,
+      "line": [
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        }
+      ],
+      "phaseAngle": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "realPowerRateOfChange": 1.5,
+      "reactivePowerRateOfChange": 1.5
+    }
+  ],
+  "internalMeasurement": [
+    {
+      "portNumber": 7,
+      "line": [
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        }
+      ],
+      "phaseAngle": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "realPowerRateOfChange": 1.5,
+      "reactivePowerRateOfChange": 1.5
+    },
+    {
+      "portNumber": 7,
+      "line": [
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        }
+      ],
+      "phaseAngle": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "realPowerRateOfChange": 1.5,
+      "reactivePowerRateOfChange": 1.5
+    },
+    {
+      "portNumber": 7,
+      "line": [
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        },
+        {
+          "voltage": 1.5,
+          "frequency": 1.5,
+          "amperage": 1.5,
+          "phaseOffset": -3.1416,
+          "realPower": 1.5,
+          "reactivePower": 1.5
+        }
+      ],
+      "phaseAngle": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "realPowerRateOfChange": 1.5,
+      "reactivePowerRateOfChange": 1.5
+    }
+  ]
+}

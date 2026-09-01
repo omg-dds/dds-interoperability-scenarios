@@ -1,0 +1,18 @@
+<ControlParameterState>
+  <deviceId>myD</deviceId>
+  <config>CONFIG_ON_COMMS_LOSS</config>
+  <parameters>
+    <item>
+      <name/>
+      <value>0.000000</value>
+    </item>
+    <item>
+      <name/>
+      <value>0.000000</value>
+    </item>
+    <item>
+      <name/>
+      <value>0.000000</value>
+    </item>
+  </parameters>
+</ControlParameterState>

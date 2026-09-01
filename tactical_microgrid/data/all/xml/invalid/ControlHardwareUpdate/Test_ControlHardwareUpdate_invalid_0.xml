@@ -1,0 +1,12 @@
+<ControlHardwareUpdate>
+  <deviceId/>
+  <timestamp>
+    <seconds>0</seconds>
+    <nanoseconds>0</nanoseconds>
+  </timestamp>
+  <processorUsage>-0.500000</processorUsage>
+  <memoryUsage>0.000000</memoryUsage>
+  <networkUsage>0.000000</networkUsage>
+  <storageUsage>0.000000</storageUsage>
+  <temperature>0.000000</temperature>
+</ControlHardwareUpdate>

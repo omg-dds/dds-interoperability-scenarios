@@ -1,0 +1,9 @@
+<MeasurementUpdate>
+  <deviceId/>
+  <timeMeasured>
+    <seconds>0</seconds>
+    <nanoseconds>0</nanoseconds>
+  </timeMeasured>
+  <externalMeasurement/>
+  <internalMeasurement/>
+</MeasurementUpdate>

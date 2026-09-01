@@ -1,0 +1,17 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "powerPorts": [
+    {
+      "portNumber": -7,
+      "cableStatus": "CS_CONNECTED"
+    },
+    {
+      "portNumber": -7,
+      "cableStatus": "CS_CONNECTED"
+    },
+    {
+      "portNumber": -7,
+      "cableStatus": "CS_CONNECTED"
+    }
+  ]
+}

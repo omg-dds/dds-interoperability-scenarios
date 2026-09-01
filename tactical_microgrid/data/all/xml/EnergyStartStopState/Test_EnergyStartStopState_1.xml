@@ -1,0 +1,10 @@
+<EnergyStartStopState>
+  <deviceId>myD</deviceId>
+  <presentLevel>ESSL_OPERATIONAL</presentLevel>
+  <futureLevel>ESSL_OPERATIONAL</futureLevel>
+  <requestLock>true</requestLock>
+  <elapsedTime>-1.500000</elapsedTime>
+  <remainingTime>-1.500000</remainingTime>
+  <presentLevelReason>PSR_MALFUNCTION</presentLevelReason>
+  <futureLevelReason>PSTC_MALFUNCTION</futureLevelReason>
+</EnergyStartStopState>

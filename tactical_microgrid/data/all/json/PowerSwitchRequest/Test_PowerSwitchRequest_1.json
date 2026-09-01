@@ -1,0 +1,10 @@
+{
+  "requestId": {
+    "requestingDeviceId": "myR",
+    "targetDeviceId": "myT",
+    "config": "CONFIG_ON_COMMS_LOSS",
+    "portNumber": -7
+  },
+  "sequenceId": 7,
+  "continuity": "DCC_NO_CHANGE"
+}

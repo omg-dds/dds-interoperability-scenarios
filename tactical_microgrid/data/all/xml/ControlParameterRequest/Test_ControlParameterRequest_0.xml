@@ -1,0 +1,9 @@
+<ControlParameterRequest>
+  <requestId>
+    <requestingDeviceId/>
+    <targetDeviceId/>
+    <config>CONFIG_UNKNOWN</config>
+  </requestId>
+  <sequenceId>0</sequenceId>
+  <parameters/>
+</ControlParameterRequest>

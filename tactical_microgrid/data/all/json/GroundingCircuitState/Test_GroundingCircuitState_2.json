@@ -1,0 +1,17 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "grounds": [
+    {
+      "groundNumber": -7,
+      "faultDetection": "GFD_DCNEG"
+    },
+    {
+      "groundNumber": -7,
+      "faultDetection": "GFD_DCNEG"
+    },
+    {
+      "groundNumber": -7,
+      "faultDetection": "GFD_DCNEG"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "requestId": {
+    "requestingDeviceId": "myRequestingDeviceId____________",
+    "targetDeviceId": "myTargetDeviceId________________"
+  },
+  "sequenceId": 7,
+  "nickname": "myNickname______________________"
+}

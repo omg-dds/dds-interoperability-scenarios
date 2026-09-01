@@ -1,0 +1,9 @@
+<AuthorizationToEnergizeRequest>
+  <requestId>
+    <requestingDeviceId/>
+  </requestId>
+  <sequenceId>0</sequenceId>
+  <energizeRequestingDeviceId/>
+  <energizeSequenceId>0</energizeSequenceId>
+  <powerPorts/>
+</AuthorizationToEnergizeRequest>

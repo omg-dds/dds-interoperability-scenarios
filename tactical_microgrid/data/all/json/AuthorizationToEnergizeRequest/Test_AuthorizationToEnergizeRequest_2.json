@@ -1,0 +1,13 @@
+{
+  "requestId": {
+    "requestingDeviceId": "myRequestingDeviceId____________"
+  },
+  "sequenceId": 7,
+  "energizeRequestingDeviceId": "myEnergizeRequestingDeviceId____",
+  "energizeSequenceId": 7,
+  "powerPorts": [
+    -7,
+    -7,
+    -7
+  ]
+}

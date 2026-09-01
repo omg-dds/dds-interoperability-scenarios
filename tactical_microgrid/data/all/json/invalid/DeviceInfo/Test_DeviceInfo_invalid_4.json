@@ -1,0 +1,187 @@
+{
+  "deviceId": "",
+  "role": "ROLE_UNKNOWN",
+  "product": {
+    "nsn": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "gtin": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "manufacturerName": "",
+    "modelName": "",
+    "modelNumber": "",
+    "serialNumber": "",
+    "softwareVersion": "",
+    "platformId": "",
+    "platformRepresentative": false
+  },
+  "topics": {
+    "dataModelVersion": "",
+    "publishedConditionalTopics": [],
+    "publishedOptionalTopics": [],
+    "supportedRequestTopics": [],
+    "extensionTopics": []
+  },
+  "controlHardware": {
+    "hasRealtimeClock": false,
+    "minTemperature": 0.0,
+    "maxTemperature": 0.0,
+    "numNetworkPorts": 0
+  },
+  "powerHardware": {
+    "engine": {
+      "minOilPressure": 0.0,
+      "maxOilPressure": 0.0,
+      "minCoolantTemperature": 0.0,
+      "maxCoolantTemperature": 0.0,
+      "minEngineSpeed": 0.0,
+      "maxEngineSpeed": 0.0,
+      "minWetStackPreventionLoad": 0.0,
+      "minWetStackMitigationLoad": 0.0
+    },
+    "fuel": {
+      "maxFuelLevel": 0.0,
+      "lowFuelLevelCutoff": 0.0
+    },
+    "generator": {
+      "minFieldCurrent": 0.0,
+      "maxFieldCurrent": 0.0,
+      "maxStatorTemperature": 0.0
+    },
+    "energyStorage": {
+      "highStateOfCharge": 1.5,
+      "lowStateOfCharge": 0.0,
+      "minTemperature": 0.0,
+      "nomTemperature": 0.0,
+      "maxTemperature": 0.0
+    },
+    "powerElectronics": {
+      "minTemperature": 0.0,
+      "maxTemperature": 0.0
+    },
+    "thermal": {
+      "thermalZone": []
+    },
+    "synchronousMachineModel": {
+      "statorResistancePerPhase": 0.0,
+      "statorLeakageReactance": 0.0,
+      "zeroSequenceReactance": 0.0,
+      "negativeSequenceReactance": 0.0,
+      "zeroSequenceResistance": 0.0,
+      "negativeSequenceResistance": 0.0,
+      "directAxisSynchronousReactance": 0.0,
+      "directAxisTransientReactance": 0.0,
+      "directAxisSubtransientReactance": 0.0,
+      "quadratureAxisSynchronousReactance": 0.0,
+      "quadratureAxisTransientReactance": 0.0,
+      "quadratureAxisSubtransientReactance": 0.0,
+      "directAxisTransientShortCircuitTimeConstant": 0.0,
+      "directAxisSubtransientShortCircuitTimeConstant": 0.0,
+      "directAxisTransientOpenCircuitTimeConstant": 0.0,
+      "directAxisSubtransientOpenCircuitTimeConstant": 0.0,
+      "quadratureAxisTransientShortCircuitTimeConstant": 0.0,
+      "quadratureAxisSubtransientShortCircuitTimeConstant": 0.0,
+      "quadratureAxisTransientOpenCircuitTimeConstant": 0.0,
+      "quadratureAxisSubtransientOpenCircuitTimeConstant": 0.0
+    }
+  },
+  "controlParameters": [],
+  "metricParameters": [],
+  "controlService": {
+    "mc": {
+      "features": [],
+      "priorityRanking": 0
+    },
+    "md": {
+      "features": []
+    }
+  },
+  "powerDevice": {
+    "powerPorts": [],
+    "grounds": [],
+    "conversion": {
+      "features": [],
+      "activeConversion": {
+        "loadSharing": []
+      },
+      "passiveConversion": {
+        "portConversion": []
+      }
+    },
+    "distribution": {
+      "features": []
+    },
+    "source": {
+      "features": [],
+      "loadSharing": {
+        "portNumber": 0,
+        "supportsDroop": false,
+        "supportsMultiSegmentDroop": false,
+        "supportsConstantPower": false,
+        "minRealPower": 0.0,
+        "maxRealPower": 0.0,
+        "maxOverloadRealPower": {
+          "points": []
+        },
+        "minReactivePower": 0.0,
+        "maxReactivePower": 0.0,
+        "maxApparentPower": 0.0,
+        "powerFactor": 0.0,
+        "loadResponse": []
+      },
+      "supportedEnergyStartStopLevels": []
+    },
+    "storage": {
+      "features": [],
+      "maxChargeEnergy": 0.0,
+      "loadSharing": {
+        "portNumber": 0,
+        "supportsDroop": false,
+        "supportsMultiSegmentDroop": false,
+        "supportsConstantPower": false,
+        "minRealPower": 0.0,
+        "maxRealPower": 0.0,
+        "maxOverloadRealPower": {
+          "points": []
+        },
+        "minReactivePower": 0.0,
+        "maxReactivePower": 0.0,
+        "maxApparentPower": 0.0,
+        "powerFactor": 0.0,
+        "loadResponse": []
+      },
+      "supportedEnergyStartStopLevels": []
+    },
+    "load": {
+      "features": [],
+      "maxRealPower": 0.0,
+      "maxReactivePower": 0.0
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "requestId": {
+    "requestingDeviceId": "myRequestingDeviceId____________",
+    "targetDeviceId": "myTargetDeviceId________________",
+    "config": "CONFIG_ON_COMMS_LOSS"
+  },
+  "sequenceId": 7,
+  "parameters": [
+    {
+      "name": "myN",
+      "value": -1.5
+    },
+    {
+      "name": "myN",
+      "value": -1.5
+    },
+    {
+      "name": "myN",
+      "value": -1.5
+    }
+  ]
+}

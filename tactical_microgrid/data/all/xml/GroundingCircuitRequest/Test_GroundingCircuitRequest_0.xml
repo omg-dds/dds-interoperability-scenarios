@@ -1,0 +1,11 @@
+<GroundingCircuitRequest>
+  <requestId>
+    <requestingDeviceId/>
+    <targetDeviceId/>
+    <config>CONFIG_UNKNOWN</config>
+  </requestId>
+  <sequenceId>0</sequenceId>
+  <groundNumber>0</groundNumber>
+  <control>DCC_UNKNOWN</control>
+  <pulse>DCC_UNKNOWN</pulse>
+</GroundingCircuitRequest>

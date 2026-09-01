@@ -1,0 +1,11 @@
+{
+  "requestingDeviceId": "myR",
+  "targetDeviceId": "myT",
+  "config": "CONFIG_ON_COMMS_LOSS",
+  "portNumber": -7,
+  "requestSequenceId": 7,
+  "status": {
+    "code": "REPLY_PERMISSION_DENIED",
+    "reason": "myR"
+  }
+}

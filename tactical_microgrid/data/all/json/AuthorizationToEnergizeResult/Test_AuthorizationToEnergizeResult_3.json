@@ -1,0 +1,23 @@
+{
+  "relatedRequestId": {
+    "requestingDeviceId": "myRequestingDeviceId____________"
+  },
+  "relatedSequenceId": 7,
+  "authorizationDeviceId": "myAuthorizationDeviceId_________",
+  "energizeRequestingDeviceId": "myEnergizeRequestingDeviceId____",
+  "energizeSequenceId": 7,
+  "userId": "myUserId________________________",
+  "accepted": true,
+  "responseReceived": true,
+  "energizeRequestValid": true,
+  "authorizationReviewValid": true,
+  "outcomeMonotonic": {
+    "seconds": 7,
+    "nanoseconds": 7
+  },
+  "outcomeRealtime": {
+    "epoch": 7,
+    "seconds": 7,
+    "nanoseconds": 7
+  }
+}

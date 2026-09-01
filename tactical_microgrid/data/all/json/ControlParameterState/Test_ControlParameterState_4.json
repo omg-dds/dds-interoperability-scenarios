@@ -1,0 +1,518 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "config": "CONFIG_ON_COMMS_LOSS",
+  "parameters": [
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    },
+    {
+      "name": "",
+      "value": 0.0
+    }
+  ]
+}

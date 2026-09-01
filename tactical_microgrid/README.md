@@ -41,6 +41,24 @@ python interoperability_report.py \
 
 This produces a JUnit XML report at `tactical_microgrid/initial_report.xml`.
 
+For example, the following command runs the tests with a macOS arm64 build of RTI Connext DDS 7.7.0:
+
+```bash
+python interoperability_report.py \
+    --pub-exe ./tactical_microgrid/src/cxx/objs/arm64Darwin23clang16.0/connext_dds-7.7.0_test_main_macos \
+    --sub-exe ./tactical_microgrid/src/cxx/objs/arm64Darwin23clang16.0/connext_dds-7.7.0_test_main_macos \
+    --qos-file ./tactical_microgrid/spec/mil-std-3071_data_flows/mil-std-3071_qos_library.xml \
+    --xml-datamodel ./tactical_microgrid/spec/mil-std-3071_data_flows/mil-std-3071_data_model.xml \
+    --json-data-dir ./tactical_microgrid/data/json/ \
+    --xml-data-dir ./tactical_microgrid/data/xml/ \
+    --tms-topic-desc ./tactical_microgrid/spec/mil-std-3071_data_flows/mil-std-3071_topics.csv \
+    --type-object-version 2 \
+    -x 2 \
+    -v
+```
+
+Adjust the executable paths to match the executables directory.
+
 ## Generating the XLSX report
 
 Once `initial_report.xml` exists, generate a human-readable Excel report:

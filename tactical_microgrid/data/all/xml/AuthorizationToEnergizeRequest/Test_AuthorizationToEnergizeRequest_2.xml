@@ -1,0 +1,13 @@
+<AuthorizationToEnergizeRequest>
+  <requestId>
+    <requestingDeviceId>myRequestingDeviceId____________</requestingDeviceId>
+  </requestId>
+  <sequenceId>7</sequenceId>
+  <energizeRequestingDeviceId>myEnergizeRequestingDeviceId____</energizeRequestingDeviceId>
+  <energizeSequenceId>7</energizeSequenceId>
+  <powerPorts>
+    <item>-7</item>
+    <item>-7</item>
+    <item>-7</item>
+  </powerPorts>
+</AuthorizationToEnergizeRequest>

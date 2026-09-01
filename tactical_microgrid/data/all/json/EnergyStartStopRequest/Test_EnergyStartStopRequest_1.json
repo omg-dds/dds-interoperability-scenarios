@@ -1,0 +1,10 @@
+{
+  "requestId": {
+    "requestingDeviceId": "myR",
+    "targetDeviceId": "myT",
+    "config": "CONFIG_ON_COMMS_LOSS"
+  },
+  "sequenceId": 7,
+  "fromLevel": "ESSL_OPERATIONAL",
+  "toLevel": "ESSL_OPERATIONAL"
+}

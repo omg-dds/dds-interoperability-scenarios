@@ -1,0 +1,19 @@
+{
+  "deviceId": "myD",
+  "monotonic": {
+    "seconds": 7,
+    "nanoseconds": 7
+  },
+  "monotonicPersistence": "CMPT_OTHER",
+  "realtime": {
+    "epoch": 7,
+    "seconds": 7,
+    "nanoseconds": 7
+  },
+  "realtimeSource": "CLOCK_INTERNAL",
+  "realtimeSetTime": {
+    "epoch": 7,
+    "seconds": 7,
+    "nanoseconds": 7
+  }
+}

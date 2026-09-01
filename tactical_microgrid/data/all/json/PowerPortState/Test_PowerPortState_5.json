@@ -1,0 +1,56 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "powerPorts": [
+    {
+      "portNumber": 7,
+      "cableStatus": "CS_CONNECTED",
+      "cableId": "myCableId_______________________",
+      "connection": {
+        "deviceId": "myDeviceId______________________",
+        "portNumber": 7
+      },
+      "switchStatus": {
+        "presentContinuity": "CC_INCONSISTENT",
+        "futureContinuity": "CC_INCONSISTENT",
+        "requestLock": true,
+        "presentContinuityReason": "PSR_MALFUNCTION",
+        "presentContinuityActor": "myPresentContinuityActor________",
+        "futureContinuityReason": "PSTC_MALFUNCTION"
+      }
+    },
+    {
+      "portNumber": 7,
+      "cableStatus": "CS_CONNECTED",
+      "cableId": "myCableId_______________________",
+      "connection": {
+        "deviceId": "myDeviceId______________________",
+        "portNumber": 7
+      },
+      "switchStatus": {
+        "presentContinuity": "CC_INCONSISTENT",
+        "futureContinuity": "CC_INCONSISTENT",
+        "requestLock": true,
+        "presentContinuityReason": "PSR_MALFUNCTION",
+        "presentContinuityActor": "myPresentContinuityActor________",
+        "futureContinuityReason": "PSTC_MALFUNCTION"
+      }
+    },
+    {
+      "portNumber": 7,
+      "cableStatus": "CS_CONNECTED",
+      "cableId": "myCableId_______________________",
+      "connection": {
+        "deviceId": "myDeviceId______________________",
+        "portNumber": 7
+      },
+      "switchStatus": {
+        "presentContinuity": "CC_INCONSISTENT",
+        "futureContinuity": "CC_INCONSISTENT",
+        "requestLock": true,
+        "presentContinuityReason": "PSR_MALFUNCTION",
+        "presentContinuityActor": "myPresentContinuityActor________",
+        "futureContinuityReason": "PSTC_MALFUNCTION"
+      }
+    }
+  ]
+}

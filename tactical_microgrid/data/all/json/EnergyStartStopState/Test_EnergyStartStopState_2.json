@@ -1,0 +1,11 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "presentLevel": "ESSL_OPERATIONAL",
+  "futureLevel": "ESSL_OPERATIONAL",
+  "requestLock": true,
+  "elapsedTime": 1.5,
+  "remainingTime": 1.5,
+  "presentLevelReason": "PSR_MALFUNCTION",
+  "presentLevelActor": "myP",
+  "futureLevelReason": "PSTC_MALFUNCTION"
+}

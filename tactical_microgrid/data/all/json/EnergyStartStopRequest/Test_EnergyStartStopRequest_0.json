@@ -1,0 +1,16 @@
+{
+  "requestId": {
+    "requestingDeviceId": "",
+    "targetDeviceId": "",
+    "config": "CONFIG_UNKNOWN"
+  },
+  "sequenceId": 0,
+  "fromLevel": "ESSL_UNKNOWN",
+  "toLevel": "ESSL_UNKNOWN",
+  "switchConditions": {
+    "minVoltage": 0.0,
+    "maxVoltage": 0.0,
+    "minFrequency": 0.0,
+    "maxFrequency": 0.0
+  }
+}

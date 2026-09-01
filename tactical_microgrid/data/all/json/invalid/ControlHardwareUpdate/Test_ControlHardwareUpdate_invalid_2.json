@@ -1,0 +1,12 @@
+{
+  "deviceId": "",
+  "timestamp": {
+    "seconds": 0,
+    "nanoseconds": 0
+  },
+  "processorUsage": 0.0,
+  "memoryUsage": -0.5,
+  "networkUsage": 0.0,
+  "storageUsage": 0.0,
+  "temperature": 0.0
+}

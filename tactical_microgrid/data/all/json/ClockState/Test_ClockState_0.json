@@ -1,0 +1,19 @@
+{
+  "deviceId": "",
+  "monotonic": {
+    "seconds": 0,
+    "nanoseconds": 0
+  },
+  "monotonicPersistence": "CMPT_UNKNOWN",
+  "realtime": {
+    "epoch": 0,
+    "seconds": 0,
+    "nanoseconds": 0
+  },
+  "realtimeSource": "CLOCK_UNKNOWN",
+  "realtimeSetTime": {
+    "epoch": 0,
+    "seconds": 0,
+    "nanoseconds": 0
+  }
+}

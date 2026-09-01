@@ -1,0 +1,11 @@
+{
+  "requestId": {
+    "requestingDeviceId": "",
+    "targetDeviceId": "",
+    "config": "CONFIG_UNKNOWN"
+  },
+  "sequenceId": 0,
+  "groundNumber": 0,
+  "control": "DCC_UNKNOWN",
+  "pulse": "DCC_UNKNOWN"
+}

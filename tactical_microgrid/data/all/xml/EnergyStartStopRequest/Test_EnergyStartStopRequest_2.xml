@@ -1,0 +1,16 @@
+<EnergyStartStopRequest>
+  <requestId>
+    <requestingDeviceId>myRequestingDeviceId____________</requestingDeviceId>
+    <targetDeviceId>myTargetDeviceId________________</targetDeviceId>
+    <config>CONFIG_ON_COMMS_LOSS</config>
+  </requestId>
+  <sequenceId>7</sequenceId>
+  <fromLevel>ESSL_OPERATIONAL</fromLevel>
+  <toLevel>ESSL_OPERATIONAL</toLevel>
+  <switchConditions>
+    <minVoltage>-1.500000</minVoltage>
+    <maxVoltage>-1.500000</maxVoltage>
+    <minFrequency>-1.500000</minFrequency>
+    <maxFrequency>-1.500000</maxFrequency>
+  </switchConditions>
+</EnergyStartStopRequest>

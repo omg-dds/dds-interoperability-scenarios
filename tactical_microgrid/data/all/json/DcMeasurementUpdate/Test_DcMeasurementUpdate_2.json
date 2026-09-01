@@ -1,0 +1,137 @@
+{
+  "deviceId": "myDeviceId______________________",
+  "timeMeasured": {
+    "seconds": 7,
+    "nanoseconds": 7
+  },
+  "externalMeasurement": [
+    {
+      "portNumber": -7,
+      "line": [
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        }
+      ],
+      "powerRateOfChange": -1.5
+    },
+    {
+      "portNumber": -7,
+      "line": [
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        }
+      ],
+      "powerRateOfChange": -1.5
+    },
+    {
+      "portNumber": -7,
+      "line": [
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        }
+      ],
+      "powerRateOfChange": -1.5
+    }
+  ],
+  "internalMeasurement": [
+    {
+      "portNumber": -7,
+      "line": [
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        }
+      ],
+      "powerRateOfChange": -1.5
+    },
+    {
+      "portNumber": -7,
+      "line": [
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        }
+      ],
+      "powerRateOfChange": -1.5
+    },
+    {
+      "portNumber": -7,
+      "line": [
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        },
+        {
+          "voltage": 0.0,
+          "amperage": 0.0,
+          "power": 0.0
+        }
+      ],
+      "powerRateOfChange": -1.5
+    }
+  ]
+}

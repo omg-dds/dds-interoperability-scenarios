@@ -1,0 +1,8 @@
+<IdentityNicknameRequest>
+  <requestId>
+    <requestingDeviceId>myR</requestingDeviceId>
+    <targetDeviceId>myT</targetDeviceId>
+  </requestId>
+  <sequenceId>7</sequenceId>
+  <nickname>myN</nickname>
+</IdentityNicknameRequest>

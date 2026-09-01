@@ -1,0 +1,8 @@
+{
+  "deviceId": "myD",
+  "timestamp": {
+    "seconds": 7,
+    "nanoseconds": 7
+  },
+  "temperature": -1.5
+}
