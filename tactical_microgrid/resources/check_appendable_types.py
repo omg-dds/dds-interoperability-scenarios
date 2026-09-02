@@ -1,0 +1,172 @@
+#################################################################
+# Use and redistribution is source and binary forms is permitted
+# subject to the OMG-DDS INTEROPERABILITY TESTING LICENSE found
+# at the following URL:
+#
+# https://github.com/omg-dds/dds-rtps/blob/master/LICENSE.md
+#
+#################################################################
+
+"""Validate the generated appendable TMS IDL and XML models."""
+
+import argparse
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+SPEC_DIR = SCRIPT_DIR.parent / 'spec' / 'mil-std-3071_data_flows'
+GENERATED_MODELS_DIR = SCRIPT_DIR.parent / 'generated' / 'models'
+DECLARATION_PATTERN = re.compile(
+    r'^\s*(module|struct|union|enum)\s+([A-Za-z_][A-Za-z0-9_]*)[^;{]*\{')
+CLOSING_PATTERN = re.compile(r'^\s*};')
+IDL_EXTRA_MEMBER_PATTERN = re.compile(
+    r'^\s*int32\s+extraMember\s*;\s*$')
+
+
+def validate_appendable_idl(original, appendable):
+    declarations = []
+    validated_structs = 0
+    original_lines = original.splitlines(keepends=True)
+    appendable_lines = appendable.splitlines(keepends=True)
+
+    for line_number, line in enumerate(appendable_lines, start=1):
+        if match := DECLARATION_PATTERN.match(line):
+            declarations.append({
+                'kind': match.group(1),
+                'name': match.group(2),
+                'has_extra_member': False,
+            })
+
+        if IDL_EXTRA_MEMBER_PATTERN.fullmatch(line.rstrip('\r\n')):
+            if not declarations or declarations[-1]['kind'] != 'struct':
+                raise ValueError(
+                    f'IDL line {line_number}: extraMember is not inside a struct')
+            if declarations[-1]['has_extra_member']:
+                raise ValueError(
+                    f'IDL line {line_number}: struct '
+                    f'{declarations[-1]["name"]} has multiple extraMember fields')
+            declarations[-1]['has_extra_member'] = True
+
+        if CLOSING_PATTERN.match(line):
+            if not declarations:
+                raise ValueError(
+                    f'IDL line {line_number}: unmatched declaration closing')
+            declaration = declarations.pop()
+            if declaration['kind'] == 'struct':
+                if not declaration['has_extra_member']:
+                    raise ValueError(
+                        f'IDL line {line_number}: struct '
+                        f'{declaration["name"]} has no extraMember field')
+                previous_line = appendable_lines[line_number - 2]
+                if not IDL_EXTRA_MEMBER_PATTERN.fullmatch(
+                        previous_line.rstrip('\r\n')):
+                    raise ValueError(
+                        f'IDL line {line_number}: extraMember is not the final '
+                        f'member of struct {declaration["name"]}')
+                validated_structs += 1
+
+    if declarations:
+        declaration = declarations[-1]
+        raise ValueError(
+            f'unclosed IDL {declaration["kind"]} {declaration["name"]}')
+    if validated_structs == 0:
+        raise ValueError('no structs found in appendable IDL')
+
+    without_extra_members = ''.join(
+        line for line in appendable_lines
+        if not IDL_EXTRA_MEMBER_PATTERN.fullmatch(line.rstrip('\r\n')))
+    if without_extra_members != original:
+        raise ValueError(
+            'appendable IDL contains changes other than extraMember fields')
+
+    original_structs = sum(
+        1 for line in original_lines
+        if (match := DECLARATION_PATTERN.match(line))
+        and match.group(1) == 'struct')
+    if validated_structs != original_structs:
+        raise ValueError(
+            f'IDL struct count mismatch: original={original_structs}, '
+            f'appendable={validated_structs}')
+
+    return validated_structs
+
+
+def _xml_signature(element):
+    return (
+        element.tag,
+        tuple(sorted(element.attrib.items())),
+        (element.text or '').strip(),
+        tuple(_xml_signature(child) for child in element),
+    )
+
+
+def validate_appendable_xml(original, appendable):
+    original_root = ET.fromstring(original)
+    appendable_root = ET.fromstring(appendable)
+    original_structs = list(original_root.iter('struct'))
+    appendable_structs = list(appendable_root.iter('struct'))
+
+    if len(original_structs) != len(appendable_structs):
+        raise ValueError(
+            f'XML struct count mismatch: original={len(original_structs)}, '
+            f'appendable={len(appendable_structs)}')
+    if not appendable_structs:
+        raise ValueError('no structs found in appendable XML')
+
+    for struct in appendable_structs:
+        extra_members = [
+            member for member in struct.findall('member')
+            if member.get('name') == 'extraMember']
+        struct_name = struct.get('name', '<unnamed>')
+        if len(extra_members) != 1:
+            raise ValueError(
+                f'XML struct {struct_name} has {len(extra_members)} '
+                f'extraMember fields')
+        extra_member = extra_members[0]
+        if extra_member.get('type') != 'int32' or len(extra_member.attrib) != 2:
+            raise ValueError(
+                f'XML struct {struct_name} has an invalid extraMember')
+        if list(struct)[-1] is not extra_member:
+            raise ValueError(
+                f'XML extraMember is not the final member of struct '
+                f'{struct_name}')
+        struct.remove(extra_member)
+
+    if _xml_signature(appendable_root) != _xml_signature(original_root):
+        raise ValueError(
+            'appendable XML contains changes other than extraMember fields')
+
+    return len(appendable_structs)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='Validate extraMember additions in appendable TMS models.')
+    parser.add_argument(
+        '--original-idl', type=Path,
+        default=SPEC_DIR / 'mil-std-3071_data_model.idl')
+    parser.add_argument(
+        '--appendable-idl', type=Path,
+        default=GENERATED_MODELS_DIR / 'mil-std-3071_data_model_appendable.idl')
+    parser.add_argument(
+        '--original-xml', type=Path,
+        default=SPEC_DIR / 'mil-std-3071_data_model.xml')
+    parser.add_argument(
+        '--appendable-xml', type=Path,
+        default=GENERATED_MODELS_DIR / 'mil-std-3071_data_model_appendable.xml')
+    args = parser.parse_args()
+
+    idl_count = validate_appendable_idl(
+        args.original_idl.read_text(), args.appendable_idl.read_text())
+    xml_count = validate_appendable_xml(
+        args.original_xml.read_text(), args.appendable_xml.read_text())
+    if idl_count != xml_count:
+        raise ValueError(
+            f'IDL/XML struct count mismatch: IDL={idl_count}, XML={xml_count}')
+    print(f'Validated extraMember in {idl_count} IDL and XML structs')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,222 @@
+name: Run TMS Interoperability Tests
+
+run-name: TMS interoperability (${{ inputs.release_tag }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      publishers:
+        description: JSON array of publisher executable name prefixes
+        type: string
+        default: '["connext_dds","toc_coredx_dds"]'
+        required: true
+      subscribers:
+        description: JSON array of subscriber executable name prefixes
+        type: string
+        default: '["connext_dds","toc_coredx_dds"]'
+        required: true
+      release_tag:
+        description: Release tag containing zipped Linux test executables
+        type: string
+        default: latest
+        required: true
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-inputs:
+    name: Generate TMS inputs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install Python dependencies
+        run: python -m pip install --requirement requirements.txt
+
+      - name: Validate Python syntax
+        run: |
+          python -m py_compile \
+            generate_xlsx_report.py \
+            interoperability_report.py \
+            test_suite_functions.py \
+            test_suite_utilities.py \
+            tactical_microgrid/resources/test_suite_builder.py \
+            tactical_microgrid/resources/generate_test_suite.py \
+            tactical_microgrid/resources/generate_data.py \
+            tactical_microgrid/resources/check_member_value_coverage.py \
+            tactical_microgrid/resources/create_appendable_types.py \
+            tactical_microgrid/resources/check_appendable_types.py
+
+      - name: Generate TMS elements
+        run: ./generate_tms_elements.sh
+
+      - name: Upload generated TMS inputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-tms-inputs
+          path: tactical_microgrid/generated
+
+  run-tests:
+    name: ${{ matrix.publisher }} to ${{ matrix.subscriber }}
+    needs: prepare-inputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    strategy:
+      fail-fast: false
+      matrix:
+        publisher: ${{ fromJson(inputs.publishers) }}
+        subscriber: ${{ fromJson(inputs.subscribers) }}
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install Python dependencies
+        run: python -m pip install --requirement requirements.txt
+
+      - name: Download generated TMS inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: generated-tms-inputs
+          path: tactical_microgrid/generated
+
+      - name: Download latest executable release
+        if: inputs.release_tag == 'latest'
+        uses: robinraju/release-downloader@v1.13
+        with:
+          latest: true
+          fileName: '*.zip'
+          out-file-path: release-assets
+
+      - name: Download tagged executable release
+        if: inputs.release_tag != 'latest'
+        uses: robinraju/release-downloader@v1.13
+        with:
+          tag: ${{ inputs.release_tag }}
+          fileName: '*.zip'
+          out-file-path: release-assets
+
+      - name: Unzip executables
+        run: unzip 'release-assets/*.zip' -d executables
+
+      - name: Run all interoperability tests
+        id: interoperability
+        continue-on-error: true
+        run: |
+          publisher_exe=executables/${{ matrix.publisher }}*test_main_linux
+          subscriber_exe=executables/${{ matrix.subscriber }}*test_main_linux
+          python interoperability_report.py \
+            --pub-exe $publisher_exe \
+            --sub-exe $subscriber_exe \
+            --suite tactical_microgrid.generated.test_suite \
+            --type-object-version 2 \
+            -x 2 \
+            -o 'junit-${{ matrix.publisher }}-${{ matrix.subscriber }}.xml'
+
+      - name: Upload pair report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-${{ matrix.publisher }}-${{ matrix.subscriber }}
+          path: junit-${{ matrix.publisher }}-${{ matrix.subscriber }}.xml
+          if-no-files-found: error
+
+      - name: Check pair result
+        if: always()
+        shell: bash
+        env:
+          REPORT: junit-${{ matrix.publisher }}-${{ matrix.subscriber }}.xml
+          COMMAND_OUTCOME: ${{ steps.interoperability.outcome }}
+        run: |
+          if [[ "$COMMAND_OUTCOME" != 'success' || ! -f "$REPORT" ]]; then
+            echo 'The interoperability command did not complete successfully.' >&2
+            exit 1
+          fi
+          python - "$REPORT" <<'PY'
+          import sys
+          from junitparser import JUnitXml
+
+          report = JUnitXml.fromfile(sys.argv[1])
+          if report.failures or report.errors:
+              raise SystemExit(
+                  f'{report.failures} failed and {report.errors} errored tests')
+          print(f'{report.tests} tests passed')
+          PY
+
+  generate-report:
+    name: Generate combined report
+    if: always()
+    needs: run-tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install report dependencies
+        run: python -m pip install --requirement requirements.txt
+
+      - name: Download generated TMS inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: generated-tms-inputs
+          path: tactical_microgrid/generated
+
+      - name: Download pair reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: junit-*
+          path: reports
+          merge-multiple: true
+
+      - name: Merge JUnit reports
+        shell: bash
+        run: |
+          shopt -s nullglob
+          reports=(reports/*.xml)
+          if (( ${#reports[@]} == 0 )); then
+            echo 'No JUnit reports were produced.' >&2
+            exit 1
+          fi
+          junitparser merge "${reports[@]}" junit_interoperability_report.xml
+
+      - name: Generate XLSX report
+        run: |
+          python generate_xlsx_report.py \
+            --input junit_interoperability_report.xml \
+            --output interoperability_report.xlsx
+
+      - name: Generate HTML report
+        run: npx --yes xunit-viewer --results=junit_interoperability_report.xml --output=index.html
+
+      - name: Upload combined report
+        uses: actions/upload-artifact@v4
+        with:
+          name: interoperability-report
+          path: |
+            index.html
+            junit_interoperability_report.xml
+            interoperability_report.xlsx

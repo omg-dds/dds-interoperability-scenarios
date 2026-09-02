@@ -1,8 +1,0 @@
-<IdentityNicknameRequest>
-  <requestId>
-    <requestingDeviceId>myRequestingDeviceId____________</requestingDeviceId>
-    <targetDeviceId>myTargetDeviceId________________</targetDeviceId>
-  </requestId>
-  <sequenceId>7</sequenceId>
-  <nickname>myNickname______________________</nickname>
-</IdentityNicknameRequest>

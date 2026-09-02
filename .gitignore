@@ -66,16 +66,11 @@ build/
 # Do not ignore templates
 !doc/_templates/*.html
 
-# Generated data reports
-tactical_microgrid/data/all/generation_report.md
-tactical_microgrid/data/all/member_value_coverage.md
-tactical_microgrid/data/all/member_value_coverage.csv
-
-# Test data under data/all is tracked; override the repository-wide *.xml rule.
-!tactical_microgrid/data/all/xml/
-!tactical_microgrid/data/all/xml/**
+# Generated TMS elements
+tactical_microgrid/generated/
 
 !tactical_microgrid/spec/**/*.xml
+!tactical_microgrid/resources/*.xml
 
 .DS_Store
 
