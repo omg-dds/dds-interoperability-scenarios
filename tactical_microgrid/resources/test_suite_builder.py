@@ -76,8 +76,8 @@ def _add_valid_tests(
 
             xml_path = topic_sample_path(data_xml_dir, topic, 0, 'xml')
             json_path = topic_sample_path(data_json_dir, topic, 0, 'json')
-            test_suite[f'Test_{topic}_typeid_0'] = {
-                'common_args': [f'--print-typeid -X {datamodel_path} -V {xml_path} -J {json_path}'],
+            test_suite[f'Test_{topic}_typeid_complete'] = {
+                'common_args': [f'--print-typeid -X {datamodel_path} -V {xml_path} -J {json_path} --type-id-kind c'],
                 'apps': [f'pub-exe -P -t {topic} -y {row["Data Type"]}',
                          f'sub-exe -S -t {topic} -y {row["Data Type"]}'],
                 'expected_codes': [ReturnCode.OK, ReturnCode.OK],
@@ -85,7 +85,7 @@ def _add_valid_tests(
                 'title': '',
                 'description': ''
             }
-            test_suite[f'Test_{topic}_typeid_1'] = {
+            test_suite[f'Test_{topic}_typeid_minimal'] = {
                 'common_args': [f'--print-typeid -X {datamodel_path} -V {xml_path} -J {json_path} --type-id-kind m'],
                 'apps': [f'pub-exe -P -t {topic} -y {row["Data Type"]}',
                          f'sub-exe -S -t {topic} -y {row["Data Type"]}'],
