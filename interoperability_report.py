@@ -20,8 +20,6 @@ import tempfile
 from os.path import exists
 import inspect
 import platform
-import types
-import tactical_microgrid.test_suite as tms_ts
 
 if __name__ == "__main__" and platform.system() == "Darwin":
     multiprocessing.set_start_method('fork')
@@ -693,57 +691,16 @@ class Arguments:
                 'application. The potential values are 1 for TypeObject V1 and '
                 '2 for TypeObject V2.')
 
-        tests = parser.add_mutually_exclusive_group(required=True)
-        tests.add_argument('--tms-topic-desc',
+        tests = parser.add_argument_group(title='Test Case and Test Suite')
+        tests.add_argument('-s', '--suite',
+            default='tactical_microgrid.generated.test_suite',
             required=False,
-            default=None,
-            metavar='tms_topic_description_csv',
+            metavar='test_suite_module',
             type=str,
-            help='This is the TMS topic description cvs file.'
-                'The tests performed by the script are based on the information '
-                'defined in this file. This file defines the topic, the data '
-                'type and the QoS that the test applications will use.')
+            help='Python module containing one test-suite dictionary. '
+                  'Default: tactical_microgrid.generated.test_suite.')
 
-        test_info = parser.add_argument_group(title='Test Information')
-
-        test_info.add_argument('--qos-file',
-            required=True,
-            type=str,
-            metavar='file',
-            help='XML file that contains the QoS information. This file is passed '
-                 'to the test executable to load the QoS profiles. It should '
-                 'contain the QoS profiles referenced by the topic description file. '
-                 'For example, mil-std-3071_qos_library.xml')
-
-        test_info.add_argument('--xml-datamodel',
-            required=True,
-            type=str,
-            metavar='file',
-            help='XML file that contains the data model information. This file '
-                 'is passed to the test executable to load the types. It should '
-                 'contain the types referenced by the topic description file. '
-                 'For example, mil-std-3071_datamodel.xml')
-
-        test_info.add_argument('--json-data-dir',
-            required=True,
-            type=str,
-            metavar='directory',
-            help='Directory where the JSON data files are located. '
-                 'This directory contains the data that the test will use in '
-                 'JSON format. These JSON files should have the same name as the '
-                 'topic name defined in the topic description file '
-                 '(--tms-topic-desc).')
-        test_info.add_argument('--xml-data-dir',
-            required=True,
-            type=str,
-            metavar='directory',
-            help='Directory where the XML data files are located. '
-                 'This directory contains the data that the test will use in '
-                 'XML format. These XML files should have the same name as the '
-                 'topic name defined in the topic description file '
-                 '(--tms-topic-desc).')
-
-        enable_disable = parser.add_mutually_exclusive_group(required=False)
+        enable_disable = tests.add_mutually_exclusive_group(required=False)
         enable_disable.add_argument('-t', '--test',
             nargs='+',
             default=None,
@@ -754,6 +711,16 @@ class Arguments:
                 'This option is not supported with --disable-test. '
                 'This allows to set multiple values separated by a space. '
                 '(Default: run all Test Cases from the Test Suite.)')
+        enable_disable.add_argument('-d', '--disable-test',
+            nargs='+',
+            default=None,
+            required=False,
+            type=str,
+            metavar='test_cases_disabled',
+            help='Test Case that the script will skip. '
+                'This allows to set multiple values separated by a space. '
+                'This option is not supported with --test. '
+                '(Default: None.)')
 
         out_opts = parser.add_argument_group(title='output options')
         out_opts.add_argument('-o', '--output-name',
@@ -789,14 +756,11 @@ def main():
         'publisher': args.pub_exe,
         'subscriber': args.sub_exe,
         'verbosity': args.verbose,
-        'tms_topic_description_file': args.tms_topic_desc,
-        'xml_datamodel': args.xml_datamodel,
-        'json_data_dir': args.json_data_dir,
-        'xml_data_dir': args.xml_data_dir,
-        'qos_file': args.qos_file,
+        'test_suite': args.suite,
         'data_representation': args.data_representation,
         'type_object_version': args.type_object_version,
         'test_cases': args.test,
+        'test_cases_disabled': args.disable_test,
     }
 
     # The executables's names are supposed to follow the pattern:
@@ -835,54 +799,29 @@ def main():
     timeout = 10
     now = datetime.now()
 
-    # The test framework expects a dictionary with the test cases to run. In
-    # this case, the test cases are created from a csv file that contains the
-    # information of the topic, type and Qos profile that are supported. This
-    # function will create the data dictionary from that csv file
-    t_suite_module = tms_ts.tms_create_test_suite_from_csv(
-            csv_path=options['tms_topic_description_file'],
-            data_json_dir=options['json_data_dir'],
-            data_xml_dir=options['xml_data_dir'],
-            datamodel_path=options['xml_datamodel'],
-            qos_file=options['qos_file'])
+    suite_module = importlib.import_module(options['test_suite'])
+    test_dictionaries = [
+        (name, value) for name, value in inspect.getmembers(suite_module)
+        if type(value) is dict and name != '__builtins__']
+    if len(test_dictionaries) != 1:
+        raise RuntimeError(
+            f'Test suite module must contain exactly one dictionary; found '
+            f'{len(test_dictionaries)}.')
+    test_suite_name, t_suite_module = test_dictionaries[0]
 
-    # check that the test_cases selected or disabled are in the test_suite and
-    # exit the application if they are not.
-    test_cases_in_test_suite = False
-    disabled_cases_in_test_suite = False
-    test_dictionaries = []
     print(f'type of t_suite_module: {type(t_suite_module)}')
-    if type(t_suite_module) is dict:
-        if are_tests_in_test_suite(
-                t_suite_module,
-                'TMS_TestSuite',
-                options['test_cases'],
-                options['verbosity']):
-            test_cases_in_test_suite = True
-    elif type(t_suite_module) is types.ModuleType:
-        for test_suite_name, t_suite_dict in inspect.getmembers(t_suite_module):
-            if type(t_suite_dict) is dict and test_suite_name != '__builtins__':
-
-                # check that the test_cases selected are in the test_suite and
-                # exit the application if they are not.
-                if are_tests_in_test_suite(
-                        t_suite_dict,
-                        test_suite_name,
-                        options['test_cases'],
-                        options['verbosity']):
-                    test_cases_in_test_suite = True
-                # if are_tests_in_test_suite(
-                #         t_suite_dict,
-                #         test_suite_name,
-                #         options['test_cases_disabled'],
-                #         options['verbosity']):
-                #     disabled_cases_in_test_suite = True
-        if not test_cases_in_test_suite:
-            raise RuntimeError('Test cases to proceed not found in test suite.')
-        if not disabled_cases_in_test_suite:
-            raise RuntimeError('Disabled test cases not found in test suite.')
-
-
+    if not are_tests_in_test_suite(
+            t_suite_module,
+            test_suite_name,
+            options['test_cases'],
+            options['verbosity']):
+        raise RuntimeError('Cannot process selected test cases.')
+    if not are_tests_in_test_suite(
+            t_suite_module,
+            test_suite_name,
+            options['test_cases_disabled'],
+            options['verbosity']):
+        raise RuntimeError('Disabled test cases not found in test suite.')
     # for test_suite_name, t_suite_dict in inspect.getmembers(t_suite_module):
     # getmembers returns all the members in the t_suite_module.
     # Then, 'type(t_suite) is dict' takes all the members that
@@ -890,28 +829,33 @@ def main():
     # a test_suite) is __builtins__, and it is skipped.
     if type(t_suite_module) is dict:
         t_suite_dict = t_suite_module
-        test_suite_name = None
-        if options['tms_topic_description_file'] is not None:
-            test_suite_name = 'TMS_TestSuite'
+        test_cases_to_run = [
+            test_case_name
+            for test_case_name in t_suite_dict
+            if (options['test_cases_disabled'] is None
+                or test_case_name not in options['test_cases_disabled'])
+            and (options['test_cases'] is None
+                or test_case_name in options['test_cases'])]
+        total_test_cases = len(test_cases_to_run)
+        current_test_case = 0
         for test_case_name, test_case_parameters in t_suite_dict.items():
             # TestCase is a class from junitparser whose attributes
             # are: name and result (OK, Failure, Error or Skipped).
 
-            # if options['test_cases_disabled'] is not None \
-            #         and test_case_name in options['test_cases_disabled']:
-            #     # if there are test cases disabled and the script is
-            #     # processing one of them, continue
-            #     print(f'Test Case {test_case_name} disabled.')
-            #     continue
-
-            # elif options['test_cases'] is not None \
-            if options['test_cases'] is not None \
+            if options['test_cases_disabled'] is not None \
+                    and test_case_name in options['test_cases_disabled']:
+                print(f'Test Case {test_case_name} disabled.')
+                continue
+            elif options['test_cases'] is not None \
                     and test_case_name not in options['test_cases']:
                 # if only specific test cases are enabled and the script
                 # is not processing one of them, continue
                 continue
             else:
                 # if the test case is processed
+                current_test_case += 1
+                print(f'[{current_test_case} / {total_test_cases}] '
+                        f'Running {test_case_name}', flush=True)
                 parameters = test_case_parameters['apps']
                 if 'common_args' in test_case_parameters:
                     common_args = test_case_parameters['common_args']

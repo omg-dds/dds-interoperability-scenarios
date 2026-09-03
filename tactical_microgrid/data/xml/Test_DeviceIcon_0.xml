@@ -1,9 +1,0 @@
-<DeviceIcon>
-  <deviceId>myDeviceId</deviceId>
-  <mimeType>myMimeType</mimeType>
-  <data>
-    <item>255</item>
-    <item>255</item>
-    <item>255</item>
-  </data>
-</DeviceIcon>

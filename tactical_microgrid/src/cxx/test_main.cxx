@@ -226,6 +226,7 @@ Logger logger(ERROR);
 #define OPT_QOS_PROFILE              0x100A
 #define OPT_QOS_FILE                 0x100B
 #define OPT_TYPE_ID_KIND             0x100C
+#define OPT_EXPECTED_ECHO_JSON       0x100D
 
 static struct option long_opts[] =
   {
@@ -243,6 +244,7 @@ static struct option long_opts[] =
     { "qos-library",           required_argument, NULL, OPT_QOS_LIBRARY            },
     { "qos-profile",           required_argument, NULL, OPT_QOS_PROFILE            },
     { "qos-file",              required_argument, NULL, OPT_QOS_FILE               },
+    { "expected-echo-json",    required_argument, NULL, OPT_EXPECTED_ECHO_JSON     },
     { NULL, 0, NULL, 0 }
   };
 
@@ -265,6 +267,7 @@ public:
 
   char               *xml_data_uri;    /* xml file of data sample */
   char               *json_data_uri;    /* json file of data sample */
+  char               *expected_echo_json_uri;
 
   char               *partition;
 
@@ -315,6 +318,7 @@ public:
     types_uri          = NULL;
     xml_data_uri           = NULL;
     json_data_uri           = NULL;
+    expected_echo_json_uri  = NULL;
 
     publish            = false;
     subscribe          = false;
@@ -342,6 +346,7 @@ public:
     if (types_uri)        free(types_uri);
     if (xml_data_uri)     free(xml_data_uri);
     if (json_data_uri)    free(json_data_uri);
+    if (expected_echo_json_uri) free(expected_echo_json_uri);
     if (partition)        free(partition);
     if (qos_library)      free(qos_library);
     if (qos_profile)      free(qos_profile);
@@ -372,6 +377,7 @@ public:
     printf("                       provided, the app is in charge of using what it needs\n");
     printf("   -J <json_data_uri> : json file with data sample values. XML and JSON may be\n");
     printf("                        provided, the app is in charge of using what it needs\n");
+    printf("   --expected-echo-json: JSON sample expected when validating echoed data.\n");
     printf("   -w              : print samples\n");
     printf("   --force-type-validation [t|f|d]: enable, disable or default value for\n");
     printf("                                 type_consistency.force_type_validation\n");
@@ -898,6 +904,10 @@ public:
             qos_file = strdup(optarg);
             break;
 
+          case OPT_EXPECTED_ECHO_JSON:
+            expected_echo_json_uri = strdup(optarg);
+            break;
+
           case 'h':
             {
               print_usage(argv[0]);
@@ -980,6 +990,10 @@ public:
       if (json_data_uri != NULL){
         logger.log_message("    JSON Data URI = " + std::string(json_data_uri),
                            Verbosity::DEBUG);
+      }
+      if (expected_echo_json_uri != NULL){
+        logger.log_message("    Expected Echo JSON URI = "
+                           + std::string(expected_echo_json_uri), Verbosity::DEBUG);
       }
       if (partition != NULL && qos_library != NULL && qos_profile != NULL) {
         logger.log_message("    Partition = " + std::string(partition), Verbosity::DEBUG);
@@ -1582,6 +1596,23 @@ public:
         return false;
     }
 
+    // Normally the echoed data must equal the published sample. Appendable
+    // tests replace this alias with data whose appended members default to 0.
+    DDS::DynamicData *expected_echo = dd;
+    if (options->expected_echo_json_uri != NULL) {
+      expected_echo = CREATE_DATA(dt);
+      if (expected_echo == NULL
+              || INIT_DATA(expected_echo, NULL, options->expected_echo_json_uri)
+                    != DDS_RETCODE_OK) {
+        logger.log_message("Error initializing expected echo data", Verbosity::ERROR);
+        if (expected_echo != NULL) {
+          CLEANUP_DATA(expected_echo);
+        }
+        CLEANUP_DATA(dd);
+        return false;
+      }
+    }
+
     while (!all_done) {
       DynamicDataWriter *ddw = dynamic_cast<DynamicDataWriter *>(dw);
       std::cout << std::endl << "Publishing sample..." << std::endl;
@@ -1590,7 +1621,10 @@ public:
           printf(" Wrote:\n" );
           PRINT_DATA( dd );
       }
-      run_subscriber_echo(dd);
+      run_subscriber_echo(expected_echo);
+    }
+    if (expected_echo != dd) {
+      CLEANUP_DATA(expected_echo);
     }
     CLEANUP_DATA( dd );
     return true;
