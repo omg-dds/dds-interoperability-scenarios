@@ -829,6 +829,15 @@ def main():
     # a test_suite) is __builtins__, and it is skipped.
     if type(t_suite_module) is dict:
         t_suite_dict = t_suite_module
+        test_cases_to_run = [
+            test_case_name
+            for test_case_name in t_suite_dict
+            if (options['test_cases_disabled'] is None
+                or test_case_name not in options['test_cases_disabled'])
+            and (options['test_cases'] is None
+                or test_case_name in options['test_cases'])]
+        total_test_cases = len(test_cases_to_run)
+        current_test_case = 0
         for test_case_name, test_case_parameters in t_suite_dict.items():
             # TestCase is a class from junitparser whose attributes
             # are: name and result (OK, Failure, Error or Skipped).
@@ -844,6 +853,9 @@ def main():
                 continue
             else:
                 # if the test case is processed
+                current_test_case += 1
+                print(f'[{current_test_case} / {total_test_cases}] '
+                        f'Running {test_case_name}', flush=True)
                 parameters = test_case_parameters['apps']
                 if 'common_args' in test_case_parameters:
                     common_args = test_case_parameters['common_args']
