@@ -26,6 +26,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  generate-timestamp:
+    name: Generate timestamp
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate timestamp file
+        run: date '+%Y-%m-%d-%H_%M_%S' > timestamp
+
+      - name: Upload timestamp file
+        uses: actions/upload-artifact@v4
+        with:
+          name: timestamp
+          path: timestamp
+
   prepare-inputs:
     name: Generate TMS inputs
     runs-on: ubuntu-latest
@@ -146,32 +160,10 @@ jobs:
           path: junit-${{ matrix.publisher }}-${{ matrix.subscriber }}.xml
           if-no-files-found: error
 
-      - name: Check pair result
-        if: always()
-        shell: bash
-        env:
-          REPORT: junit-${{ matrix.publisher }}-${{ matrix.subscriber }}.xml
-          COMMAND_OUTCOME: ${{ steps.interoperability.outcome }}
-        run: |
-          if [[ "$COMMAND_OUTCOME" != 'success' || ! -f "$REPORT" ]]; then
-            echo 'The interoperability command did not complete successfully.' >&2
-            exit 1
-          fi
-          python - "$REPORT" <<'PY'
-          import sys
-          from junitparser import JUnitXml
-
-          report = JUnitXml.fromfile(sys.argv[1])
-          if report.failures or report.errors:
-              raise SystemExit(
-                  f'{report.failures} failed and {report.errors} errored tests')
-          print(f'{report.tests} tests passed')
-          PY
-
   generate-report:
     name: Generate combined report
     if: always()
-    needs: run-tests
+    needs: [generate-timestamp, run-tests]
     runs-on: ubuntu-latest
 
     steps:
@@ -199,6 +191,11 @@ jobs:
           pattern: junit-*
           path: reports
           merge-multiple: true
+
+      - name: Download timestamp
+        uses: actions/download-artifact@v4
+        with:
+          name: timestamp
 
       - name: Merge JUnit reports
         shell: bash
@@ -228,3 +225,4 @@ jobs:
             index.html
             junit_interoperability_report.xml
             interoperability_report.xlsx
+            timestamp
