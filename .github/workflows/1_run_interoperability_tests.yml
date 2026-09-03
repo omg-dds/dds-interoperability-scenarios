@@ -220,7 +220,7 @@ jobs:
       - name: Upload combined report
         uses: actions/upload-artifact@v6
         with:
-          name: interoperability-report
+          name: complete_tms_interoperability_report
           path: |
             index.html
             junit_interoperability_report.xml
