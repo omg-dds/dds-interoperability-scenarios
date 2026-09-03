@@ -1,4 +1,4 @@
-name: Run TMS Interoperability Tests
+name: 1 - Run TMS Interoperability Tests
 
 run-name: TMS interoperability (${{ inputs.release_tag }})
 
