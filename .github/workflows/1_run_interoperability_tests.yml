@@ -122,6 +122,14 @@ jobs:
         run: |
           publisher_exe=executables/${{ matrix.publisher }}*test_main_linux
           subscriber_exe=executables/${{ matrix.subscriber }}*test_main_linux
+          if ! ls $publisher_exe > /dev/null 2>&1; then
+            echo "ERROR: Publisher executable not found: $publisher_exe"
+            exit 1
+          fi
+          if ! ls $subscriber_exe > /dev/null 2>&1; then
+            echo "ERROR: Subscriber executable not found: $subscriber_exe"
+            exit 1
+          fi
           python interoperability_report.py \
             --pub-exe $publisher_exe \
             --sub-exe $subscriber_exe \
