@@ -21,7 +21,7 @@ import test_suite_functions as tsf
 from tactical_microgrid.resources.test_suite_builder import tms_create_test_suite_from_csv
 
 
-def python_expression(value, indent=0):
+def python_expression(value, indent=0, multiline_list=False) -> str:
     if isinstance(value, Enum):
         return f'ReturnCode.{value.name}'
     if callable(value):
@@ -32,14 +32,20 @@ def python_expression(value, indent=0):
         if not value:
             return '{}'
         child_indent = indent + 4
-        entries = [
-            f'{" " * child_indent}{key!r}: '
-            f'{python_expression(item, child_indent)}'
-            for key, item in value.items()
-        ]
+        entries = []
+        for key, item in value.items():
+            expression = python_expression(item, child_indent, key == 'apps')
+            entries.append(f'{" " * child_indent}{key!r}: {expression}')
         return '{\n' + ',\n'.join(entries) + f'\n{" " * indent}}}'
     if isinstance(value, list):
-        return '[' + ', '.join(python_expression(item, indent) for item in value) + ']'
+        if not multiline_list:
+            return '[' + ', '.join(
+                python_expression(item, indent) for item in value) + ']'
+        if not value:
+            return '[]'
+        items = [python_expression(item, indent) for item in value]
+        child_indent = ' ' * (indent + len("'apps': ["))
+        return '[' + f',\n{child_indent}'.join(items) + ']'
     if isinstance(value, tuple):
         suffix = ',' if len(value) == 1 else ''
         return '(' + ', '.join(python_expression(item, indent) for item in value) + suffix + ')'
