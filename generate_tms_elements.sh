@@ -21,6 +21,18 @@ case $(uname -s) in
         ;;
 esac
 
+if [[ $# -ne 1 ]]; then
+    echo "Usage: $0 <TMS version>" >&2
+    exit 2
+fi
+
+version=$1
+spec=tactical_microgrid/spec/$version/mil-std-3071_data_flows
+if [[ ! -d "$spec" ]]; then
+    echo "TMS specification not found: $spec" >&2
+    exit 1
+fi
+
 venv=$repo_root/.venv
 python=$venv/bin/python
 if [[ ! -x "$python" ]]; then
@@ -47,7 +59,6 @@ PY
 "$python" -m pip install --disable-pip-version-check \
     --requirement requirements.txt
 
-spec=tactical_microgrid/spec/mil-std-3071_data_flows
 generated=tactical_microgrid/generated
 models=$generated/models
 data=$generated/data
@@ -57,18 +68,21 @@ rm -rf "$generated"
 mkdir -p "$models" "$data" "$reports"
 
 "$python" tactical_microgrid/resources/create_appendable_types.py \
+    --tms-version "$version" \
     --idl-input "$spec/mil-std-3071_data_model.idl" \
     --xml-input "$spec/mil-std-3071_data_model.xml" \
     --idl-output "$models/mil-std-3071_data_model_appendable.idl" \
     --xml-output "$models/mil-std-3071_data_model_appendable.xml"
 
 "$python" tactical_microgrid/resources/check_appendable_types.py \
+    --tms-version "$version" \
     --original-idl "$spec/mil-std-3071_data_model.idl" \
     --appendable-idl "$models/mil-std-3071_data_model_appendable.idl" \
     --original-xml "$spec/mil-std-3071_data_model.xml" \
     --appendable-xml "$models/mil-std-3071_data_model_appendable.xml"
 
 "$python" tactical_microgrid/resources/generate_data.py \
+    --tms-version "$version" \
     --all \
     --csv "$spec/mil-std-3071_topics.csv" \
     --xml-model "$spec/mil-std-3071_data_model.xml" \
@@ -84,6 +98,7 @@ mkdir -p "$models" "$data" "$reports"
     --appendable-original-xml-dir "$data/appendable/not_extended/xml"
 
 "$python" tactical_microgrid/resources/check_member_value_coverage.py \
+    --tms-version "$version" \
     --csv "$spec/mil-std-3071_topics.csv" \
     --xml-model "$spec/mil-std-3071_data_model.xml" \
     --json-dir "$data/valid_samples/json" \
@@ -98,6 +113,7 @@ mkdir -p "$models" "$data" "$reports"
     --appendable-csv-report "$reports/appendable_sample_report.csv"
 
 "$python" tactical_microgrid/resources/generate_test_suite.py \
+    --tms-version "$version" \
     --csv "$spec/mil-std-3071_topics.csv" \
     --xml-model "$spec/mil-std-3071_data_model.xml" \
     --json-dir "$data/valid_samples/json" \

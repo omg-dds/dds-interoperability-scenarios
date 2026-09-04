@@ -15,7 +15,6 @@ from pathlib import Path
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-SPEC_DIR = SCRIPT_DIR.parent / 'spec' / 'mil-std-3071_data_flows'
 GENERATED_MODELS_DIR = SCRIPT_DIR.parent / 'generated' / 'models'
 
 
@@ -60,18 +59,23 @@ def append_xml_member(source):
 def main():
     parser = argparse.ArgumentParser(
         description='Append int32 extraMember to every TMS struct.')
-    parser.add_argument('--idl-input', type=Path,
-                        default=SPEC_DIR / 'mil-std-3071_data_model.idl')
-    parser.add_argument('--xml-input', type=Path,
-                        default=SPEC_DIR / 'mil-std-3071_data_model.xml')
+    parser.add_argument('--tms-version', required=True,
+                        help='TMS specification version.')
+    parser.add_argument('--idl-input', type=Path)
+    parser.add_argument('--xml-input', type=Path)
     parser.add_argument('--idl-output', type=Path,
                         default=GENERATED_MODELS_DIR / 'mil-std-3071_data_model_appendable.idl')
     parser.add_argument('--xml-output', type=Path,
                         default=GENERATED_MODELS_DIR / 'mil-std-3071_data_model_appendable.xml')
     args = parser.parse_args()
 
-    idl, idl_count = append_idl_member(args.idl_input.read_text())
-    xml, xml_count = append_xml_member(args.xml_input.read_text())
+    spec_dir = (SCRIPT_DIR.parent / 'spec' / args.tms_version
+                / 'mil-std-3071_data_flows')
+    idl_input = args.idl_input or spec_dir / 'mil-std-3071_data_model.idl'
+    xml_input = args.xml_input or spec_dir / 'mil-std-3071_data_model.xml'
+
+    idl, idl_count = append_idl_member(idl_input.read_text())
+    xml, xml_count = append_xml_member(xml_input.read_text())
     if idl_count == 0 or idl_count != xml_count:
         raise RuntimeError(
             f'struct count mismatch: IDL={idl_count}, XML={xml_count}')

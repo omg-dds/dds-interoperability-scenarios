@@ -32,14 +32,14 @@ Generate and validate all of them from the repository root with the root-level
 [`generate_tms_elements.sh`](../generate_tms_elements.sh):
 
 ```bash
-./generate_tms_elements.sh
+./generate_tms_elements.sh 2.0.3-prerelease1
 ```
 
 When `.venv` does not exist, set `PYTHON` to select the interpreter used to
 create it, for example:
 
 ```bash
-PYTHON=python3.11 ./generate_tms_elements.sh
+PYTHON=python3.11 ./generate_tms_elements.sh 2.0.3-prerelease1
 ```
 
 The script clears and recreates only `tactical_microgrid/generated`, then

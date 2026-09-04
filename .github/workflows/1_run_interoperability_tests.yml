@@ -72,7 +72,7 @@ jobs:
             tactical_microgrid/resources/check_appendable_types.py
 
       - name: Generate TMS elements
-        run: ./generate_tms_elements.sh
+        run: ./generate_tms_elements.sh 2.0.3-prerelease1
 
       - name: Upload generated TMS inputs
         uses: actions/upload-artifact@v7

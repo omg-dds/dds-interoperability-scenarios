@@ -646,14 +646,15 @@ def write_appendable_csv(
 
 def main():
     tactical_microgrid_dir = Path(__file__).resolve().parent.parent
-    spec_dir = tactical_microgrid_dir / 'spec' / 'mil-std-3071_data_flows'
     generated_dir = tactical_microgrid_dir / 'generated'
     generated_data_dir = generated_dir / 'data'
     reports_dir = generated_dir / 'reports'
     parser = argparse.ArgumentParser(
         description='Build a matrix proving that generated JSON samples cover every member value rule.')
-    parser.add_argument('--csv', default=spec_dir / 'mil-std-3071_topics.csv')
-    parser.add_argument('--xml-model', default=spec_dir / 'mil-std-3071_data_model.xml')
+    parser.add_argument('--tms-version', required=True,
+                        help='TMS specification version.')
+    parser.add_argument('--csv', type=Path)
+    parser.add_argument('--xml-model', type=Path)
     parser.add_argument('--json-dir', default=generated_data_dir / 'valid_samples/json')
     parser.add_argument('--invalid-json-dir', default=generated_data_dir / 'invalid_samples/json')
     parser.add_argument('--invalid-xml-dir', default=generated_data_dir / 'invalid_samples/xml')
@@ -668,6 +669,11 @@ def main():
     parser.add_argument('--appendable-csv-report',
                         default=reports_dir / 'appendable_sample_report.csv')
     args = parser.parse_args()
+
+    spec_dir = (tactical_microgrid_dir / 'spec' / args.tms_version
+                / 'mil-std-3071_data_flows')
+    args.csv = args.csv or spec_dir / 'mil-std-3071_topics.csv'
+    args.xml_model = args.xml_model or spec_dir / 'mil-std-3071_data_model.xml'
 
     try:
         generator = DDSSampleGenerator(args.csv, args.xml_model)

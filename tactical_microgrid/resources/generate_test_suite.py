@@ -64,11 +64,13 @@ def write_test_suite(test_suite, output_path):
 def main():
     parser = argparse.ArgumentParser(
         description='Generate a Python dictionary for the TMS interoperability suite.')
-    parser.add_argument('--csv', required=True)
-    parser.add_argument('--xml-model', required=True)
+    parser.add_argument('--tms-version', required=True,
+                        help='TMS specification version.')
+    parser.add_argument('--csv')
+    parser.add_argument('--xml-model')
     parser.add_argument('--json-dir', required=True)
     parser.add_argument('--xml-dir', required=True)
-    parser.add_argument('--qos-file', required=True)
+    parser.add_argument('--qos-file')
     parser.add_argument('--invalid-json-dir', required=True)
     parser.add_argument('--invalid-xml-dir', required=True)
     parser.add_argument('--appendable-xml-model', required=True)
@@ -78,6 +80,15 @@ def main():
     parser.add_argument('--appendable-original-xml-dir', required=True)
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
+
+    tactical_microgrid_dir = Path(__file__).resolve().parent.parent
+    spec_dir = (tactical_microgrid_dir / 'spec' / args.tms_version
+                / 'mil-std-3071_data_flows')
+    args.csv = args.csv or str(spec_dir / 'mil-std-3071_topics.csv')
+    args.xml_model = args.xml_model or str(
+        spec_dir / 'mil-std-3071_data_model.xml')
+    args.qos_file = args.qos_file or str(
+        spec_dir / 'mil-std-3071_qos_library.xml')
 
     test_suite = tms_create_test_suite_from_csv(
         csv_path=args.csv,

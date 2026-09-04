@@ -16,7 +16,6 @@ from pathlib import Path
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-SPEC_DIR = SCRIPT_DIR.parent / 'spec' / 'mil-std-3071_data_flows'
 GENERATED_MODELS_DIR = SCRIPT_DIR.parent / 'generated' / 'models'
 DECLARATION_PATTERN = re.compile(
     r'^\s*(module|struct|union|enum)\s+([A-Za-z_][A-Za-z0-9_]*)[^;{]*\{')
@@ -144,24 +143,29 @@ def validate_appendable_xml(original, appendable):
 def main():
     parser = argparse.ArgumentParser(
         description='Validate extraMember additions in appendable TMS models.')
+    parser.add_argument('--tms-version', required=True,
+                        help='TMS specification version.')
     parser.add_argument(
-        '--original-idl', type=Path,
-        default=SPEC_DIR / 'mil-std-3071_data_model.idl')
+        '--original-idl', type=Path)
     parser.add_argument(
         '--appendable-idl', type=Path,
         default=GENERATED_MODELS_DIR / 'mil-std-3071_data_model_appendable.idl')
     parser.add_argument(
-        '--original-xml', type=Path,
-        default=SPEC_DIR / 'mil-std-3071_data_model.xml')
+        '--original-xml', type=Path)
     parser.add_argument(
         '--appendable-xml', type=Path,
         default=GENERATED_MODELS_DIR / 'mil-std-3071_data_model_appendable.xml')
     args = parser.parse_args()
 
+    spec_dir = (SCRIPT_DIR.parent / 'spec' / args.tms_version
+                / 'mil-std-3071_data_flows')
+    original_idl = args.original_idl or spec_dir / 'mil-std-3071_data_model.idl'
+    original_xml = args.original_xml or spec_dir / 'mil-std-3071_data_model.xml'
+
     idl_count = validate_appendable_idl(
-        args.original_idl.read_text(), args.appendable_idl.read_text())
+        original_idl.read_text(), args.appendable_idl.read_text())
     xml_count = validate_appendable_xml(
-        args.original_xml.read_text(), args.appendable_xml.read_text())
+        original_xml.read_text(), args.appendable_xml.read_text())
     if idl_count != xml_count:
         raise ValueError(
             f'IDL/XML struct count mismatch: IDL={idl_count}, XML={xml_count}')

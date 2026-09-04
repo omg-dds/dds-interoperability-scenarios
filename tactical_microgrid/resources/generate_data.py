@@ -832,19 +832,20 @@ class DDSSampleGenerator:
 
 def main():
     tactical_microgrid_dir = Path(__file__).resolve().parent.parent
-    spec_dir = tactical_microgrid_dir / 'spec' / 'mil-std-3071_data_flows'
     generated_dir = tactical_microgrid_dir / 'generated'
     generated_data_dir = generated_dir / 'data'
     reports_dir = generated_dir / 'reports'
     parser = argparse.ArgumentParser(
         description='Generate one-factor-at-a-time JSON/XML data samples for DDS types '
                     'defined in a MIL-STD-3071 data model XML.')
+    parser.add_argument('--tms-version', required=True,
+                        help='TMS specification version.')
     parser.add_argument('--all', action='store_true',
                         help='Generate the standard valid, invalid, and '
                              'appendable sample sets.')
-    parser.add_argument('--csv', default=str(spec_dir / 'mil-std-3071_topics.csv'),
+    parser.add_argument('--csv',
                         help='Path to the topics CSV file.')
-    parser.add_argument('--xml-model', default=str(spec_dir / 'mil-std-3071_data_model.xml'),
+    parser.add_argument('--xml-model',
                         help='Path to the data model XML file.')
     parser.add_argument('--json-dir', default=str(generated_data_dir / 'valid_samples/json'),
                         help='Root output directory for valid JSON samples.')
@@ -877,13 +878,15 @@ def main():
                              'per topic.')
     args = parser.parse_args()
 
+    spec_dir = (tactical_microgrid_dir / 'spec' / args.tms_version
+                / 'mil-std-3071_data_flows')
+    args.csv = args.csv or str(spec_dir / 'mil-std-3071_topics.csv')
+    args.xml_model = args.xml_model or str(
+        spec_dir / 'mil-std-3071_data_model.xml')
+
     if args.all:
-        csv_path = (spec_dir / 'mil-std-3071_topics.csv'
-                    if args.csv == parser.get_default('csv')
-                    else Path(args.csv))
-        original_model = (spec_dir / 'mil-std-3071_data_model.xml'
-                          if args.xml_model == parser.get_default('xml_model')
-                          else Path(args.xml_model))
+        csv_path = Path(args.csv)
+        original_model = Path(args.xml_model)
         appendable_model = Path(args.appendable_xml_model) \
             if args.appendable_xml_model else (
                 generated_dir / 'models'
