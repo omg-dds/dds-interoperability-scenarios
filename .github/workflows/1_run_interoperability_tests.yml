@@ -1,10 +1,15 @@
 name: 1 - Run TMS Interoperability Tests
 
-run-name: TMS interoperability (${{ inputs.release_tag }})
+run-name: TMS ${{ inputs.tms_version }} interoperability (${{ inputs.release_tag }})
 
 on:
   workflow_dispatch:
     inputs:
+      tms_version:
+        description: TMS specification version to test
+        type: string
+        default: 2.0.3-prerelease1
+        required: true
       publishers:
         description: JSON array of publisher executable name prefixes
         type: string
@@ -72,7 +77,9 @@ jobs:
             tactical_microgrid/resources/check_appendable_types.py
 
       - name: Generate TMS elements
-        run: ./generate_tms_elements.sh 2.0.3-prerelease1
+        env:
+          TMS_VERSION: ${{ inputs.tms_version }}
+        run: ./generate_tms_elements.sh "$TMS_VERSION"
 
       - name: Upload generated TMS inputs
         uses: actions/upload-artifact@v7
