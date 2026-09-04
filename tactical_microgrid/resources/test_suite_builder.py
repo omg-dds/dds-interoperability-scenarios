@@ -156,6 +156,7 @@ def _add_appendable_tests(
                         (f'pub-exe -P -t {topic} -y {row["Data Type"]} '
                          f'-X {appendable_datamodel_path} '
                          f'-V {appendable_xml} -J {appendable_json} '
+                         f'--expected-echo-xml {original_xml} '
                          f'--expected-echo-json {original_json} {qos_args}'),
                         (f'sub-exe -S -t {topic} -y {row["Data Type"]} '
                          f'-X {original_datamodel_path} -V {original_xml} '

@@ -227,6 +227,7 @@ Logger logger(ERROR);
 #define OPT_QOS_FILE                 0x100B
 #define OPT_TYPE_ID_KIND             0x100C
 #define OPT_EXPECTED_ECHO_JSON       0x100D
+#define OPT_EXPECTED_ECHO_XML        0x100E
 
 static struct option long_opts[] =
   {
@@ -245,6 +246,7 @@ static struct option long_opts[] =
     { "qos-profile",           required_argument, NULL, OPT_QOS_PROFILE            },
     { "qos-file",              required_argument, NULL, OPT_QOS_FILE               },
     { "expected-echo-json",    required_argument, NULL, OPT_EXPECTED_ECHO_JSON     },
+    { "expected-echo-xml",     required_argument, NULL, OPT_EXPECTED_ECHO_XML      },
     { NULL, 0, NULL, 0 }
   };
 
@@ -268,6 +270,7 @@ public:
   char               *xml_data_uri;    /* xml file of data sample */
   char               *json_data_uri;    /* json file of data sample */
   char               *expected_echo_json_uri;
+  char               *expected_echo_xml_uri;
 
   char               *partition;
 
@@ -319,6 +322,7 @@ public:
     xml_data_uri           = NULL;
     json_data_uri           = NULL;
     expected_echo_json_uri  = NULL;
+    expected_echo_xml_uri   = NULL;
 
     publish            = false;
     subscribe          = false;
@@ -347,6 +351,7 @@ public:
     if (xml_data_uri)     free(xml_data_uri);
     if (json_data_uri)    free(json_data_uri);
     if (expected_echo_json_uri) free(expected_echo_json_uri);
+    if (expected_echo_xml_uri) free(expected_echo_xml_uri);
     if (partition)        free(partition);
     if (qos_library)      free(qos_library);
     if (qos_profile)      free(qos_profile);
@@ -378,6 +383,9 @@ public:
     printf("   -J <json_data_uri> : json file with data sample values. XML and JSON may be\n");
     printf("                        provided, the app is in charge of using what it needs\n");
     printf("   --expected-echo-json: JSON sample expected when validating echoed data.\n");
+    printf("                         Defaults to -J if no expected sample is provided.\n");
+    printf("   --expected-echo-xml: XML sample expected when validating echoed data.\n");
+    printf("                        Defaults to -V if no expected sample is provided.\n");
     printf("   -w              : print samples\n");
     printf("   --force-type-validation [t|f|d]: enable, disable or default value for\n");
     printf("                                 type_consistency.force_type_validation\n");
@@ -908,6 +916,10 @@ public:
             expected_echo_json_uri = strdup(optarg);
             break;
 
+          case OPT_EXPECTED_ECHO_XML:
+            expected_echo_xml_uri = strdup(optarg);
+            break;
+
           case 'h':
             {
               print_usage(argv[0]);
@@ -994,6 +1006,10 @@ public:
       if (expected_echo_json_uri != NULL){
         logger.log_message("    Expected Echo JSON URI = "
                            + std::string(expected_echo_json_uri), Verbosity::DEBUG);
+      }
+      if (expected_echo_xml_uri != NULL){
+        logger.log_message("    Expected Echo XML URI = "
+                           + std::string(expected_echo_xml_uri), Verbosity::DEBUG);
       }
       if (partition != NULL && qos_library != NULL && qos_profile != NULL) {
         logger.log_message("    Partition = " + std::string(partition), Verbosity::DEBUG);
@@ -1599,11 +1615,12 @@ public:
     // Normally the echoed data must equal the published sample. Appendable
     // tests replace this alias with data whose appended members default to 0.
     DDS::DynamicData *expected_echo = dd;
-    if (options->expected_echo_json_uri != NULL) {
+    if (options->expected_echo_xml_uri != NULL
+            || options->expected_echo_json_uri != NULL) {
       expected_echo = CREATE_DATA(dt);
       if (expected_echo == NULL
-              || INIT_DATA(expected_echo, NULL, options->expected_echo_json_uri)
-                    != DDS_RETCODE_OK) {
+              || INIT_DATA(expected_echo, options->expected_echo_xml_uri,
+                    options->expected_echo_json_uri) != DDS_RETCODE_OK) {
         logger.log_message("Error initializing expected echo data", Verbosity::ERROR);
         if (expected_echo != NULL) {
           CLEANUP_DATA(expected_echo);
