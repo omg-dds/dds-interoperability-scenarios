@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <iomanip>
 #include <sstream>
 #include <limits.h>
 #include <stdlib.h>
@@ -202,16 +203,18 @@ void print_typeid_v2(DDS::DynamicType *dt, bool minimal_type_id) {
         std::cout << "Type Object V2 - Minimal Equivalence Hash: ";
         for (size_t i = 0; i < DDS_TYPEOBJECTV2_EQUIVALENCE_HASH_SIZE; ++i) {
             // print the hash (array of octets) in hexadecimal readable format
-            std::cout << std::hex << static_cast<int>(minimalHash[i]);
+            std::cout << std::hex << std::setfill('0') << std::setw(2)
+                    << static_cast<unsigned int>(minimalHash[i]);
         }
-        std::cout << std::endl;
+        std::cout << std::dec << std::setfill(' ') << std::endl;
     } else {
         std::cout << "Type Object V2 - Complete Equivalence Hash: ";
         for (size_t i = 0; i < DDS_TYPEOBJECTV2_EQUIVALENCE_HASH_SIZE; ++i) {
             // print the hash (array of octets) in hexadecimal readable format
-            std::cout << std::hex << static_cast<int>(completeHash[i]);
+            std::cout << std::hex << std::setfill('0') << std::setw(2)
+                    << static_cast<unsigned int>(completeHash[i]);
         }
-        std::cout << std::endl;
+        std::cout << std::dec << std::setfill(' ') << std::endl;
     }
 
     DDS_TypeObjectV2_delete(type_object_v2);
