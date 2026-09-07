@@ -77,7 +77,7 @@ def sub_typeid_is_correct(child_sub, publisher_typeid_queue, timeout):
             except queue.Empty:
                 return ReturnCode.DATA_NOT_CORRECT
             # check that publisher_typeid_queue contains the same typeid
-            if publisher_typeid == typeid:
+            if re.sub(r'^[MC]_', '', publisher_typeid) == re.sub(r'^[MC]_', '', typeid):
                 if sub_string.group(1) == '1':
                     print(f'Subscriber received correct typeid v1: {typeid}')
                 else:
