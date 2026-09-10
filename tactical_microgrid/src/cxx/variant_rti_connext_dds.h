@@ -165,12 +165,12 @@ void set_type_object_version(DDS::DomainParticipantQos &dp_qos, int version)
 {
     if (version == 1) {
         dp_qos.discovery_config.enabled_builtin_channels =
-                DDS_DISCOVERYCONFIG_BUILTIN_CHANNEL_MASK_DEFAULT;
-        dp_qos.resource_limits.type_object_max_serialized_length = 8192;
+                DDS_DISCOVERYCONFIG_SERVICE_REQUEST_CHANNEL;
+        dp_qos.resource_limits.type_object_max_serialized_length = 65536;
     } else if (version == 2) {
         dp_qos.discovery_config.enabled_builtin_channels =
                 DDS_DISCOVERYCONFIG_TYPE_LOOKUP_SERVICE_CHANNEL;
-        dp_qos.resource_limits.type_object_max_serialized_length = 0;
+        dp_qos.resource_limits.type_object_max_serialized_length = DDS_LENGTH_AUTO;
     } else {
         std::cerr << "Unsupported Type Object version: " << version
                 << ". Using default." << std::endl;
