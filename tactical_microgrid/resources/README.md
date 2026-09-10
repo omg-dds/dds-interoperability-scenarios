@@ -11,12 +11,12 @@ paths.
 
 - [`tactical_microgrid/resources/create_appendable_types.py`](create_appendable_types.py)
   derives appendable
-  IDL and XML models by adding `int32 extraMember` as the final member of every
-  struct.
+  IDL and XML models by adding `int32 extraMember` as the final member of each
+  extendable struct while preserving structured key types that cannot change.
 - [`tactical_microgrid/resources/check_appendable_types.py`](check_appendable_types.py)
   verifies that the IDL
-  and XML models contain exactly one final `extraMember` per struct and no other
-  model changes.
+  and XML models contain exactly one final `extraMember` per extendable struct,
+  no `extraMember` in preserved key structs, and no other model changes.
 - [`tactical_microgrid/resources/generate_data.py`](generate_data.py) generates
   deterministic valid, invalid,
   appendable extended, and appendable original JSON/XML samples. It also writes
@@ -40,6 +40,24 @@ The suite builder imports the shared helpers
 [`test_suite_utilities.py`](../../test_suite_utilities.py) from the repository
 root.
 
+### Appendable structured-key rule
+
+For every struct member marked as a key, generation recursively examines its
+type:
+
+- If the member type is a struct with no internal key members, that entire
+  struct contributes to the enclosing key. The struct is preserved and must
+  not receive `extraMember`.
+- If the member type is a struct that declares internal key members, only those
+  members contribute to the enclosing key. The struct may receive
+  `extraMember`, and generation recursively examines the types of its internal
+  key members.
+- Non-structured key-member types do not exclude a struct from extension.
+
+Both appendable-model validation and appendable sample coverage derive the
+expected presence or absence of `extraMember` from this rule. The generated
+samples set every declared `extraMember` to `1`.
+
 ## Data sample generation
 
 [`generate_data.py`](generate_data.py) generates deterministic test data samples for every
@@ -56,7 +74,7 @@ them on every run and uploads them in the `generated-tms-inputs` artifact.
 Appendable compatibility samples are produced separately under
 `../generated/data/appendable/extended`. They use the derived model in
 `../generated/models/mil-std-3071_data_model_appendable.xml`, contain only valid
-samples, and fix every `extraMember` to `1`. There is one populated,
+samples, and fix every declared `extraMember` to `1`. There is one populated,
 non-maximal representative sample per topic. Matching samples generated from
 the original model are stored under
 `../generated/data/appendable/not_extended`; appendable echo tests
@@ -247,11 +265,16 @@ also creates these CSV reports:
   Each row identifies the topic, complete member path, original `@min`, `@max`,
   or `@range` annotation, tested value, and JSON/XML files. File paths are
   relative to the CSV's directory.
-- `../generated/reports/appendable_sample_report.csv` has one row per topic. Each row identifies
-  the topic, the added struct member (`extraMember`), and the JSON/XML files
-  where it is tested. File paths are relative to the CSV's directory. The
-  checker still verifies internally that the samples contain every extended
-  struct in the appendable model.
+- `../generated/reports/appendable_sample_report.csv` has one row for every
+  struct occurrence in the appendable samples. Each row gives the qualified
+  struct name, whether `extraMember` was added, the extension decision, the
+  immediate containing type and member, the qualified top-level DDS data type,
+  topic, sample member path, and corresponding JSON/XML sample files. Root
+  structs have empty containing-type and containing-member columns. Topic names
+  and data types are separate columns; for example, topic
+  `AcLoadSharingRequest` uses data type `tms::ac::LoadSharingRequest`.
+  The checker verifies that all 37 appendable sample pairs exist and that every
+  struct in the appendable model occurs in at least one sample.
 
 [`check_member_value_coverage.py`](check_member_value_coverage.py)
 creates the Markdown and CSV member-value
@@ -293,7 +316,7 @@ generated/
     member_value_coverage.md   # standalone readable member/value matrix
     member_value_coverage.csv  # filterable member/value matrix
     invalid_sample_report.csv  # invalid member/annotation/file mapping
-    appendable_sample_report.csv # topic/added-member/file mapping
+    appendable_sample_report.csv # struct extension inventory
   test_suite.py
 ```
 
@@ -351,4 +374,4 @@ tool; defaults are provided only for focused local use where applicable.
 | `--matrix-report` | `tactical_microgrid/generated/reports/member_value_coverage.md` | Path to the standalone Markdown matrix |
 | `--csv-report` | `tactical_microgrid/generated/reports/member_value_coverage.csv` | Path to the generated CSV matrix |
 | `--invalid-csv-report` | `tactical_microgrid/generated/reports/invalid_sample_report.csv` | Invalid member, annotation, value, and sample-file CSV |
-| `--appendable-csv-report` | `tactical_microgrid/generated/reports/appendable_sample_report.csv` | Topic, added member, and sample-file CSV |
+| `--appendable-csv-report` | `tactical_microgrid/generated/reports/appendable_sample_report.csv` | Struct extension, topic, member-path, and sample-file CSV |

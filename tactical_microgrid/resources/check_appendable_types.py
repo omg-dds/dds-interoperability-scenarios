@@ -14,6 +14,8 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from create_appendable_types import key_struct_names
+
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 GENERATED_MODELS_DIR = SCRIPT_DIR.parent / 'generated' / 'models'
@@ -24,7 +26,7 @@ IDL_EXTRA_MEMBER_PATTERN = re.compile(
     r'^\s*int32\s+extraMember\s*;\s*$')
 
 
-def validate_appendable_idl(original, appendable):
+def validate_appendable_idl(original, appendable, excluded_structs=frozenset()):
     declarations = []
     validated_structs = 0
     original_lines = original.splitlines(keepends=True)
@@ -54,17 +56,23 @@ def validate_appendable_idl(original, appendable):
                     f'IDL line {line_number}: unmatched declaration closing')
             declaration = declarations.pop()
             if declaration['kind'] == 'struct':
-                if not declaration['has_extra_member']:
+                excluded = declaration['name'] in excluded_structs
+                if excluded and declaration['has_extra_member']:
+                    raise ValueError(
+                        f'IDL line {line_number}: structured key type '
+                        f'{declaration["name"]} has an extraMember field')
+                if not excluded and not declaration['has_extra_member']:
                     raise ValueError(
                         f'IDL line {line_number}: struct '
                         f'{declaration["name"]} has no extraMember field')
-                previous_line = appendable_lines[line_number - 2]
-                if not IDL_EXTRA_MEMBER_PATTERN.fullmatch(
-                        previous_line.rstrip('\r\n')):
-                    raise ValueError(
-                        f'IDL line {line_number}: extraMember is not the final '
-                        f'member of struct {declaration["name"]}')
-                validated_structs += 1
+                if not excluded:
+                    previous_line = appendable_lines[line_number - 2]
+                    if not IDL_EXTRA_MEMBER_PATTERN.fullmatch(
+                            previous_line.rstrip('\r\n')):
+                        raise ValueError(
+                            f'IDL line {line_number}: extraMember is not the '
+                            f'final member of struct {declaration["name"]}')
+                    validated_structs += 1
 
     if declarations:
         declaration = declarations[-1]
@@ -84,10 +92,10 @@ def validate_appendable_idl(original, appendable):
         1 for line in original_lines
         if (match := DECLARATION_PATTERN.match(line))
         and match.group(1) == 'struct')
-    if validated_structs != original_structs:
+    if validated_structs + len(excluded_structs) != original_structs:
         raise ValueError(
             f'IDL struct count mismatch: original={original_structs}, '
-            f'appendable={validated_structs}')
+            f'extended={validated_structs}, excluded={len(excluded_structs)}')
 
     return validated_structs
 
@@ -101,7 +109,7 @@ def _xml_signature(element):
     )
 
 
-def validate_appendable_xml(original, appendable):
+def validate_appendable_xml(original, appendable, excluded_structs=frozenset()):
     original_root = ET.fromstring(original)
     appendable_root = ET.fromstring(appendable)
     original_structs = list(original_root.iter('struct'))
@@ -119,6 +127,11 @@ def validate_appendable_xml(original, appendable):
             member for member in struct.findall('member')
             if member.get('name') == 'extraMember']
         struct_name = struct.get('name', '<unnamed>')
+        if struct_name in excluded_structs:
+            if extra_members:
+                raise ValueError(
+                    f'XML structured key type {struct_name} has extraMember')
+            continue
         if len(extra_members) != 1:
             raise ValueError(
                 f'XML struct {struct_name} has {len(extra_members)} '
@@ -137,7 +150,7 @@ def validate_appendable_xml(original, appendable):
         raise ValueError(
             'appendable XML contains changes other than extraMember fields')
 
-    return len(appendable_structs)
+    return len(appendable_structs) - len(excluded_structs)
 
 
 def main():
@@ -161,11 +174,14 @@ def main():
                 / 'mil-std-3071_data_flows')
     original_idl = args.original_idl or spec_dir / 'mil-std-3071_data_model.idl'
     original_xml = args.original_xml or spec_dir / 'mil-std-3071_data_model.xml'
+    original_xml_source = original_xml.read_text()
+    excluded_structs = key_struct_names(original_xml_source)
 
     idl_count = validate_appendable_idl(
-        original_idl.read_text(), args.appendable_idl.read_text())
+        original_idl.read_text(), args.appendable_idl.read_text(),
+        excluded_structs)
     xml_count = validate_appendable_xml(
-        original_xml.read_text(), args.appendable_xml.read_text())
+        original_xml_source, args.appendable_xml.read_text(), excluded_structs)
     if idl_count != xml_count:
         raise ValueError(
             f'IDL/XML struct count mismatch: IDL={idl_count}, XML={xml_count}')

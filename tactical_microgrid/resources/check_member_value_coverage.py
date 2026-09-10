@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
+from create_appendable_types import key_struct_names
 from generate_data import DDSSampleGenerator
 
 
@@ -572,20 +573,29 @@ def write_invalid_csv(
                     report_relative_path(xml_path, output_path)))
 
 
-def struct_occurrences(generator, type_name, sample, path, visiting=frozenset()):
+def struct_occurrences(
+        generator, type_name, sample, path, root_type=None,
+        containing_type='', containing_member='', visiting=frozenset()):
+    root_type = root_type or type_name
     resolved = generator.resolve_type(type_name)
     if resolved in generator.structs:
         if resolved in visiting or not isinstance(sample, dict):
             return []
-        if sample.get('extraMember') != 1:
+        qualified_name = qualified_struct_name(
+            generator, generator.bare(resolved), root_type)
+        has_extra_member = any(
+            member['name'] == 'extraMember'
+            for member in generator.structs[resolved])
+        if has_extra_member and sample.get('extraMember') != 1:
             raise ValueError(f'{path} does not contain extraMember=1')
-        occurrences = [(generator.bare(resolved), path)]
+        occurrences = [(
+            qualified_name, containing_type, containing_member, path)]
         for member in generator.structs[resolved]:
             name = member['name']
             if name in sample:
                 occurrences.extend(struct_occurrences(
                     generator, member['type'], sample[name], f'{path}.{name}',
-                    visiting | {resolved}))
+                    root_type, qualified_name, name, visiting | {resolved}))
         return occurrences
     if resolved in generator.typedefs:
         typedef = generator.typedefs[resolved]
@@ -596,23 +606,67 @@ def struct_occurrences(generator, type_name, sample, path, visiting=frozenset())
             if not isinstance(sample, list) or not sample:
                 return []
             return struct_occurrences(
-                generator, target, sample[0], f'{path}[*]', visiting)
+                generator, target, sample[0], f'{path}[*]', root_type,
+                containing_type, containing_member, visiting)
         if target:
-            return struct_occurrences(generator, target, sample, path, visiting)
+            return struct_occurrences(
+                generator, target, sample, path, root_type,
+                containing_type, containing_member, visiting)
     if resolved in generator.unions and isinstance(sample, dict):
         discriminator = sample.get('_discriminator')
         for case in generator.unions[resolved]['cases']:
             if discriminator in case['values'] and case['name'] in sample:
                 return struct_occurrences(
                     generator, case['type'], sample[case['name']],
-                    f'{path}.{case["name"]}', visiting)
+                    f'{path}.{case["name"]}', root_type,
+                    containing_type, containing_member, visiting)
     return []
 
 
+def qualified_struct_name(generator, struct_name, topic_type):
+    candidates = [
+        name for name in generator.structs
+        if '::' in name and generator.bare(name) == struct_name
+    ]
+    if len(candidates) == 1:
+        return candidates[0]
+    topic_scope = topic_type.split('::')[:-1]
+    return max(
+        candidates,
+        key=lambda candidate: sum(
+            left == right
+            for left, right in zip(candidate.split('::')[:-1], topic_scope)))
+
+
+def validate_appendable_structs(generator, excluded_structs):
+    checked = set()
+    for type_name, members in generator.structs.items():
+        struct_name = generator.bare(type_name)
+        if struct_name in checked:
+            continue
+        checked.add(struct_name)
+        extra_members = [
+            member for member in members
+            if member['name'] == 'extraMember'
+        ]
+        should_have_extra_member = struct_name not in excluded_structs
+        if should_have_extra_member and len(extra_members) != 1:
+            raise ValueError(
+                f'Appendable struct {struct_name} must contain one extraMember')
+        if not should_have_extra_member and extra_members:
+            raise ValueError(
+                f'Appendable key struct {struct_name} must not contain extraMember')
+
+
 def write_appendable_csv(
-        generator, json_root, xml_root, output_path):
-    rows = []
-    reported_structs = set()
+        generator, excluded_structs, json_root, xml_root, output_path):
+    validate_appendable_structs(generator, excluded_structs)
+    canonical_structs = {
+        name: generator.structs[name]
+        for name in generator.structs if '::' in name
+    }
+    struct_rows = []
+    found_structs = set()
     for topic, data_type in generator.topic_type_map.items():
         json_path = json_root / topic / f'Test_{topic}_0.json'
         xml_path = xml_root / topic / f'Test_{topic}_0.xml'
@@ -623,14 +677,27 @@ def write_appendable_csv(
         except (OSError, json.JSONDecodeError) as error:
             raise ValueError(f'Cannot read {json_path}: {error}') from error
         occurrences = struct_occurrences(generator, data_type, sample, topic)
-        reported_structs.update(struct_name for struct_name, _ in occurrences)
-        rows.append((
-            topic, 'extraMember',
-            report_relative_path(json_path, output_path),
-            report_relative_path(xml_path, output_path)))
+        for (struct_name, containing_type, containing_member,
+             member_path) in occurrences:
+            members = canonical_structs[struct_name]
+            extra_member_added = any(
+                member['name'] == 'extraMember' for member in members)
+            found_structs.add(struct_name)
+            struct_rows.append((
+                struct_name,
+                'yes' if extra_member_added else 'no',
+                ('extended' if extra_member_added
+                 else 'preserved structured key type'),
+                containing_type,
+                containing_member,
+                data_type,
+                topic,
+                member_path,
+                report_relative_path(json_path, output_path),
+                report_relative_path(xml_path, output_path)))
 
-    expected_structs = {generator.bare(name) for name in generator.structs}
-    missing_structs = sorted(expected_structs - reported_structs)
+    missing_structs = sorted(
+        name for name in canonical_structs if name not in found_structs)
     if missing_structs:
         raise ValueError(
             'Appendable samples do not contain structs: '
@@ -640,8 +707,10 @@ def write_appendable_csv(
     with output_path.open('w', newline='') as csvfile:
         writer = csv.writer(csvfile)
         writer.writerow((
-            'topic', 'structMemberAdded', 'jsonFile', 'xmlFile'))
-        writer.writerows(rows)
+            'structName', 'extraMemberAdded', 'extensionDecision',
+            'containingType', 'containingMember', 'topLevelDataType',
+            'topic', 'sampleMemberPath', 'jsonSample', 'xmlSample'))
+        writer.writerows(sorted(set(struct_rows)))
 
 
 def main():
@@ -720,8 +789,10 @@ def main():
             Path(args.invalid_xml_dir), Path(args.invalid_csv_report))
         appendable_generator = DDSSampleGenerator(
             args.csv, args.appendable_xml_model)
+        excluded_structs = key_struct_names(Path(args.xml_model).read_text())
         write_appendable_csv(
-            appendable_generator, Path(args.appendable_json_dir),
+            appendable_generator, excluded_structs,
+            Path(args.appendable_json_dir),
             Path(args.appendable_xml_dir), Path(args.appendable_csv_report))
     except (OSError, ValueError, KeyError) as error:
         print(f'ERROR: {error}', file=sys.stderr)

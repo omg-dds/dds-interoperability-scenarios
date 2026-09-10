@@ -133,14 +133,22 @@ Invalid tests are named `Test_invalid_<topic>_<number>`. For example:
 
 Appendable tests verify compatibility when an extended publisher communicates
 with an original subscriber. The extended model appends `int32 extraMember` to
-every struct, and the publisher sends one representative sample per topic with
-every `extraMember` set to `1`. Other numeric values are nonzero, optional
-members are present, and strings and sequences are populated below their
-maximum bounds.
+each struct except a struct used as the type of a `@key` member when that struct
+does not declare any internal `@key` members. In that case, all members of the
+referenced struct contribute to the key, so changing the struct would change
+the key type. If the referenced struct declares internal `@key` members, only
+those members contribute to the key and the struct may be extended. This rule
+is applied recursively through structured key members.
+
+The publisher sends one representative sample per topic with every declared
+`extraMember` set to `1`. Other numeric values are nonzero, optional members
+are present, and strings and sequences are populated below their maximum
+bounds.
 
 The original subscriber reads the compatible fields and echoes its original
 type. The extended publisher verifies the original values and verifies that the
-omitted `extraMember` fields have the `int32` default value `0` in the echo.
+omitted, declared `extraMember` fields have the `int32` default value `0` in the
+echo.
 
 The appendable IDL/XML models and their extended/original representative
 samples are generated under `generated/models` and
