@@ -82,11 +82,10 @@ def main():
     args = parser.parse_args()
 
     tactical_microgrid_dir = Path(__file__).resolve().parent.parent
-    spec_dir = (tactical_microgrid_dir / 'spec' / args.tms_version
-                / 'mil-std-3071_data_flows')
+    spec_dir = tactical_microgrid_dir / 'spec' / args.tms_version
     args.csv = args.csv or str(spec_dir / 'mil-std-3071_topics.csv')
     args.xml_model = args.xml_model or str(
-        spec_dir / 'mil-std-3071_data_model.xml')
+        spec_dir / 'mil-std-3071_data_model_xtypes_warning.xml')
     args.qos_file = args.qos_file or str(
         spec_dir / 'mil-std-3071_qos_library.xml')
 

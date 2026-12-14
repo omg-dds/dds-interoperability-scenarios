@@ -62,7 +62,7 @@ samples set every declared `extraMember` to `1`.
 
 [`generate_data.py`](generate_data.py) generates deterministic test data samples for every
 MIL-STD-3071 (TMS) DDS topic defined in the topic description CSV file
-([mil-std-3071_topics.csv](../spec/2.0.3-prerelease1/mil-std-3071_data_flows/mil-std-3071_topics.csv),
+([mil-std-3071_topics.csv](../spec/2.0.3-prerelease2/mil-std-3071_topics.csv),
 `Data Type` column). Valid samples are produced under
 `../generated/data/valid_samples`; invalid samples are produced under
 `../generated/data/invalid_samples`.
@@ -86,7 +86,7 @@ TMS README](../README.md) for the generation and test commands.
 Generate the samples and run the coverage checker from the repository root:
 
 ```bash
-./generate_tms_elements.sh 2.0.3-prerelease1
+./generate_tms_elements.sh 2.0.3-prerelease2
 ```
 
 The checker independently enumerates every value required by the rules below
@@ -326,7 +326,7 @@ The canonical shell script is `generate_tms_elements.sh` at the repository
 root. Run the complete generation and validation sequence from that directory:
 
 ```bash
-./generate_tms_elements.sh 2.0.3-prerelease1
+./generate_tms_elements.sh 2.0.3-prerelease2
 ```
 
 The script passes every path explicitly. The individual Python tools remain
@@ -334,11 +334,11 @@ available for focused development. From the repository root, inspect their
 command-line options with (replace the version as needed):
 
 ```bash
-.venv/bin/python tactical_microgrid/resources/create_appendable_types.py --tms-version 2.0.3-prerelease1 --help
-.venv/bin/python tactical_microgrid/resources/check_appendable_types.py --tms-version 2.0.3-prerelease1 --help
-.venv/bin/python tactical_microgrid/resources/generate_data.py --tms-version 2.0.3-prerelease1 --help
-.venv/bin/python tactical_microgrid/resources/check_member_value_coverage.py --tms-version 2.0.3-prerelease1 --help
-.venv/bin/python tactical_microgrid/resources/generate_test_suite.py --tms-version 2.0.3-prerelease1 --help
+.venv/bin/python tactical_microgrid/resources/create_appendable_types.py --tms-version 2.0.3-prerelease2 --help
+.venv/bin/python tactical_microgrid/resources/check_appendable_types.py --tms-version 2.0.3-prerelease2 --help
+.venv/bin/python tactical_microgrid/resources/generate_data.py --tms-version 2.0.3-prerelease2 --help
+.venv/bin/python tactical_microgrid/resources/check_member_value_coverage.py --tms-version 2.0.3-prerelease2 --help
+.venv/bin/python tactical_microgrid/resources/generate_test_suite.py --tms-version 2.0.3-prerelease2 --help
 ```
 
 `test_suite_builder.py` is an imported module and has no command-line entry
@@ -351,7 +351,7 @@ tool; defaults are provided only for focused local use where applicable.
 |--------|---------|-------------|
 | `--tms-version` | Required | TMS specification version under `tactical_microgrid/spec` |
 | `--csv` | `tactical_microgrid/spec/.../mil-std-3071_topics.csv` | Path to the topics CSV |
-| `--xml-model` | `tactical_microgrid/spec/.../mil-std-3071_data_model.xml` | Path to the data model XML |
+| `--xml-model` | `tactical_microgrid/spec/.../mil-std-3071_data_model_xtypes_warning.xml` | Path to the prerelease2 data model XML |
 | `--json-dir` | `tactical_microgrid/generated/data/valid_samples/json` | Root output directory for valid JSON samples |
 | `--xml-dir` | `tactical_microgrid/generated/data/valid_samples/xml` | Root output directory for valid XML samples |
 | `--invalid-json-dir` | `tactical_microgrid/generated/data/invalid_samples/json` | Root output directory for invalid JSON samples |
@@ -364,7 +364,7 @@ tool; defaults are provided only for focused local use where applicable.
 |--------|---------|-------------|
 | `--tms-version` | Required | TMS specification version under `tactical_microgrid/spec` |
 | `--csv` | `tactical_microgrid/spec/.../mil-std-3071_topics.csv` | Path to the topics CSV |
-| `--xml-model` | `tactical_microgrid/spec/.../mil-std-3071_data_model.xml` | Path to the data model XML |
+| `--xml-model` | `tactical_microgrid/spec/.../mil-std-3071_data_model_xtypes_warning.xml` | Path to the prerelease2 data model XML |
 | `--json-dir` | `tactical_microgrid/generated/data/valid_samples/json` | Root input directory containing valid JSON samples |
 | `--invalid-json-dir` | `tactical_microgrid/generated/data/invalid_samples/json` | Root input directory containing invalid JSON samples |
 | `--invalid-xml-dir` | `tactical_microgrid/generated/data/invalid_samples/xml` | Root input directory containing invalid XML samples |

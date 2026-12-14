@@ -132,10 +132,9 @@ def main():
                         default=GENERATED_MODELS_DIR / 'mil-std-3071_data_model_appendable.xml')
     args = parser.parse_args()
 
-    spec_dir = (SCRIPT_DIR.parent / 'spec' / args.tms_version
-                / 'mil-std-3071_data_flows')
-    idl_input = args.idl_input or spec_dir / 'mil-std-3071_data_model.idl'
-    xml_input = args.xml_input or spec_dir / 'mil-std-3071_data_model.xml'
+    spec_dir = SCRIPT_DIR.parent / 'spec' / args.tms_version
+    idl_input = args.idl_input or spec_dir / 'mil-std-3071_data_model_xtypes_warning.idl'
+    xml_input = args.xml_input or spec_dir / 'mil-std-3071_data_model_xtypes_warning.xml'
 
     xml_source = xml_input.read_text()
     excluded_structs = key_struct_names(xml_source)

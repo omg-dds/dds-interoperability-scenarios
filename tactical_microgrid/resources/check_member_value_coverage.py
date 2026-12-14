@@ -739,10 +739,9 @@ def main():
                         default=reports_dir / 'appendable_sample_report.csv')
     args = parser.parse_args()
 
-    spec_dir = (tactical_microgrid_dir / 'spec' / args.tms_version
-                / 'mil-std-3071_data_flows')
+    spec_dir = tactical_microgrid_dir / 'spec' / args.tms_version
     args.csv = args.csv or spec_dir / 'mil-std-3071_topics.csv'
-    args.xml_model = args.xml_model or spec_dir / 'mil-std-3071_data_model.xml'
+    args.xml_model = args.xml_model or spec_dir / 'mil-std-3071_data_model_xtypes_warning.xml'
 
     try:
         generator = DDSSampleGenerator(args.csv, args.xml_model)

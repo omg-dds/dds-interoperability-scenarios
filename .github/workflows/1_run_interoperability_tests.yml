@@ -8,7 +8,7 @@ on:
       tms_version:
         description: TMS specification version to test
         type: string
-        default: 2.0.3-prerelease1
+        default: 2.0.3-prerelease2
         required: true
       publishers:
         description: JSON array of publisher executable name prefixes

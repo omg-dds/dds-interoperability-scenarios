@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="file:////Applications/rti_connext_dds-7.6.0_lm/rti_connext_dds-7.6.0/bin/../resource/app/app_support/rtiddsgen/schema/rti_dds_profiles.xsd">
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="file:////Applications/rti_connext_dds-7.7.0/bin/../resource/app/app_support/rtiddsgen/schema/rti_dds_profiles.xsd">
 <types>
 <module name="tms">
-  <const name="TMS_VERSION" type="string" value="&quot;2.0.3-prerelease1&quot;"/>
+  <const name="TMS_VERSION" type="string" value="&quot;2.0.3-prerelease2&quot;"/>
   <module name="topic">
     <const name="TOPIC_HEARTBEAT" type="string" value="&quot;Heartbeat&quot;"/>
     <const name="TOPIC_DEVICE_INFO" type="string" value="&quot;DeviceInfo&quot;"/>
@@ -476,7 +476,7 @@
   <struct name= "StorageCellState" nested="true">
     <member name="cellNumber" type="nonBasic"  nonBasicTypeName= "tms::StorageCellNumber"/>
     <member name="cycleCounter" type="float32"/>
-    <member name="stateOfCharge" type="float32" min="0" max="1" optional="true" unit="p.u."/>
+    <member name="stateOfCharge" type="float32" min="0" max="1" unit="p.u." optional="true"/>
     <member name="temperature" type="float32" unit="degC"/>
     <member name="voltage" type="float32" unit="V"/>
   </struct>
@@ -491,8 +491,8 @@
     <member name="storageCells" type="nonBasic"  nonBasicTypeName= "tms::StorageCellStateSequence"/>
   </struct>
   <struct name= "EnergyStorageInfo" nested="true">
-    <member name="highStateOfCharge" type="float32" min="0" max="1" optional="true" unit="p.u."/>
-    <member name="lowStateOfCharge" type="float32" min="0" max="1" optional="true" unit="p.u."/>
+    <member name="highStateOfCharge" type="float32" min="0" max="1" unit="p.u." optional="true"/>
+    <member name="lowStateOfCharge" type="float32" min="0" max="1" unit="p.u." optional="true"/>
     <member name="minTemperature" type="float32" unit="degC"/>
     <member name="nomTemperature" type="float32" unit="degC"/>
     <member name="maxTemperature" type="float32" unit="degC"/>
@@ -533,9 +533,9 @@
     <member name="oilPressure" type="float32" unit="Pa"/>
     <member name="coolantTemperature" type="float32" unit="degC"/>
     <member name="speed" type="float32" unit="rad/s"/>
-    <member name="wetStack" type="float32" min="0" max="1" optional="true" unit="p.u."/>
+    <member name="wetStack" type="float32" min="0" max="1" unit="p.u." optional="true"/>
     <member name="runTime" type="float32" unit="s"/>
-    <member name="fuelConsumptionRate" type="float32" min="0" optional="true" unit="L/s"/>
+    <member name="fuelConsumptionRate" type="float32" min="0" unit="L/s" optional="true"/>
   </struct>
   <struct name= "FuelInfo" nested="true">
     <member name="maxFuelLevel" type="float32" unit="L"/>
@@ -569,7 +569,7 @@
     <member name="supportsConstantPower" type="boolean"/>
     <member name="minRealPower" type="float32" unit="W"/>
     <member name="maxRealPower" type="float32" unit="W"/>
-    <member name="maxOverloadRealPower" type="nonBasic"  nonBasicTypeName= "tms::Curve2D" optional="true" unit="s, W"/>
+    <member name="maxOverloadRealPower" type="nonBasic"  nonBasicTypeName= "tms::Curve2D" unit="s, W" optional="true"/>
     <member name="minReactivePower" type="float32" unit="var"/>
     <member name="maxReactivePower" type="float32" unit="var"/>
     <member name="maxApparentPower" type="float32" unit="VA"/>
@@ -594,10 +594,10 @@
   <struct name= "ControlHardwareUpdate">
     <member name="deviceId" type="nonBasic"  nonBasicTypeName= "tms::Identity" key="true"/>
     <member name="timestamp" type="nonBasic"  nonBasicTypeName= "tms::ClockMonotonic"/>
-    <member name="processorUsage" type="float32" min="0" max="1" optional="true" unit="p.u."/>
-    <member name="memoryUsage" type="float32" min="0" max="1" optional="true" unit="p.u."/>
-    <member name="networkUsage" type="float32" min="0" max="1" optional="true" unit="p.u."/>
-    <member name="storageUsage" type="float32" min="0" max="1" optional="true" unit="p.u."/>
+    <member name="processorUsage" type="float32" min="0" max="1" unit="p.u." optional="true"/>
+    <member name="memoryUsage" type="float32" min="0" max="1" unit="p.u." optional="true"/>
+    <member name="networkUsage" type="float32" min="0" max="1" unit="p.u." optional="true"/>
+    <member name="storageUsage" type="float32" min="0" max="1" unit="p.u." optional="true"/>
     <member name="temperature" type="float32" unit="degC"/>
   </struct>
   <struct name= "PowerHardwareInfo" nested="true">
@@ -694,8 +694,8 @@
     <member name="shortCircuitAmperage" type="float32" unit="A"/>
     <member name="minVoltage" type="float32" unit="V"/>
     <member name="maxVoltage" type="float32" unit="V"/>
-    <member name="minFrequency" type="float32" optional="true" unit="Hz"/>
-    <member name="maxFrequency" type="float32" optional="true" unit="Hz"/>
+    <member name="minFrequency" type="float32" unit="Hz" optional="true"/>
+    <member name="maxFrequency" type="float32" unit="Hz" optional="true"/>
     <member name="connectorInfo" type="nonBasic"  nonBasicTypeName= "tms::PowerConnectorInfo"/>
     <member name="switchInfo" type="nonBasic"  nonBasicTypeName= "tms::PowerSwitchInfo" optional="true"/>
   </struct>
@@ -1056,7 +1056,7 @@
       <member name="voltage" type="float32" unit="V"/>
       <member name="frequency" type="float32" unit="Hz"/>
       <member name="amperage" type="float32" unit="A"/>
-      <member name="phaseOffset" type="float32" min="-3.1416" max="3.1416" optional="true" unit="rad"/>
+      <member name="phaseOffset" type="float32" min="-3.1416" max="3.1416" unit="rad" optional="true"/>
       <member name="realPower" type="float32" unit="W"/>
       <member name="reactivePower" type="float32" unit="var"/>
     </struct>
@@ -1161,8 +1161,8 @@
     <member name="dischargeTime" type="nonBasic"  nonBasicTypeName= "tms::Curve2D" unit="W, s"/>
     <member name="maxChargeTime" type="nonBasic"  nonBasicTypeName= "tms::Curve2D" unit="W, s"/>
     <member name="maxDischargeTime" type="nonBasic"  nonBasicTypeName= "tms::Curve2D" unit="W, s"/>
-    <member name="maxChargeRate" type="float32" min="0" optional="true" unit="W"/>
-    <member name="maxDischargeRate" type="float32" max="0" optional="true" unit="W"/>
+    <member name="maxChargeRate" type="float32" min="0" unit="W" optional="true"/>
+    <member name="maxDischargeRate" type="float32" max="0" unit="W" optional="true"/>
   </struct>
   <struct name= "ControlServiceInfo" nested="true">
     <member name="mc" type="nonBasic"  nonBasicTypeName= "tms::MicrogridControllerInfo" optional="true"/>

@@ -2,6 +2,10 @@
 
 This directory contains the interoperability test suite for the **MIL-STD-3071 Tactical Microgrid Standard (TMS)**.
 
+The **2.0.3-prerelease2** specification was downloaded from https://battery.army.mil/system-integrator-hub/tms/ at the following link https://battery.army.mil/wp-content/uploads/2026/09/DRAS-26-4206-1-MIL-STD-3071wChange2_DRAFT-20260714_DistroA.pdf.
+The [data model XML](spec/2.0.3-prerelease2/mil-std-3071_data_model_xtypes_warning.xml)
+was generated from the [IDL file](spec/2.0.3-prerelease2/mil-std-3071_data_model_xtypes_warning.idl).
+
 ## Prerequisites
 
 - Darwin or Linux
@@ -32,14 +36,14 @@ Generate and validate all of them from the repository root with the root-level
 [`generate_tms_elements.sh`](../generate_tms_elements.sh):
 
 ```bash
-./generate_tms_elements.sh 2.0.3-prerelease1
+./generate_tms_elements.sh 2.0.3-prerelease2
 ```
 
 When `.venv` does not exist, set `PYTHON` to select the interpreter used to
 create it, for example:
 
 ```bash
-PYTHON=python3.11 ./generate_tms_elements.sh 2.0.3-prerelease1
+PYTHON=python3.11 ./generate_tms_elements.sh 2.0.3-prerelease2
 ```
 
 The script clears and recreates only `tactical_microgrid/generated`, then

@@ -878,11 +878,10 @@ def main():
                              'per topic.')
     args = parser.parse_args()
 
-    spec_dir = (tactical_microgrid_dir / 'spec' / args.tms_version
-                / 'mil-std-3071_data_flows')
+    spec_dir = tactical_microgrid_dir / 'spec' / args.tms_version
     args.csv = args.csv or str(spec_dir / 'mil-std-3071_topics.csv')
     args.xml_model = args.xml_model or str(
-        spec_dir / 'mil-std-3071_data_model.xml')
+        spec_dir / 'mil-std-3071_data_model_xtypes_warning.xml')
 
     if args.all:
         csv_path = Path(args.csv)

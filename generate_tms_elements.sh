@@ -27,11 +27,19 @@ if [[ $# -ne 1 ]]; then
 fi
 
 version=$1
-spec=tactical_microgrid/spec/$version/mil-std-3071_data_flows
+spec=tactical_microgrid/spec/$version
 if [[ ! -d "$spec" ]]; then
     echo "TMS specification not found: $spec" >&2
     exit 1
 fi
+model=mil-std-3071_data_model_xtypes_warning
+for input in "$spec/$model.idl" "$spec/$model.xml" \
+             "$spec/mil-std-3071_topics.csv" "$spec/mil-std-3071_qos_library.xml"; do
+    if [[ ! -f "$input" ]]; then
+        echo "TMS input not found: $input" >&2
+        exit 1
+    fi
+done
 
 venv=$repo_root/.venv
 python=$venv/bin/python
@@ -69,23 +77,23 @@ mkdir -p "$models" "$data" "$reports"
 
 "$python" tactical_microgrid/resources/create_appendable_types.py \
     --tms-version "$version" \
-    --idl-input "$spec/mil-std-3071_data_model.idl" \
-    --xml-input "$spec/mil-std-3071_data_model.xml" \
+    --idl-input "$spec/$model.idl" \
+    --xml-input "$spec/$model.xml" \
     --idl-output "$models/mil-std-3071_data_model_appendable.idl" \
     --xml-output "$models/mil-std-3071_data_model_appendable.xml"
 
 "$python" tactical_microgrid/resources/check_appendable_types.py \
     --tms-version "$version" \
-    --original-idl "$spec/mil-std-3071_data_model.idl" \
+    --original-idl "$spec/$model.idl" \
     --appendable-idl "$models/mil-std-3071_data_model_appendable.idl" \
-    --original-xml "$spec/mil-std-3071_data_model.xml" \
+    --original-xml "$spec/$model.xml" \
     --appendable-xml "$models/mil-std-3071_data_model_appendable.xml"
 
 "$python" tactical_microgrid/resources/generate_data.py \
     --tms-version "$version" \
     --all \
     --csv "$spec/mil-std-3071_topics.csv" \
-    --xml-model "$spec/mil-std-3071_data_model.xml" \
+    --xml-model "$spec/$model.xml" \
     --json-dir "$data/valid_samples/json" \
     --xml-dir "$data/valid_samples/xml" \
     --invalid-json-dir "$data/invalid_samples/json" \
@@ -100,7 +108,7 @@ mkdir -p "$models" "$data" "$reports"
 "$python" tactical_microgrid/resources/check_member_value_coverage.py \
     --tms-version "$version" \
     --csv "$spec/mil-std-3071_topics.csv" \
-    --xml-model "$spec/mil-std-3071_data_model.xml" \
+    --xml-model "$spec/$model.xml" \
     --json-dir "$data/valid_samples/json" \
     --invalid-json-dir "$data/invalid_samples/json" \
     --invalid-xml-dir "$data/invalid_samples/xml" \
@@ -115,7 +123,7 @@ mkdir -p "$models" "$data" "$reports"
 "$python" tactical_microgrid/resources/generate_test_suite.py \
     --tms-version "$version" \
     --csv "$spec/mil-std-3071_topics.csv" \
-    --xml-model "$spec/mil-std-3071_data_model.xml" \
+    --xml-model "$spec/$model.xml" \
     --json-dir "$data/valid_samples/json" \
     --xml-dir "$data/valid_samples/xml" \
     --qos-file "$spec/mil-std-3071_qos_library.xml" \

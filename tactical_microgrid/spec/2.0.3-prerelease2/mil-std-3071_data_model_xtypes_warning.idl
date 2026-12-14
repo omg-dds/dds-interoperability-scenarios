@@ -14,7 +14,7 @@
 
 module tms {
 
-   const string TMS_VERSION = "2.0.3-prerelease1";
+   const string TMS_VERSION = "2.0.3-prerelease2";
 
    /** TMS Topic Names */
    module topic {
@@ -1035,7 +1035,7 @@ module tms {
  */
    const uint32 SPN_RANGE_TMS = 524288;
 
-   /** Local automatic control has been disabled, as for maintentance or troubleshooting activities (FMI_CONDITION_EXISTS) */
+   /** Local automatic control has been disabled, as for maintenance or troubleshooting activities (FMI_CONDITION_EXISTS) */
    const uint32 SPN_TMS_CONTROL_LOCKOUT_LOCAL = 524300;
 
    /** Remote automatic control has been disabled, including all TMS requests (FMI_CONDITION_EXISTS) */
@@ -3589,7 +3589,7 @@ module tms {
 
 
    /** 
-    * Request for a control parameter value.
+    * Request to change the device control parameters as defined by the DeviceInfo.controlParameters.
     * Topic Usage: 
     * - TOPIC_CONTROL_PARAMETER_REQUEST
     */
@@ -3785,14 +3785,14 @@ module tms {
        LoadFeatureSequence features;
 
        /**
-        * Maximum real power utlization from this Load.
+        * Maximum real power utilization from this Load.
         * units: watt (W)
         */
        @unit("W")
        float maxRealPower;
 
        /**
-        * Maximum reactive power utlization from this Load.
+        * Maximum reactive power utilization from this Load.
         * units: volt ampere reactive (var)
         */
        @unit("var")
@@ -4900,11 +4900,11 @@ module tms {
 
 
       const uint32 LoadSharingParameterSequence_MINLEN = 1;
-      const uint32 LoadSharingParameterSequence_MAXLEN = MAX_PORTS;
+      const uint32 LoadSharingParameterSequence_MAXLEN = tms::MAX_PORTS;
       /**
        * A sequence of AC LoadSharingParameters.
        * Minimum length: 1
-       * Maximum length: MAX_PORTS
+       * Maximum length: tms::MAX_PORTS
        */
       typedef sequence<LoadSharingParameters, LoadSharingParameterSequence_MAXLEN> LoadSharingParameterSequence;
 
@@ -5131,11 +5131,11 @@ module tms {
 
 
       const uint32 LoadSharingParameterSequence_MINLEN = 1;
-      const uint32 LoadSharingParameterSequence_MAXLEN = MAX_PORTS;
+      const uint32 LoadSharingParameterSequence_MAXLEN = tms::MAX_PORTS;
       /**
        * A sequence of DC LoadSharingParameters.
        * Minimum length: 1
-       * Maximum length: MAX_PORTS
+       * Maximum length: tms::MAX_PORTS
        */
       typedef sequence<LoadSharingParameters, LoadSharingParameterSequence_MAXLEN> LoadSharingParameterSequence;
 
